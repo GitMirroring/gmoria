@@ -122,6 +122,7 @@ eatingcausesInit[] =
    { "cure_wounds_iii", 23 },
    { "cure_wounds_iv", 25 },
    { "cause_wounds", 26 },
+   { NULL, 0 }
 };
 
 static symInit_t 
