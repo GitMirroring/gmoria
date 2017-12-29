@@ -32,8 +32,8 @@
 #include "creature.h"
 #include "mcheck.h"
 
-
-
+int yylex();
+int yyerror( char *s );
 
 /*
  * defined_t is used to indicate whether all fields have been defined
@@ -117,6 +117,7 @@ moveInit[] =
     { "random_20", 3 },
     { "random_40", 4 },
     { "random_75", 5 },
+    { "persistent", 6 },
     { NULL, 0 }
 };
 
@@ -657,7 +658,7 @@ MyFGetC (FILE *input_F)
 {
   while (!*inputBufp || (*inputBufp == '#')) 
     {
-      fgets (inputBuf, INPUT_BUF_SIZE, input_F);
+      (void) fgets (inputBuf, INPUT_BUF_SIZE, input_F);
       if (feof (input_F))
 	return EOF;
       lineNo++;
@@ -1553,9 +1554,10 @@ WriteCreaturesHdr ()
 	   CMOVE flags:\n\
 	   Movement.    00000001        Move only to attack\n\
 	   .    00000002        Move, attack normal\n\
-	   .    00000008        20% random movement\n\
-	   .    00000010        40% random movement\n\
-	   .    00000020        75% random movement\n\
+	   .    00000008        20%% random movement\n\
+	   .    00000010        40%% random movement\n\
+	   .    00000020        75%% random movement\n\
+	   .    00000040        persistent movement\n\
 	   Special +    00010000        Invisible movement\n\
 	   +    00020000        Move through door\n\
 	   +    00040000        Move through wall\n\
@@ -1564,8 +1566,8 @@ WriteCreaturesHdr ()
 	   +    00200000        Multiply monster\n\
 	   Carries =    01000000        Carries objects.\n\
 	   =    02000000        Carries gold.\n\
-	   =    04000000        Has 60% of time.\n\
-	   =    08000000        Has 90% of time.\n\
+	   =    04000000        Has 60%% of time.\n\
+	   =    08000000        Has 90%% of time.\n\
 	   =    10000000        1d2 objects/gold.\n\
 	   =    20000000        2d2 objects/gold.\n\
 	   =    40000000        4d2 objects/gold.\n\

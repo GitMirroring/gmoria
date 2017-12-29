@@ -34,6 +34,9 @@
 #include "tcheck.h"
 #include "xvasprintf.h"
 
+int yylex();
+int yyerror( char *s );
+
 
 /*
  * defined_t is used to indicate whether all fields have been defined
@@ -987,7 +990,7 @@ MyFGetC (FILE *input_F)
 {
   while (!*inputBufp || (*inputBufp == '#')) 
     {
-      fgets (inputBuf, INPUT_BUF_SIZE, input_F);
+      (void) fgets (inputBuf, INPUT_BUF_SIZE, input_F);
       if (feof (input_F))
 	return EOF;
       lineNo++;

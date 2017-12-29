@@ -223,8 +223,8 @@ st_Table_Pt st_P;
     if (strncmp(st_P->name, "_TNT_", ST_MAX_SYM_LEN))
 	 St_DelSym(tnt_P, st_P->name);
 
-    cfree((char *) st_P->tab_A);
-    cfree((char *) st_P);
+    free((char *) st_P->tab_A);
+    free((char *) st_P);
 
     return;
 
@@ -291,7 +291,8 @@ st_Table_Pt st_P;
     if (!(list_A = St_ListTable(st_P)))
 	return NULL;
 
-    qsort(*list_A, st_P->entryCt, sizeof(char) * ST_MAX_SYM_LEN, strcmp);
+    qsort(*list_A, st_P->entryCt, sizeof(char) * ST_MAX_SYM_LEN,
+          (__compar_fn_t) strcmp);
 
     return list_A;
 }
@@ -422,7 +423,7 @@ char *name;
     else
 	st_P->tab_A[h] = NULL;
 
-    cfree((char *) entry_P);
+    free((char *) entry_P);
     st_P->entryCt--;
 
     return ST_SYM_FOUND;
