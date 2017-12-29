@@ -15,6 +15,7 @@
 #  along with rcc; if not, write to the Free Software
 #  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA 
 
+AUTOMAKE_OPTIONS = info-in-builddir
 info_TEXINFOS = moria-rcc.texi
 moria_rcc_TEXINFOS = usage package.texi
 

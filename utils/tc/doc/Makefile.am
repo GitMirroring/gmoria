@@ -14,11 +14,12 @@
 #  You should have received a copy of the GNU General Public License
 #  along with tc; if not, write to the Free Software
 #  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA 
+AUTOMAKE_OPTIONS = info-in-builddir
 info_TEXINFOS = moria-tc.texi
 moria_tc_TEXINFOS = usage package.texi
 
-usage:
-	@${top_srcdir}/utils/tc/src/$(GAME_NAME)-tc --help > usage
+usage: ${top_builddir}/utils/tc/src/$(GAME_NAME)-tc
+	@${top_builddir}/utils/tc/src/$(GAME_NAME)-tc --help > usage
 
 # here we have an empty install-am rule, so that this info page won't get 
 # installed.  meanwhile, we can still create a pdf or html pages.
