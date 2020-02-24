@@ -44,7 +44,12 @@ gl_EARLY
 gl_INIT
 AM_CONDITIONAL([GL_GENERATE_ARGZ_H], [test "x" = x])
 
-AC_CHECK_LIB(curses,initscr,GAME_LIBS="$GAME_LIBS -lcurses",[echo "To build this software, you must install the curses development package."; exit 1])
+if test $cross_compiling = no; then
+  AC_CHECK_LIB(curses,initscr,GAME_LIBS="$GAME_LIBS -lcurses",[echo "To build this software, you must install the curses development package."; exit 1])
+else
+  AC_CHECK_LIB(pdcurses,initscr,GAME_LIBS="$GAME_LIBS -lpdcurses",[echo "To build this software, you must install the pdcurses development package."; exit 1])
+fi
+
 AC_SUBST(GAME_LIBS)
 
 AC_CHECK_LIB([m],[main],UTIL_LIBS="$UTIL_LIBS -lm",[echo "To build this software, you must have the math library."; exit 1])
@@ -64,19 +69,35 @@ AC_SUBST(GAME_NAME)
 # when cross-compiling, so we test to avoid that (the variable
 # "cross_compiling" is set by AC_PROG_CC).
 if test $cross_compiling = no; then
-  AM_MISSING_PROG(HELP2MAN, help2man)
+  AC_PATH_PROG([HELP2MAN], help2man)
+  AM_CONDITIONAL([HAVE_HELP2MAN], [test -n "$HELP2MAN"])
+  if test x"$HELP2MAN" = x; then
+              AC_MSG_WARN([cannot find help2man, you will not be able to generate manpages])
+  fi
 else
-  HELP2MAN=:
+  AM_CONDITIONAL([HAVE_HELP2MAN], [test ! 1])
 fi
 
-AC_ARG_ENABLE(utils,
+
+if test $cross_compiling = no; then
+  AC_ARG_ENABLE(utils,
               [  --enable-utils  compile monster and treasure compilers (default=yes)],
               use_utils="$enableval", use_utils="yes")
-AM_CONDITIONAL([WANT_UTILS],[test "x$YACC" != "x"])
-if test "x$YACC" != "x"; then
-  AM_CONDITIONAL([WANT_UTILS],[test $use_utils = "yes"])
+  AM_CONDITIONAL([WANT_UTILS],[test "x$YACC" != "x"])
+  if test "x$YACC" != "x"; then
+    AM_CONDITIONAL([WANT_UTILS],[test $use_utils = "yes"])
+  else
+          echo yacc not present.  not compiling the utilities.
+  fi
 else
-        echo yacc not present.  not compiling the utilities.
+    AM_CONDITIONAL([WANT_UTILS], [test ! 1])
+fi
+
+echo "$ac_cv_host" | grep "mingw" --quiet
+if test "x$?" = "x0"; then
+  AC_DEFINE([WINDOWS], 1, [running on windows])
+else
+  AC_DEFINE([WINDOWS], 0, [not running on windows])
 fi
 
 AC_CONFIG_FILES([Makefile 

@@ -610,9 +610,6 @@ void enter_store ();
 /* unix.c */
 int check_input ();
 void user_name ();
-int tilde ();
-FILE *tfopen ();
-int topen ();
 
 /* variable.c */
 
@@ -626,6 +623,3 @@ void change_character ();
 void wizard_create ();
 void wizard_simple_create ();
 
-/* call functions which expand tilde before calling open/fopen */
-#define open topen
-#define fopen tfopen

@@ -13,6 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+if HAVE_HELP2MAN
 man_MANS = $(GAME_NAME).6
 
 if WANT_UTILS
@@ -36,3 +37,4 @@ $(GAME_NAME)-tc.1: $(top_builddir)/utils/tc/src/$(GAME_NAME)-tc $(mandeps)
 
 $(GAME_NAME)-rcc.1: $(top_builddir)/utils/rcc/src/$(GAME_NAME)-rcc $(mandeps)
 	$(HELP2MAN) --name="race & class compiler for gmoria" --section="1" --info-page="$(GAME_NAME)-rcc" $(top_builddir)/utils/rcc/src/$(GAME_NAME)-rcc -o $@
+endif

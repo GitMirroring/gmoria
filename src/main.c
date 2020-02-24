@@ -67,6 +67,7 @@
 #include "externs.h"
 
 #include <string.h>
+#include <locale.h>
 
 #include <ctype.h>
 #include <stdlib.h>
@@ -81,6 +82,7 @@ void perror ();
 
 void exit ();
 
+char *homedir;
 
 static void char_inven_init ();
 static void init_m_level ();
@@ -89,12 +91,41 @@ static void init_t_level ();
 static void price_adjust ();
 #endif
 
+void
+init_homedir ()
+{
+  if (WINDOWS)
+    {
+      char dir[1024];
+      snprintf (dir, sizeof (dir), "%s/%s", getenv ("LOCALAPPDATA"), PACKAGE);
+      homedir = strdup (dir);
+    }
+  else
+    homedir = getenv ("HOME");
+  return;
+}
+
+static void
+init_config_files ()
+{
+  /* this is really for windows, to create the dir our stuff goes in.
+   * on linux our homedir is always there. */
+  init_homedir ();
+#if WINDOWS
+  if (homedir)
+    mkdir (homedir);
+#endif
+}
+
 /* Initialize, restore, and get the ball rolling.	-RAK-	*/
 int
 main (argc, argv)
      int argc;
      char *argv[];
 {
+  setlocale (LC_ALL, "");
+  init_config_files ();
+
   int32u seed;
   int generate;
   int result;
@@ -109,6 +140,7 @@ main (argc, argv)
   else
     keybinding = KEYBINDING_ORIGINAL;
 
+#if ! WINDOWS
   if (0 != setuid (getuid ()))
     {
       perror ("Can't set permissions correctly!  Setuid call failed.\n");
@@ -119,6 +151,7 @@ main (argc, argv)
       perror ("Can't set permissions correctly!  Setgid call failed.\n");
       exit (0);
     }
+#endif
 
 
   seed = 0;			/* let wizard specify rng seed */
@@ -233,10 +266,8 @@ main (argc, argv)
     snprintf(savefile, sizeof (savefile), "%s", argv[0]);
   else if ((p = getenv ("MORIA_SAV")) != NULL)
     snprintf (savefile, sizeof (savefile), "%s", p);
-  else if ((p = getenv ("HOME")) != NULL)
-    snprintf (savefile, sizeof (savefile), "%s/%s", p, "." GAME_NAME "-save");
   else
-    snprintf (savefile, sizeof (savefile), "%s", "." GAME_NAME "-save");
+    snprintf (savefile, sizeof (savefile), "%s/%s", homedir, "." GAME_NAME "-save");
 
 /* This restoration of a saved character may get ONLY the monster memory. In
    this case, get_char returns false. It may also resurrect a dead character

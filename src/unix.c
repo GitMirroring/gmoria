@@ -21,7 +21,6 @@
 /* defines NULL */
 #include <stdio.h>
 /* defines CTRL */
-#include <sys/ioctl.h>
 /* defines TRUE and FALSE */
 #include <curses.h>
 
@@ -44,13 +43,6 @@
    `topen' declaration.  */
 #include "externs.h"
 
-#include <pwd.h>
-#include <sys/errno.h>
-
-struct passwd *getpwuid ();
-struct passwd *getpwnam ();
-
-
 /* Provides for a timeout on input. Does a non-blocking read, consuming the
    data if any, and then returns 1 if data was read, zero otherwise.
 
@@ -71,6 +63,7 @@ int
 check_input (microsec)
      int microsec;
 {
+#if ! WINDOWS
   struct timeval tbuf;
   int ch;
   fd_set smask;
@@ -93,6 +86,8 @@ check_input (microsec)
     }
   else
     return 0;
+#endif
+  return 1;
 }
 
 #if 0
@@ -175,105 +170,3 @@ system_cmd (p)
   return 0;
 }
 #endif
-
-/* Find a default user name from the system. */
-void
-user_name (buf, buflen)
-     char *buf;
-     size_t buflen;
-{
-  extern char *getlogin ();
-  struct passwd *pwline;
-  register char *p;
-
-  p = getlogin ();
-  if (p && p[0])
-    {
-      snprintf (buf, buflen, "%s", p);
-    }
-  else
-    {
-      pwline = getpwuid ((int) getuid ());
-      if (pwline)
-	snprintf (buf, buflen, "%s", pwline->pw_name);
-    }
-  if (!buf[0])
-    snprintf (buf, buflen, "%s", "X");
-}
-
-/* expands a tilde at the beginning of a file name to a users home
-   directory */
-int
-tilde (file, exp, explen)
-     char *file, *exp;
-     size_t explen;
-{
-  *exp = '\0';
-  if (file)
-    {
-      if (*file == '~')
-	{
-	  char user[128];
-	  struct passwd *pw = NULL;
-	  int i = 0;
-
-	  user[0] = '\0';
-	  file++;
-	  while (*file != '/' && i < sizeof (user))
-	    user[i++] = *file++;
-	  user[i] = '\0';
-	  if (i == 0)
-	    {
-	      char *login = (char *) getlogin ();
-
-	      if (login != NULL)
-		snprintf (user, sizeof (user), "%s", login);
-	      else if ((pw = getpwuid (getuid ())) == NULL)
-		return 0;
-	    }
-	  if (pw == NULL && (pw = getpwnam (user)) == NULL)
-	    return 0;
-	  snprintf (exp, explen, "%s", pw->pw_dir);
-	}
-      size_t len = strlen (exp);
-      strncat (exp, file, explen - len);
-      return 1;
-    }
-  return 0;
-}
-
-/* undefine these so that tfopen and topen will work */
-#undef fopen
-#undef open
-
-/* open a file just as does fopen, but allow a leading ~ to specify a home
-   directory */
-FILE *
-tfopen (file, mode)
-     char *file;
-     char *mode;
-{
-  char buf[1024];
-  extern int errno;
-
-  if (tilde (file, buf, sizeof (buf)))
-    return (fopen (buf, mode));
-  errno = ENOENT;
-  return NULL;
-}
-
-/* open a file just as does open, but expand a leading ~ into a home directory
-   name */
-int
-topen (file, flags, mode)
-     char *file;
-     int flags, mode;
-{
-  char buf[1024];
-  extern int errno;
-
-  if (tilde (file, buf, sizeof (buf)))
-    return (open (buf, flags, mode));
-  errno = ENOENT;
-  return -1;
-}

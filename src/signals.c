@@ -61,7 +61,7 @@ signal_handler (sig)
   error_sig = sig;
 
   /* Allow player to think twice. Wizard may force a core dump. */
-  if (sig == SIGINT || sig == SIGQUIT)
+  if (sig == SIGINT)
     {
       if (death)
 	MSIGNAL (sig, SIG_IGN);	/* Can't quit after death. */
@@ -113,7 +113,9 @@ signal_handler (sig)
   restore_term ();
   /* always generate a core dump */
   MSIGNAL (sig, SIG_DFL);
+#if ! WINDOWS
   kill (getpid (), sig);
+#endif
   sleep (5);
   exit (1);
 }
@@ -139,7 +141,6 @@ signals ()
     error_sig = -1;
 }
 
-
 void
 init_signals ()
 {
@@ -149,25 +150,39 @@ init_signals ()
   MSIGNAL (SIGFPE, signal_handler);
 
   /* Ignore HANGUP, and let the EOF code take care of this case. */
+#ifdef SIGHUP
   MSIGNAL (SIGHUP, SIG_IGN);
+#endif
+#ifdef SIGQUIT
   MSIGNAL (SIGQUIT, signal_handler);
+#endif
   MSIGNAL (SIGILL, signal_handler);
+#ifdef SIGTRAP
   MSIGNAL (SIGTRAP, signal_handler);
+#endif
+#ifdef SIGIOT
   MSIGNAL (SIGIOT, signal_handler);
+#endif
 #ifdef SIGEMT			/* in BSD systems */
   MSIGNAL (SIGEMT, signal_handler);
 #endif
 #ifdef SIGDANGER		/* in SYSV systems */
   MSIGNAL (SIGDANGER, signal_handler);
 #endif
+#ifdef SIGKILL
   MSIGNAL (SIGKILL, signal_handler);
+#endif
+#ifdef SIGBUS
   MSIGNAL (SIGBUS, signal_handler);
+#endif
   MSIGNAL (SIGSEGV, signal_handler);
 #ifdef SIGSYS
   MSIGNAL (SIGSYS, signal_handler);
 #endif
   MSIGNAL (SIGTERM, signal_handler);
+#ifdef SIGPIPE
   MSIGNAL (SIGPIPE, signal_handler);
+#endif
 #ifdef SIGXCPU			/* BSD */
   MSIGNAL (SIGXCPU, signal_handler);
 #endif
