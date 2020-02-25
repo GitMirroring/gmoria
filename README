@@ -98,3 +98,38 @@ $ script -c /usr/local/bin/moria --timing=timing-file typescript-file
 and then to replay it:
 $ scriptreplay -t timing-file typescript-file
 
+
+Here's the cross-compile instructions on Ubuntu for Windows:
+
+sudo apt-get install git gcc automake autoconf make  libtool bison texinfo ncurses-dev gcc-mingw-w64 mingw-w64-tools mingw-w64
+
+
+wget http://ftp.gnu.org/pub/gnu/ncurses/ncurses-6.1.tar.gz
+tar -zxvf ncurses-6.1.tar.gz
+cd ncurses-6.1.tar.gz
+mkdir ~/ncurses
+./configure --host=x86_64-w64-mingw32 --enable-term-driver --enable-sp-funcs --prefix=$HOME/ncurses
+make
+sudo make install
+
+cd ~
+git clone https://git.savannah.nongnu.org/git/gmoria.git
+cd gmoria
+
+[change pdcurses to ncurses in autoconf.ac]  
+look for this line:
+  AC_CHECK_LIB(pdcurses,initscr,GAME_LIBS="$GAME_LIBS -lpdcurses",[echo "To build this software, you must install the pdcurses development package."; exit 1])
+and change it to this:
+  AC_CHECK_LIB(ncurses,initscr,GAME_LIBS="$GAME_LIBS -lncurses",[echo "To build this software, you must install the curses development package."; exit 1])
+
+
+./bootstrap
+./configure
+make
+make dist
+cp gmoria-5.7.3.tar.gz ..
+cd ..
+tar -zxvf gmoria-5.7.3.tar.gz
+cd gmoria-5.7.3
+LDFLAGS="-L$HOME/ncurses/lib -static" CPPFLAGS="-I$HOME/ncurses/include/ncurses -I$HOME/ncurses/include" ./configure --host=x86_64-w64-mingw32 
+make
