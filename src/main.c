@@ -75,13 +75,6 @@
 
 #include <time.h>
 
-long time ();
-char *getenv ();
-
-void perror ();
-
-void exit ();
-
 char *homedir;
 
 static void char_inven_init ();
