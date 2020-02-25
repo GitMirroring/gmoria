@@ -82,6 +82,7 @@ To build from the git repository, the steps are a little different:
 
 To run bootstrap, git is required.
 
+
 To Cross-compile on Fedora for Windows:
 
 1. sudo dnf install mingw32-pdcurses mingw32-gcc
