@@ -66,8 +66,14 @@ For the manual:
   makeinfo (texinfo package on fedora, and ubuntu)
   texi2dvi (texinfo-tex package on fedora, and texinfo package on ubuntu)
 
+Then do the normal thing to install:
 
-To build from the git repository, the build sequence is in this order:
+1. ./configure
+2. make
+3. sudo make install
+
+
+To build from the git repository, the steps are a little different:
 
 1. ./bootstrap [gets gnulib]
 2. ./configure 
@@ -75,13 +81,6 @@ To build from the git repository, the build sequence is in this order:
 4. sudo make install
 
 To run bootstrap, git is required.
-
-
-To build from the tar.gz file, the build sequence is in this order:
-1. ./configure
-2. make
-3. sudo make install
-
 
 To Cross-compile on Fedora for Windows:
 
