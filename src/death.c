@@ -41,18 +41,12 @@
    `topen' declaration.  */
 #include "externs.h"
 
-long lseek ();
-
 #ifndef L_SET
 #define L_SET 0
 #endif
 #ifndef L_INCR
 #define L_INCR 1
 #endif
-
-void exit ();
-
-long time ();
 
 static void
 date (day, daylen)
