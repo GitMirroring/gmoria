@@ -2,7 +2,6 @@
 @c This file uses the @command command introduced in Texinfo 4.0.
 @c %**start of header
 @setfilename moria-mc.info
-@setcontentsaftertitlepage
 @settitle Monster Compiler for gmoria
 @finalout
 @setchapternewpage odd
