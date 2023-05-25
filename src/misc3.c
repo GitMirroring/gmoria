@@ -2513,7 +2513,7 @@ mmove (dir, y, x)
      register int *y, *x;
 {
   register int new_row = 0, new_col = 0;
-  int bool;
+  int bol;
 
   switch (dir)
     {
@@ -2554,15 +2554,15 @@ mmove (dir, y, x)
       new_col = *x + 1;
       break;
     }
-  bool = FALSE;
+  bol = FALSE;
   if ((new_row >= 0) && (new_row < cur_height)
       && (new_col >= 0) && (new_col < cur_width))
     {
       *y = new_row;
       *x = new_col;
-      bool = TRUE;
+      bol = TRUE;
     }
-  return (bool);
+  return (bol);
 }
 
 /* Saving throws for player character.		-RAK-	*/
