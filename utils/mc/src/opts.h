@@ -19,6 +19,7 @@
 #ifndef MC_OPTS_H
 #define MC_OPTS_H
 
+#include "config.h"
 #include <stdio.h>
 struct mc_arguments_t
 {

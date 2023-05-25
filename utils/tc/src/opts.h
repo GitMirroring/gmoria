@@ -19,6 +19,7 @@
 #ifndef TC_OPTS_H
 #define TC_OPTS_H
 
+#include "config.h"
 #include <stdio.h>
 struct tc_arguments_t
 {

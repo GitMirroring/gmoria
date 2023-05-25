@@ -18,9 +18,9 @@
 */
 
 /* Must read this before externs.h, as some global declarations use FILE. */
+#include "config.h"
 #include <stdio.h>
 
-#include "config.h"
 #include "constant.h"
 #include "types.h"
 

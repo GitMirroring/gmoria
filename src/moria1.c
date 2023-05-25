@@ -17,11 +17,11 @@
    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 
+#include "config.h"
 #include <stdio.h>
 #include <ctype.h>
 #include <stdlib.h>
 
-#include "config.h"
 #include "constant.h"
 #include "types.h"
 #include "externs.h"

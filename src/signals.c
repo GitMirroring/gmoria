@@ -22,9 +22,9 @@
 
 /* To find out what system we're on.  */
 
+#include "config.h"
 #include <stdio.h>
 
-#include "config.h"
 #include "constant.h"
 
 #include <sys/types.h>

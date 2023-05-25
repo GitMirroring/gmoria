@@ -19,6 +19,7 @@
 #ifndef RCC_OPTS_H
 #define RCC_OPTS_H
 
+#include "config.h"
 #include <stdio.h>
 struct rcc_arguments_t
 {

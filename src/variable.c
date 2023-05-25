@@ -15,6 +15,7 @@
    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 
+#include "config.h"
 char *copyright[6] = {
   "Copyright (c) 1989-94 James E. Wilson, Robert A. Keoneke",
   "",
@@ -26,7 +27,6 @@ char *copyright[6] = {
 
 #include <stdio.h>
 
-#include "config.h"
 #include "constant.h"
 #include "types.h"
 

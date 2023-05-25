@@ -18,13 +18,13 @@
 */
 
 
+#include "config.h"
 /* defines NULL */
 #include <stdio.h>
 /* defines CTRL */
 /* defines TRUE and FALSE */
 #include <curses.h>
 
-#include "config.h"
 #include "constant.h"
 #include "types.h"
 
