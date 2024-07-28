@@ -25,6 +25,7 @@
 #include <string.h>
 
 #include <curses.h>
+#include <termcap.h>
 
 
 #include <ctype.h>
@@ -65,10 +66,10 @@ static WINDOW *savescr;		/* Spare window for saving the screen. -CJS- */
    Handle the stop and start signals. This ensures that the log
    is up to date, and that the terminal is fully reset and
    restored.  */
-int
+void
 suspend ()
 {
-  return 0;
+  return;
 }
 #endif
 
@@ -184,65 +185,13 @@ restore_term ()
     return;
   put_qio ();			/* Dump any remaining buffer */
   /* this moves curses to bottom right corner */
-  mvcur (stdscr->_cury, stdscr->_curx, LINES - 1, 0);
+  //mvcur (stdscr->_cury, stdscr->_curx, LINES - 1, 0);
   endwin ();			/* exit curses */
   fflush (stdout);
   /* restore the saved values of the special chars */
   curses_on = FALSE;
 }
 
-
-void
-shell_out ()
-{
-#if ! WINDOWS
-  struct termios tbuf;
-  int val;
-  char *str;
-
-  save_screen ();
-  /* clear screen and print 'exit' message */
-  clear_screen ();
-  put_buffer ("[Entering shell, type 'exit' to resume your game.]\n", 0, 0);
-  put_qio ();
-
-  //ioctl (0, TCGETA, (char *) &tbuf);
-  /* would call nl() here if could use nl()/nonl(), see moriaterm() */
-  use_value nocbreak();
-  use_value echo ();
-  use_value nl ();
-  ignore_signals ();
-  val = fork ();
-  if (val == 0)
-    {
-      default_signals ();
-      /* close scoreboard descriptor */
-      fclose (highscore_fp);
-      if ((str = getenv ("SHELL")))
-	execl (str, str, (char *) 0);
-      else
-	execl ("/bin/sh", "sh", (char *) 0);
-      msg_print ("Cannot execute shell.");
-      exit (1);
-    }
-  if (val == -1)
-    {
-      msg_print ("Fork failed. Try again.");
-      return;
-    }
-  wait ((int *) 0);
-  restore_signals ();
-  /* restore the cave to the screen */
-  restore_screen ();
-  use_value crmode ();
-  use_value noecho ();
-  /* would call nonl() here if could use nl()/nonl(), see moriaterm() */
-  /* disable all of the local special characters except the suspend char */
-  /* have to disable ^Y for tunneling */
-  ioctl (0, TCSETA, (char *) &tbuf);
-  wrefresh (curscr);
-#endif
-}
 
 /* Returns a single character input from the terminal.	This silently -CJS-
    consumes ^R to redraw the screen and reset the terminal, so that this

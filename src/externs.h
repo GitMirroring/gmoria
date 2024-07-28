@@ -228,14 +228,13 @@ void ident_char ();
 
 /* io.c */
 #ifdef SIGTSTP
-int suspend ();
+void suspend ();
 #endif
 void init_curses ();
 void moriaterm ();
 void put_buffer ();
 void put_qio ();
 void restore_term ();
-void shell_out ();
 char inkey ();
 void flush ();
 void erase_line ();

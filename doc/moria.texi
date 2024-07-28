@@ -901,9 +901,7 @@ merely continues as before, except that resting, running,
 repeated commands, etc will be terminated.  The game can be suspended
 with CTRL+Z, and return to the original command shell.
 In this case, @emph{moria} is not terminated, and may be restarted at
-any time from the shell.  Alternatively, the special command @code{!}
-is available to run any normal shell command.  When it is complete, 
-@emph{moria} will restart.
+any time from the shell.
 
 For many input requests or queries, the special character ESCAPE
 will abort the command.  For the "@t{-more-}" message prompts, any of

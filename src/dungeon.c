@@ -1219,11 +1219,6 @@ do_command (com_val)
       scribe_object ();
       free_turn_flag = TRUE;
       break;
-    case '!':			/* (!) escape to the shell */
-    case '$':
-      shell_out ();
-      free_turn_flag = TRUE;
-      break;
     case ESCAPE:		/* (ESC)   do nothing. */
     case ' ':			/* (space) do nothing. */
       free_turn_flag = TRUE;

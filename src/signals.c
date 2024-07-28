@@ -47,7 +47,7 @@ unsigned sleep ();
 static int error_sig = -1;
 static int signal_count = 0;
 
-static int
+static void
 signal_handler (sig)
      int sig;
 {
@@ -56,7 +56,7 @@ signal_handler (sig)
     {
       if (++signal_count > 10)	/* Be safe. We will die if persistent enough. */
 	MSIGNAL (sig, SIG_DFL);
-      return 0;
+      return;
     }
   error_sig = sig;
 
@@ -79,7 +79,7 @@ signal_handler (sig)
 	      if (wait_for_more)
 		put_buffer (" -more-", MSG_LINE, 0);
 	      put_qio ();
-	      return 0;		/* OK. We don't quit. */
+	      return;		/* OK. We don't quit. */
 	    }
 	  snprintf (died_from, sizeof (died_from), "%s", "Interrupting");
 	}
