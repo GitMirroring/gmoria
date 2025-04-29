@@ -2618,7 +2618,7 @@ void FillClassFlagsInRaces()
   //and we fill in the bitwise field "race_type.rtclass"
   char *argz = NULL;
   size_t argz_len = 0;
-  const char *entry = NULL;
+  char *entry = NULL;
   int type;
   int num_races = St_TableSize(raceT_P);
   generic_t gval;
