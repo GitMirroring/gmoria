@@ -27,6 +27,8 @@ gmoria 5.x does not understand Umoria 4.87 savefiles.  The changes to the
 game are so great, that supporting the old savefile format is not worth
 the effort.
 
+gmoria 5.x is subtly different from Umoria, it is improved in minor ways.
+
 This version of the software is different than Umoria 5.7 in the following ways:
 
 1. PDF and HTML manuals are included in texinfo format.
@@ -49,6 +51,12 @@ gmoria uses gnulib which targets many operating systems, and ncurses is everywhe
 13. Added class titles for female characters.
 14. No longer spawning monsters on top of rubble.
 
+The sources are quite similar to Umoria but there are modernizations like
+migrating away from K&R-style function declarations, and filling out
+incomplete function prototypes as the default C standard slowly changes in
+GCC turns these into warnings and errors.  The identation is also changed,
+I realize it's not a popular indentation format but it's the one I prefer,
+which is the GNU Standard indentation found in many GNU projects.
 
 To build this software from the tarball you need the following:
 
