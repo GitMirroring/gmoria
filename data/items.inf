@@ -754,7 +754,7 @@ treasure "& Pair of Soft Leather Shoes" : not_stackable {
 
 treasure "& Pair of Soft Leather Boots" : not_stackable {
 	   kind: BOOTS;		   letter: "]";	  level: 4;	quantity: 1;
-	 relsubval: 2;		     cost: 7;	 weight: 20;	      p1: 0;
+	 relsubval: 3;		     cost: 7;	 weight: 20;	      p1: 0;
 	  to_ac: 0;		   to_hit: 0;	 to_dam: 0;	      ac: 2;
 	 damage: 1|1;
            sold: by_armoury;
@@ -762,7 +762,7 @@ treasure "& Pair of Soft Leather Boots" : not_stackable {
 
 treasure "& Pair of Hard Leather Boots" : not_stackable {
 	   kind: BOOTS;		   letter: "]";	  level: 6;	quantity: 1;
-	 relsubval: 3;		     cost: 12;	 weight: 40;	      p1: 0;
+	 relsubval: 4;		     cost: 12;	 weight: 40;	      p1: 0;
 	  to_ac: 0;		   to_hit: 0;	 to_dam: 0;	      ac: 3;
 	 damage: 1|1;
 };
