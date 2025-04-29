@@ -24,7 +24,7 @@
 
 #include <string.h>
 
-static void replace_spot ();
+static void replace_spot (int y, int x, int typ);
 
 /* Following are spell procedure/functions			-RAK-	*/
 /* These routines are commonly used in the scroll, potion, wands, and	 */
@@ -32,11 +32,7 @@ static void replace_spot ();
 /* Now included are creature spells also.		       -RAK    */
 
 void
-monster_name (m_name, m_namesiz, m_ptr, r_ptr)
-     char *m_name;
-     size_t m_namesiz;
-     monster_type *m_ptr;
-     creature_type *r_ptr;
+monster_name (char *m_name, size_t m_namesiz, monster_type *m_ptr, creature_type *r_ptr)
 {
   if (!m_ptr->ml)
     snprintf (m_name, m_namesiz, "%s", "It");
@@ -45,11 +41,7 @@ monster_name (m_name, m_namesiz, m_ptr, r_ptr)
 }
 
 void
-lower_monster_name (m_name, m_namesiz, m_ptr, r_ptr)
-     char *m_name;
-     size_t m_namesiz;
-     monster_type *m_ptr;
-     creature_type *r_ptr;
+lower_monster_name (char *m_name, size_t m_namesiz, monster_type *m_ptr, creature_type *r_ptr)
 {
   if (!m_ptr->ml)
     snprintf (m_name, m_namesiz, "%s", "it");
@@ -59,8 +51,7 @@ lower_monster_name (m_name, m_namesiz, m_ptr, r_ptr)
 
 /* Sleep creatures adjacent to player			-RAK-	*/
 int
-sleep_monsters1 (y, x)
-     int y, x;
+sleep_monsters1 (int y, int x)
 {
   register int i, j;
   register cave_type *c_ptr;
@@ -254,8 +245,7 @@ detect_invisible ()
 /* Light an area: 1.  If corridor  light immediate area -RAK-*/
 /*		  2.  If room  light entire room plus immediate area.     */
 int
-light_area (y, x)
-     register int y, x;
+light_area (register int y, register int x)
 {
   register int i, j, light;
 
@@ -278,8 +268,7 @@ light_area (y, x)
 
 /* Darken an area, opposite of light area		-RAK-	*/
 int
-unlight_area (y, x)
-     int y, x;
+unlight_area (int y, int x)
 {
   register int i, j;
   int tmp1, tmp2, unlight;
@@ -395,8 +384,7 @@ ident_spell ()
 
 /* Get all the monsters on the level pissed off.	-RAK-	*/
 int
-aggravate_monster (dis_affect)
-     int dis_affect;
+aggravate_monster (int dis_affect)
 {
   register int i, aggravate;
   register monster_type *m_ptr;
@@ -554,8 +542,7 @@ detect_monsters ()
 /* Leave a line of light in given dir, blue light can sometimes	*/
 /* hurt creatures.				       -RAK-   */
 void
-light_line (dir, y, x)
-     int dir, y, x;
+light_line (int dir, int y, int x)
 {
   register int i;
   register cave_type *c_ptr;
@@ -625,8 +612,7 @@ light_line (dir, y, x)
 
 /* Light line in all directions				-RAK-	*/
 void
-starlite (y, x)
-     register int y, x;
+starlite (register int y, register int x)
 {
   register int i;
 
@@ -640,8 +626,7 @@ starlite (y, x)
 
 /* Disarms all traps/chests in a given direction	-RAK-	*/
 int
-disarm_all (dir, y, x)
-     int dir, y, x;
+disarm_all (int dir, int y, int x)
 {
   register cave_type *c_ptr;
   register inven_type *t_ptr;
@@ -690,11 +675,7 @@ disarm_all (dir, y, x)
 
 /* Return flags for given type area affect		-RAK-	*/
 void
-get_flags (typ, weapon_type, harm_type, destroy)
-     int typ;
-     int32u *weapon_type;
-     int *harm_type;
-     int (**destroy) ();
+get_flags (int typ, int32u *weapon_type, int *harm_type, int (**destroy) (inven_type *))
 {
   switch (typ)
     {
@@ -741,14 +722,12 @@ get_flags (typ, weapon_type, harm_type, destroy)
 
 /* Shoot a bolt in a given direction			-RAK-	*/
 void
-fire_bolt (typ, dir, y, x, dam, bolt_typ)
-     int typ, dir, y, x, dam;
-     char *bolt_typ;
+fire_bolt (int typ, int dir, int y, int x, int dam, char *bolt_typ)
 {
   int i, oldy, oldx, dist, flag;
   int32u weapon_type;
   int harm_type;
-  int (*dummy) ();
+  int (*dummy) (inven_type *);
   register cave_type *c_ptr;
   register monster_type *m_ptr;
   register creature_type *r_ptr;
@@ -833,15 +812,13 @@ fire_bolt (typ, dir, y, x, dam, bolt_typ)
 /* Shoot a ball in a given direction.  Note that balls have an	*/
 /* area affect.					      -RAK-   */
 void
-fire_ball (typ, dir, y, x, dam_hp, descrip)
-     int typ, dir, y, x, dam_hp;
-     char *descrip;
+fire_ball (int typ, int dir, int y, int x, int dam_hp, char *descrip)
 {
   register int i, j;
   int dam, max_dis, thit, tkill, k, tmp;
   int oldy, oldx, dist, flag, harm_type;
   int32u weapon_type;
-  int (*destroy) ();
+  int (*destroy) (inven_type *);
   register cave_type *c_ptr;
   register monster_type *m_ptr;
   register creature_type *r_ptr;
@@ -971,16 +948,13 @@ fire_ball (typ, dir, y, x, dam_hp, descrip)
 /* Breath weapon works like a fire_ball, but affects the player. */
 /* Note the area affect.			      -RAK-   */
 void
-breath (typ, y, x, dam_hp, ddesc, monptr)
-     int typ, y, x, dam_hp;
-     char *ddesc;
-     int monptr;
+breath (int typ, int y, int x, int dam_hp, char *ddesc, int monptr)
 {
   register int i, j;
   int dam, max_dis, harm_type;
   int32u weapon_type;
   int32u tmp, treas;
-  int (*destroy) ();
+  int (*destroy) (inven_type *);
   register cave_type *c_ptr;
   register monster_type *m_ptr;
   register creature_type *r_ptr;
@@ -1083,8 +1057,7 @@ breath (typ, y, x, dam_hp, ddesc, monptr)
 
 /* Recharge a wand, staff, or rod.  Sometimes the item breaks. -RAK-*/
 int
-recharge (num)
-     register int num;
+recharge (register int num)
 {
   int i, j, item_val;
   register int res;
@@ -1128,8 +1101,7 @@ recharge (num)
 
 /* Increase or decrease a creatures hit points		-RAK-	*/
 int
-hp_monster (dir, y, x, dam)
-     int dir, y, x, dam;
+hp_monster (int dir, int y, int x, int dam)
 {
   register int i;
   int flag, dist, monster;
@@ -1178,8 +1150,7 @@ hp_monster (dir, y, x, dam)
 
 /* Drains life; note it must be living.		-RAK-	*/
 int
-drain_life (dir, y, x)
-     int dir, y, x;
+drain_life (int dir, int y, int x)
 {
   register int i;
   int flag, dist, drain;
@@ -1234,8 +1205,7 @@ drain_life (dir, y, x)
 /* Increase or decrease a creatures speed		-RAK-	*/
 /* NOTE: cannot slow a winning creature (BALROG)		 */
 int
-speed_monster (dir, y, x, spd)
-     int dir, y, x, spd;
+speed_monster (int dir, int y, int x, int spd)
 {
   int flag, dist, speed;
   register cave_type *c_ptr;
@@ -1293,8 +1263,7 @@ speed_monster (dir, y, x, spd)
 
 /* Confuse a creature					-RAK-	*/
 int
-confuse_monster (dir, y, x)
-     int dir, y, x;
+confuse_monster (int dir, int y, int x)
 {
   int flag, dist, confuse;
   register cave_type *c_ptr;
@@ -1352,8 +1321,7 @@ confuse_monster (dir, y, x)
 
 /* Sleep a creature.					-RAK-	*/
 int
-sleep_monster (dir, y, x)
-     int dir, y, x;
+sleep_monster (int dir, int y, int x)
 {
   int flag, dist, sleep;
   register cave_type *c_ptr;
@@ -1403,8 +1371,7 @@ sleep_monster (dir, y, x)
 
 /* Turn stone to mud, delete wall.			-RAK-	*/
 int
-wall_to_mud (dir, y, x)
-     int dir, y, x;
+wall_to_mud (int dir, int y, int x)
 {
   int i, wall, dist;
   bigvtype out_val, tmp_str;
@@ -1496,8 +1463,7 @@ wall_to_mud (dir, y, x)
 
 /* Destroy all traps and doors in a given direction	-RAK-	*/
 int
-td_destroy2 (dir, y, x)
-     int dir, y, x;
+td_destroy2 (int dir, int y, int x)
 {
   register int destroy2, dist;
   register cave_type *c_ptr;
@@ -1543,8 +1509,7 @@ td_destroy2 (dir, y, x)
 /* Polymorph a monster					-RAK-	*/
 /* NOTE: cannot polymorph a winning creature (BALROG)		 */
 int
-poly_monster (dir, y, x)
-     int dir, y, x;
+poly_monster (int dir, int y, int x)
 {
   int dist, flag, poly;
   register cave_type *c_ptr;
@@ -1595,8 +1560,7 @@ poly_monster (dir, y, x)
 
 /* Create a wall.					-RAK-	*/
 int
-build_wall (dir, y, x)
-     int dir, y, x;
+build_wall (int dir, int y, int x)
 {
   register int i;
   int build, damage, dist, flag;
@@ -1670,8 +1634,7 @@ build_wall (dir, y, x)
 
 /* Replicate a creature					-RAK-	*/
 int
-clone_monster (dir, y, x)
-     int dir, y, x;
+clone_monster (int dir, int y, int x)
 {
   register cave_type *c_ptr;
   register int dist, flag;
@@ -1699,8 +1662,7 @@ clone_monster (dir, y, x)
 
 /* Move the creature record to a new location		-RAK-	*/
 void
-teleport_away (monptr, dis)
-     int monptr, dis;
+teleport_away (int monptr, int dis)
 {
   register int yn, xn, ctr;
   register monster_type *m_ptr;
@@ -1737,8 +1699,7 @@ teleport_away (monptr, dis)
 
 /* Teleport player to spell casting creature		-RAK-	*/
 void
-teleport_to (ny, nx)
-     int ny, nx;
+teleport_to (int ny, int nx)
 {
   int dis, ctr, y, x;
   register int i, j;
@@ -1778,8 +1739,7 @@ teleport_to (ny, nx)
 
 /* Teleport all creatures in a given direction away	-RAK-	*/
 int
-teleport_monster (dir, y, x)
-     int dir, y, x;
+teleport_monster (int dir, int y, int x)
 {
   register int flag, result, dist;
   register cave_type *c_ptr;
@@ -1880,8 +1840,7 @@ resist_poison_gas()
 /* Change speed of any creature .			-RAK-	*/
 /* NOTE: cannot slow a winning creature (BALROG)		 */
 int
-speed_monsters (spd)
-     int spd;
+speed_monsters (int spd)
 {
   register int i, speed;
   register monster_type *m_ptr;
@@ -2049,8 +2008,7 @@ detect_evil ()
 
 /* Change players hit points in some manner		-RAK-	*/
 int
-hp_player (num)
-     int num;
+hp_player (int num)
 {
   register int res;
   register struct misc *m_ptr;
@@ -2280,9 +2238,7 @@ create_food ()
 /* Attempts to destroy a type of creature.  Success depends on	*/
 /* the creatures level VS. the player's level		 -RAK-	 */
 int
-dispel_creature (cflag, damage)
-     int cflag;
-     int damage;
+dispel_creature (int cflag, int damage)
 {
   register int i;
   int k, dispel;
@@ -2464,8 +2420,7 @@ lose_chr ()
 
 /* Lose experience					-RAK-	*/
 void
-lose_exp (amount)
-     int32 amount;
+lose_exp (int32 amount)
 {
   register int i;
   register struct misc *m_ptr;
@@ -2529,8 +2484,7 @@ slow_poison ()
 
 /* Bless						-RAK-	*/
 void
-bless (amount)
-     int amount;
+bless (int amount)
 {
   py.flags.blessed += amount;
 }
@@ -2538,16 +2492,14 @@ bless (amount)
 
 /* Detect Invisible for period of time			-RAK-	*/
 void
-detect_inv2 (amount)
-     int amount;
+detect_inv2 (int amount)
 {
   py.flags.detect_inv += amount;
 }
 
 
 static void
-replace_spot (y, x, typ)
-     int y, x, typ;
+replace_spot (int y, int x, int typ)
 {
   register cave_type *c_ptr;
 
@@ -2590,8 +2542,7 @@ replace_spot (y, x, typ)
 /*	  as teleporting to another level.  This will NOT win the*/
 /*	  game.						       */
 void
-destroy_area (y, x)
-     register int y, x;
+destroy_area (register int y, register int x)
 {
   register int i, j, k;
 
@@ -2616,11 +2567,10 @@ destroy_area (y, x)
 
 
 /* Enchants a plus onto an item.			-RAK-	*/
+/* maximum bonus allowed; usually 10, but weapon's maximum damage
+   when enchanting melee weapons to damage */
 int
-enchant (plusses, limit)
-     int16 *plusses;
-     int16 limit;		/* maximum bonus allowed; usually 10, but weapon's maximum damage
-				   when enchanting melee weapons to damage */
+enchant (int16 *plusses, int16 limit)
 {
   register int chance, res;
 

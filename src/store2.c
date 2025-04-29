@@ -25,8 +25,6 @@
 #include <string.h>
 #include <stdlib.h>
 
-long atol ();
-
 static char *comment1[14] = {
   "Done!", "Accepted!", "Fine.", "Agreed!", "Ok.", "Taken!",
   "You drive a hard bargain, but taken.",
@@ -124,9 +122,7 @@ prt_comment1 ()
 
 /* %A1 is offer, %A2 is asking.		*/
 static void
-prt_comment2 (offer, asking, final)
-     int32 offer, asking;
-     int final;
+prt_comment2 (int32 offer, int32 asking, int final)
 {
   vtype comment;
 
@@ -142,9 +138,7 @@ prt_comment2 (offer, asking, final)
 
 
 static void
-prt_comment3 (offer, asking, final)
-     int32 offer, asking;
-     int final;
+prt_comment3 (int32 offer, int32 asking, int final)
 {
   vtype comment;
 
@@ -200,8 +194,7 @@ display_commands ()
 
 /* Displays the set of commands				-RAK-	*/
 static void
-haggle_commands (typ)
-     int typ;
+haggle_commands (int typ)
 {
   if (typ == -1)
     prt ("Specify an asking-price in gold pieces.", 21, 0);
@@ -214,8 +207,7 @@ haggle_commands (typ)
 
 /* Displays a single item in a store's inventory */
 static void
-display_item (store_num, pos)
-     int store_num, pos;
+display_item (int store_num, int pos)
 {
   register int i;
   register int j;
@@ -267,8 +259,7 @@ display_item (store_num, pos)
 
 /* Displays a store's inventory				-RAK-	*/
 static void
-display_inventory (store_num, start)
-     int store_num, start;
+display_inventory (int store_num, int start)
 {
   register store_type *s_ptr;
   register int i, j, stop;
@@ -307,8 +298,7 @@ store_prt_gold ()
 
 /* Displays store					-RAK-	*/
 static void
-display_store (store_num, cur_top)
-     int store_num, cur_top;
+display_store (int store_num, int cur_top)
 {
   register store_type *s_ptr;
 
@@ -325,10 +315,7 @@ display_store (store_num, cur_top)
 
 /* Get the ID of a store item and return it's value	-RAK-	*/
 static int
-get_store_item (com_val, pmt, i, j)
-     int *com_val;
-     char *pmt;
-     register int i, j;
+get_store_item (int *com_val, char *pmt, register int i, register int j)
 {
   char command;
   vtype out_val;
@@ -356,8 +343,7 @@ get_store_item (com_val, pmt, i, j)
 
 /* Increase the insult counter and get angry if too many -RAK-	*/
 static int
-increase_insults (store_num)
-     int store_num;
+increase_insults (int store_num)
 {
   register int increase;
   register store_type *s_ptr;
@@ -379,8 +365,7 @@ increase_insults (store_num)
 
 /* Decrease insults					-RAK-	*/
 static void
-decrease_insults (store_num)
-     int store_num;
+decrease_insults (int store_num)
 {
   register store_type *s_ptr;
 
@@ -392,8 +377,7 @@ decrease_insults (store_num)
 
 /* Have insulted while haggling				-RAK-	*/
 static int
-haggle_insults (store_num)
-     int store_num;
+haggle_insults (int store_num)
 {
   register int haggle;
 
@@ -410,10 +394,7 @@ haggle_insults (store_num)
 
 
 static int
-get_haggle (comment, new_offer, num_offer)
-     char *comment;
-     int32 *new_offer;
-     int num_offer;
+get_haggle (char *comment, int32u *new_offer, int num_offer)
 {
   register int32 i;
   vtype out_val, default_offer;
@@ -488,11 +469,7 @@ get_haggle (comment, new_offer, num_offer)
 
 
 static int
-receive_offer (store_num, comment, new_offer, last_offer, num_offer, factor)
-     int store_num;
-     char *comment;
-     register int32 *new_offer, last_offer;
-     int num_offer, factor;
+receive_offer (int store_num, char *comment, register int32u *new_offer, register int last_offer, int num_offer, int factor)
 {
   register int flag;
   register int receive;
@@ -528,11 +505,7 @@ receive_offer (store_num, comment, new_offer, last_offer, num_offer, factor)
 
 /* Haggling routine					-RAK-	*/
 static int
-purchase_haggle (store_num, price, item, best_price)
-     int store_num;
-     int *price;
-     inven_type *item;
-     int *best_price;
+purchase_haggle (int store_num, int *price, inven_type *item, int *best_price)
 {
   int32 max_sell, min_sell, max_buy;
   int32 cost, cur_ask, final_ask, min_offer;
@@ -737,11 +710,7 @@ purchase_haggle (store_num, price, item, best_price)
 
 /* Haggling routine					-RAK-	*/
 static int
-sell_haggle (store_num, price, item, item_val)
-     int store_num;
-     int *price;
-     inven_type *item;
-     int item_val;
+sell_haggle (int store_num, int *price, inven_type *item, int item_val)
 {
   int32 max_sell, max_buy, min_buy;
   int32 cost, cur_ask, final_ask, min_offer;
@@ -988,9 +957,7 @@ the price.");
 
 /* Buy an item from a store				-RAK-	*/
 static int
-store_purchase (store_num, cur_top)
-     int store_num;
-     int *cur_top;
+store_purchase (int store_num, int *cur_top)
 {
   int price;
   register int i, choice;
@@ -1107,8 +1074,7 @@ store_purchase (store_num, cur_top)
 
 /* Sell an item to the store				-RAK-	*/
 static int
-store_sell (store_num, cur_top)
-     int store_num, *cur_top;
+store_sell (int store_num, int *cur_top)
 {
   int item_val, item_pos;
   int price;
@@ -1205,8 +1171,7 @@ store_sell (store_num, cur_top)
 
 /* Entering a store					-RAK-	*/
 void
-enter_store (store_num)
-     int store_num;
+enter_store (int store_num)
 {
   int cur_top, tmp_chr;
   char command;
@@ -1236,7 +1201,7 @@ enter_store (store_num)
 		      cur_top += 12;
 		      if (cur_top >= s_ptr->store_ctr)
 			cur_top = 0;
-		      display_inventory (store_num, cur_top, FALSE);
+		      display_inventory (store_num, cur_top);
 		    }
 		  break;
 		case 'E':

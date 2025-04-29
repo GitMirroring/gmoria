@@ -122,7 +122,7 @@ extern int32 max_score;
 extern owner_type owners[MAX_OWNERS];
 extern store_type store[MAX_STORES];
 extern int16u store_choice[MAX_STORES][STORE_CHOICES];
-extern int (*store_buy[MAX_STORES]) ();
+extern int (*store_buy[MAX_STORES]) (int);
 
 /* Following are treasure arrays	and variables			*/
 extern treasure_type object_list[MAX_OBJECTS];
@@ -177,35 +177,35 @@ extern int light_flag;
 void create_character ();
 
 /* creature.c */
-void update_mon ();
-int multiply_monster ();
-void creatures ();
+void update_mon (int monptr);
+int multiply_monster ( int y, int x, int cr_index, int monptr);
+void creatures ( int attack);
 
 /* death.c */
-void display_scores ();
+void display_scores (int show_player);
 int duplicate_character ();
 int32 total_points ();
 void exit_game ();
 
 /* desc.c */
-int is_a_vowel ();
+int is_a_vowel ( char ch);
 void magic_init ();
-int16 object_offset ();
-void known1 ();
-int known1_p ();
-void known2 ();
-int known2_p ();
-void clear_known2 ();
-void clear_empty ();
-void store_bought ();
-int store_bought_p ();
-void sample ();
-void identify ();
-void unmagic_name ();
-void objdes ();
-void invcopy ();
-void desc_charges ();
-void desc_remain ();
+int16 object_offset ( inven_type *t_ptr);
+void known1 ( inven_type *i_ptr);
+int known1_p (inven_type *i_ptr);
+void known2 ( inven_type *i_ptr);
+int known2_p (inven_type *i_ptr);
+void clear_known2 ( inven_type *i_ptr);
+void clear_empty (inven_type *i_ptr);
+void store_bought (inven_type *i_ptr);
+int store_bought_p (inven_type *i_ptr);
+void sample (inven_type *i_ptr);
+void identify (int *item);
+void unmagic_name (inven_type *i_ptr);
+void objdes ( char *out_val, size_t out_val_len, register inven_type *i_ptr, int pref);
+void invcopy ( register inven_type *to, int from_index);
+void desc_charges (int item_val);
+void desc_remain ( int item_val);
 
 /* dungeon.c */
 void dungeon ();
@@ -215,10 +215,10 @@ void eat ();
 
 /* files.c */
 void init_scorefile ();
-void helpfile ();
+void helpfile (char *filename);
 void display_news();
 void print_objects ();
-int file_character ();
+int file_character ( char *filename1);
 
 /* generate.c */
 void generate_cave ();
@@ -228,29 +228,29 @@ void ident_char ();
 
 /* io.c */
 #ifdef SIGTSTP
-void suspend ();
+void suspend (int);
 #endif
 void init_curses ();
 void moriaterm ();
-void put_buffer ();
+void put_buffer ( char *out_str, int row, int col);
 void put_qio ();
 void restore_term ();
 char inkey ();
 void flush ();
-void erase_line ();
+void erase_line ( int row, int col);
 void clear_screen ();
-void clear_from ();
-void print ();
-void move_cursor_relative ();
-void count_msg_print ();
-void prt ();
-void move_cursor ();
-void msg_print ();
-int get_check ();
-int get_com ();
-int get_string ();
-void pause_line ();
-void pause_exit ();
+void clear_from ( int row);
+void print ( char ch, int row, int col);
+void move_cursor_relative ( int row, int col);
+void count_msg_print ( char *p);
+void prt ( char *str_buff, int row, int col);
+void move_cursor ( int row, int col);
+void msg_print ( char *str_buff);
+int get_check ( char *prompt);
+int get_com ( char *prompt, char *command);
+int get_string ( char *in_str, int row, int column, int slen);
+void pause_line ( int prt_line);
+void pause_exit ( int prt_line, int delay);
 void save_screen ();
 void restore_screen ();
 void bell ();
@@ -259,60 +259,58 @@ void screen_map ();
 /* magic.c */
 void cast ();
 
-/* main.c */
-int main ();
-
 /* misc1.c */
-void init_seeds ();
-void set_seed ();
+void init_seeds (int32u seed);
+void set_seed (int32u seed);
 void reset_seed ();
-int randint ();
-int randnor ();
-int bit_pos ();
-int in_bounds ();
+int randint ( int maxval);
+int randnor ( int mean, int stand);
+int bit_pos (int32u *test);
+int in_bounds (int y, int x);
 void panel_bounds ();
-int get_panel ();
-int panel_contains ();
-int distance ();
-int next_to_walls ();
-int next_to_corr ();
-int damroll ();
-int pdamroll ();
-int los ();
-unsigned char loc_symbol ();
-int test_light ();
+int get_panel (int y, int x, int force);
+int panel_contains (register int y, register int x);
+int distance (int y1, int x1, int y2, int x2);
+int next_to_walls (register int y, register int x);
+int next_to_corr (register int y, register int x);
+int damroll (int num, int sides);
+int pdamroll ( int8u *array);
+int los ( int fromY, int fromX, int toY, int toX);
+unsigned char loc_symbol (int y, int x);
+int test_light (int y, int x);
 void prt_map ();
 int compact_monsters ();
-void add_food ();
+void add_food (int num);
 int popm ();
-int max_hp ();
-int place_monster ();
+int max_hp ( int8u *array);
+int place_monster (register int y, register int x, register int z, int slp);
 void place_win_monster ();
-int get_mons_num ();
-void alloc_monster ();
-int summon_monster ();
-int summon_undead ();
+int get_mons_num (int level);
+void alloc_monster (int num, int dis, int slp);
+int summon_monster (int *y, int *x, int slp);
+int summon_undead (int *y, int *x);
 int popt ();
-void pusht ();
-int magik ();
-int m_bonus ();
+void pusht ( register int8u x);
+int magik ( int chance);
+int m_bonus (int base, int max_std, int level);
 
 /* misc2.c */
-void magic_treasure ();
+void magic_treasure (int x, int level);
 void set_options ();
 
 /* misc3.c */
-void place_trap ();
-void place_rubble ();
-void place_gold ();
-int get_obj_num ();
-void place_object ();
-void alloc_object ();
-void random_object ();
-void cnv_stat ();
-void prt_stat ();
-void prt_field ();
-int stat_adj ();
+void alloc_object (int (*alloc_set) (int), int typ, int num);
+int inven_damage (int (*typ) (inven_type*), register int perc, char *msg);
+void place_trap ( int y, int x, int subval);
+void place_rubble ( int y, int x);
+void place_gold ( int y, int x);
+int get_obj_num (int level, int must_be_small);
+void place_object (int y, int x, int must_be_small);
+void random_object (int y, int x, int num);
+void cnv_stat (int8u stat, char *out_val, size_t out_val_len);
+void prt_stat (int stat);
+void prt_field (char *info, int row, int column);
+int stat_adj (int stat);
 int chr_adj ();
 int con_adj ();
 char *title_string ();
@@ -333,12 +331,12 @@ void prt_state ();
 void prt_speed ();
 void prt_study ();
 void prt_winner ();
-int8u modify_stat ();
-void set_use_stat ();
-int inc_stat ();
-int dec_stat ();
-int res_stat ();
-void bst_stat ();
+int8u modify_stat (int stat, int16 amount);
+void set_use_stat (int stat);
+int inc_stat (register int stat);
+int dec_stat (register int stat);
+int res_stat (int stat);
+void bst_stat (int stat, int amount);
 int tohit_adj ();
 int toac_adj ();
 int todis_adj ();
@@ -347,108 +345,107 @@ void prt_stat_block ();
 void draw_cave ();
 void put_character ();
 void put_stats ();
-char *likert ();
+char * likert (int x, int y);
 void put_misc1 ();
 void put_misc2 ();
 void put_misc3 ();
 void display_char ();
 void get_name ();
 void change_name ();
-void inven_destroy ();
-void take_one_item ();
-void inven_drop ();
-int inven_damage ();
+void inven_destroy (int item_val);
+void take_one_item (register inven_type *s_ptr, register inven_type *i_ptr);
+void inven_drop (register int item_val, register int drop_all);
 int weight_limit ();
-int inven_check_num ();
-int inven_check_weight ();
+int inven_check_num (register inven_type *t_ptr);
+int inven_check_weight (register inven_type *i_ptr);
 void check_strength ();
-int inven_carry ();
-int spell_chance ();
-void print_spells ();
-int get_spell ();
-void calc_spells ();
+int inven_carry (register inven_type *i_ptr);
+int spell_chance (int spell);
+void print_spells (int *spell, register int num, int comment, int nonconsec);
+int get_spell (int *spell, register int num, register int* sn, register int* sc, char * prompt, int first_spell);
+void calc_spells (int stat);
 void gain_spells ();
-void calc_mana ();
+void calc_mana (int stat);
 void prt_experience ();
 void calc_hitpoints ();
-void insert_str ();
-void insert_lnum ();
+void insert_str (char *object_str, size_t object_str_len, char *mtc_str, char *insert);
+void insert_lnum (char *object_str, size_t object_str_siz, register char *mtc_str, int32 number, int show_sign);
 int enter_wiz_mode ();
-int attack_blows ();
-int tot_dam ();
-int critical_blow ();
-int mmove ();
+int attack_blows (int weight, int *wtohit);
+int tot_dam (register inven_type *i_ptr, register int tdam, int monster);
+int critical_blow (register int weight, register int plus, register int dam, int attack_type);
+int mmove (int dir, register int *y, register int *x);
 int player_saves ();
-int find_range ();
-void teleport ();
+int find_range (int item1, int item2, register int *j, register int *k);
+void teleport (int dis);
 
 /* misc4.c */
 void scribe_object ();
-void add_inscribe ();
-void inscribe ();
+void add_inscribe (inven_type *i_ptr, int8u type);
+void inscribe (inven_type *i_ptr, char *str);
 void check_view ();
 
 /* monsters.c */
 
 /* moria1.c */
-void change_speed ();
-void py_bonuses ();
+void change_speed (register int num);
+void py_bonuses (register inven_type *t_ptr, register int factor);
 void calc_bonuses ();
-int show_inven ();
-char *describe_use ();
-int show_equip ();
-void takeoff ();
-int verify ();
-void inven_command ();
-int get_item ();
-int8u get_quantity ();
+int show_inven (register int r1, register int r2, int weight, int col, char *mask);
+char * describe_use (register int i);
+int show_equip (int weight, int col);
+void takeoff (int item_val, int posn);
+int verify (char *prompt, int item);
+void inven_command (char command);
+int get_item (int *com_val, char *pmt, int i, int j, char *mask, char *message);
+int8u get_quantity (inven_type *item, char *pmt, int8u deflt);
 int no_light ();
-int get_dir ();
-int get_alldir ();
-void move_rec ();
-void light_room ();
-void lite_spot ();
-void move_light ();
-void disturb ();
+int get_dir (char *prompt, int *dir);
+int get_alldir (char *prompt, int *dir);
+void move_rec (register int y1, register int x1, register int y2, register int x2);
+void light_room (int y, int x);
+void lite_spot (register int y, register int x);
+void move_light (int y1, int x1, int y2, int x2);
+void disturb (int s, int l);
 void search_on ();
 void search_off ();
 void rest ();
 void rest_off ();
-int test_hit ();
-void take_hit ();
+int test_hit (int bth, int level, int pth, int ac, int attack_type);
+void take_hit (int damage, char *hit_from);
 
 /* moria2.c */
-void change_trap ();
-void search ();
-void find_init ();
+void change_trap (register int y, register int x);
+void search (int y, int x, int chance);
+void find_init (int dir);
 void find_run ();
 void end_find ();
-void area_affect ();
-int minus_ac ();
-void corrode_gas ();
-void poison_gas ();
-void fire_dam ();
-void cold_dam ();
-void light_dam ();
-void acid_dam ();
+void area_affect (int dir, int y, int x);
+int minus_ac (int32u typ_dam);
+void corrode_gas (char *kb_str);
+void poison_gas (int dam, char *kb_str);
+void fire_dam (int dam, char *kb_str);
+void cold_dam (int dam, char *kb_str);
+void light_dam (int dam, char *kb_str);
+void acid_dam (int dam, char *kb_str);
 
 /* moria3.c */
-int cast_spell ();
-void delete_monster ();
-void fix1_delete_monster ();
-void fix2_delete_monster ();
-int delete_object ();
-int32u monster_death ();
-int mon_take_hit ();
-void py_attack ();
-void move_char ();
-void chest_trap ();
+int cast_spell (char *prompt, int item_val, int *sn, int *sc);
+void delete_monster (int j);
+void fix1_delete_monster (int j);
+void fix2_delete_monster (int j);
+int delete_object (int y, int x);
+int32u monster_death (int y, int x, register int32u flags);
+int mon_take_hit (int monptr, int dam);
+void py_attack (int y, int x);
+void move_char (int dir, int do_pickup);
+void chest_trap (int y, int x);
 void openobject ();
 void closeobject ();
-int twall ();
+int twall (int y, int x, int t1, int t2);
 
 /* moria4.c */
-void tunnel ();
+void tunnel (int dir);
 void disarm_trap ();
 void look ();
 void throw_object ();
@@ -466,45 +463,45 @@ void quaff ();
 void pray ();
 
 /* recall.c */
-int bool_roff_recall ();
-int roff_recall ();
+int bool_roff_recall (int mon_num);
+int roff_recall (int mon_num);
 
 /* rnd.c */
 int32u get_rnd_seed ();
-void set_rnd_seed ();
+void set_rnd_seed (int32u seedval);
 int32 rnd ();
 
 /* save.c */
 int save_char ();
-int _save_char ();
-int get_char ();
-void set_fileptr ();
-void wr_highscore ();
-void rd_highscore ();
+int _save_char (char *fnam);
+int get_char (int *generate);
+void set_fileptr (FILE *file);
+void wr_highscore (high_scores *score);
+void rd_highscore (high_scores *score);
 
 /* scrolls.c */
 void read_scroll ();
 
 /* sets.c */
-int set_room ();
-int set_corr ();
-int set_floor ();
-int set_corrodes ();
-int set_flammable ();
-int set_frost_destroy ();
-int set_acid_affect ();
-int set_lightning_destroy ();
-int set_null ();
-int set_acid_destroy ();
-int set_fire_destroy ();
-int set_large ();
-int set_book ();
-int general_store ();
-int armory ();
-int weaponsmith ();
-int temple ();
-int alchemist ();
-int magic_shop ();
+int set_room (register int element);
+int set_corr (register int element);
+int set_floor (int element);
+int set_corrodes (inven_type *item);
+int set_flammable (inven_type *item);
+int set_frost_destroy (inven_type *item);
+int set_acid_affect (inven_type *item);
+int set_lightning_destroy (inven_type *item);
+int set_null (inven_type *item);
+int set_acid_destroy (inven_type *item);
+int set_fire_destroy (inven_type *item);
+int set_large (treasure_type *item);
+int set_book (inven_type *item);
+int general_store (int element);
+int armory (int element);
+int weaponsmith (int element);
+int temple (int element);
+int alchemist (int element);
+int magic_shop (int element);
 
 /* signals.c */
 void nosignals ();
@@ -515,52 +512,52 @@ void default_signals ();
 void restore_signals ();
 
 /* spells.c */
-void monster_name ();
-void lower_monster_name ();
-int sleep_monsters1 ();
+void monster_name (char *m_name, size_t m_namesiz, monster_type *m_ptr, creature_type *r_ptr);
+void lower_monster_name (char *m_name, size_t m_namesiz, monster_type *m_ptr, creature_type *r_ptr);
+int sleep_monsters1 (int y, int x);
 int detect_treasure ();
 int detect_object ();
 int detect_trap ();
 int detect_sdoor ();
 int detect_invisible ();
-int light_area ();
-int unlight_area ();
+int light_area (register int y, register int x);
+int unlight_area (int y, int x);
 void map_area ();
 int ident_spell ();
-int aggravate_monster ();
+int aggravate_monster (int dis_affect);
 int trap_creation ();
 int door_creation ();
 int td_destroy ();
 int detect_monsters ();
-void light_line ();
-void starlite ();
-int disarm_all ();
-void get_flags ();
-void fire_bolt ();
-void fire_ball ();
-void breath ();
-int recharge ();
-int hp_monster ();
-int drain_life ();
-int speed_monster ();
-int confuse_monster ();
-int sleep_monster ();
-int wall_to_mud ();
-int td_destroy2 ();
-int poly_monster ();
-int build_wall ();
-int clone_monster ();
-void teleport_away ();
-void teleport_to ();
-int teleport_monster ();
+void light_line (int dir, int y, int x);
+void starlite (register int y, register int x);
+int disarm_all (int dir, int y, int x);
+void get_flags (int typ, int32u *weapon_type, int *harm_type, int (**destroy) (inven_type *));
+void fire_bolt (int typ, int dir, int y, int x, int dam, char *bolt_typ);
+void fire_ball (int typ, int dir, int y, int x, int dam_hp, char *descrip);
+void breath (int typ, int y, int x, int dam_hp, char *ddesc, int monptr);
+int recharge (register int num);
+int hp_monster (int dir, int y, int x, int dam);
+int drain_life (int dir, int y, int x);
+int speed_monster (int dir, int y, int x, int spd);
+int confuse_monster (int dir, int y, int x);
+int sleep_monster (int dir, int y, int x);
+int wall_to_mud (int dir, int y, int x);
+int td_destroy2 (int dir, int y, int x);
+int poly_monster (int dir, int y, int x);
+int build_wall (int dir, int y, int x);
+int clone_monster (int dir, int y, int x);
+void teleport_away (int monptr, int dis);
+void teleport_to (int ny, int nx);
+int teleport_monster (int dir, int y, int x);
 int mass_genocide ();
 int genocide ();
 int resist_poison_gas();
-int speed_monsters ();
+int speed_monsters (int spd);
 int sleep_monsters2 ();
 int mass_poly ();
 int detect_evil ();
-int hp_player ();
+int hp_player (int num);
 int cure_confusion ();
 int cure_blindness ();
 int cure_poison ();
@@ -568,7 +565,7 @@ int remove_fear ();
 void earthquake ();
 int protect_evil ();
 void create_food ();
-int dispel_creature ();
+int dispel_creature (int cflag, int damage);
 int turn_undead ();
 void warding_glyph ();
 void lose_str ();
@@ -577,12 +574,12 @@ void lose_wis ();
 void lose_dex ();
 void lose_con ();
 void lose_chr ();
-void lose_exp ();
+void lose_exp (int32 amount);
 int slow_poison ();
-void bless ();
-void detect_inv2 ();
-void destroy_area ();
-int enchant ();
+void bless (int amount);
+void detect_inv2 (int amount);
+void destroy_area (register int y, register int x);
+int enchant (int16 *plusses, int16 limit);
 int remove_curse ();
 int restore_level ();
 
@@ -590,26 +587,21 @@ int restore_level ();
 void use ();
 
 /* store1.c */
-int32 item_value ();
-int32 sell_price ();
-int store_check_num ();
-void store_carry ();
-void store_destroy ();
+int32 item_value (register inven_type *i_ptr);
+int32 sell_price (int snum, int32 *max_sell, int32 *min_sell, inven_type *item);
+int store_check_num (inven_type *t_ptr, int store_num);
+void store_carry (int store_num, int *ipos, inven_type *t_ptr);
+void store_destroy (int store_num, int item_val, int one_of);
 void store_init ();
 void store_maint ();
-int noneedtobargain ();
-void updatebargain ();
+int noneedtobargain (int store_num, int32 minprice);
+void updatebargain (int store_num, int32 price, int32 minprice);
 
 /* store2.c */
-void enter_store ();
-
-/* treasur1.c */
-
-/* treasur2.c */
+void enter_store (int);
 
 /* unix.c */
-int check_input ();
-void user_name ();
+int check_input (int microsec);
 
 /* variable.c */
 

@@ -30,8 +30,7 @@ char titles[MAX_TITLES][10];
 /* Object descriptor routines					*/
 
 int
-is_a_vowel (ch)
-     char ch;
+is_a_vowel ( char ch)
 {
   switch (ch)
     {
@@ -140,8 +139,7 @@ magic_init ()
 }
 
 int16
-object_offset (t_ptr)
-     inven_type *t_ptr;
+object_offset ( inven_type *t_ptr)
 {
   switch (t_ptr->tval)
     {
@@ -169,8 +167,7 @@ object_offset (t_ptr)
 
 /* Remove "Secret" symbol for identity of object			*/
 void
-known1 (i_ptr)
-     inven_type *i_ptr;
+known1 ( inven_type *i_ptr)
 {
   int16 offset;
   int8u indexx;
@@ -185,8 +182,7 @@ known1 (i_ptr)
 }
 
 int
-known1_p (i_ptr)
-     inven_type *i_ptr;
+known1_p (inven_type *i_ptr)
 {
   int16 offset;
   int8u indexx;
@@ -204,45 +200,39 @@ known1_p (i_ptr)
 
 /* Remove "Secret" symbol for identity of plusses			*/
 void
-known2 (i_ptr)
-     inven_type *i_ptr;
+known2 ( inven_type *i_ptr)
 {
   i_ptr->ident &= ~(ID_MAGIK | ID_EMPTY);
   i_ptr->ident |= ID_KNOWN2;
 }
 
 int
-known2_p (i_ptr)
-     inven_type *i_ptr;
+known2_p (inven_type *i_ptr)
 {
   return (i_ptr->ident & ID_KNOWN2);
 }
 
 void
-clear_known2 (i_ptr)
-     inven_type *i_ptr;
+clear_known2 ( inven_type *i_ptr)
 {
   i_ptr->ident &= ~ID_KNOWN2;
 }
 
 void
-clear_empty (i_ptr)
-     inven_type *i_ptr;
+clear_empty (inven_type *i_ptr)
 {
   i_ptr->ident &= ~ID_EMPTY;
 }
 
 void
-store_bought (i_ptr)
-     inven_type *i_ptr;
+store_bought (inven_type *i_ptr)
 {
   i_ptr->ident |= ID_STOREBOUGHT;
   known2 (i_ptr);
 }
 
 int
-store_bought_p (i_ptr)
-     inven_type *i_ptr;
+store_bought_p (inven_type *i_ptr)
 {
   return (i_ptr->ident & ID_STOREBOUGHT);
 }
@@ -251,8 +241,7 @@ store_bought_p (i_ptr)
 
 /* Somethings been sampled -CJS- */
 void
-sample (i_ptr)
-     inven_type *i_ptr;
+sample (inven_type *i_ptr)
 {
   int16 offset;
   int8u indexx;
@@ -268,8 +257,7 @@ sample (i_ptr)
 /* extra complexity by CJS so that it can merge store/dungeon objects
    when appropriate */
 void
-identify (item)
-     int *item;
+identify (int *item)
 {
   register int i, x1, x2;
   int j;
@@ -319,8 +307,7 @@ identify (item)
  * remove the appropriate portion of the name.	       -CJS-
  */
 void
-unmagic_name (i_ptr)
-     inven_type *i_ptr;
+unmagic_name (inven_type *i_ptr)
 {
   i_ptr->name2 = SN_NULL;
 }
@@ -338,11 +325,7 @@ unmagic_name (i_ptr)
 /* note that since out_val can easily exceed 80 characters, objdes must
    always be called with a bigvtype as the first paramter */
 void
-objdes (out_val, out_val_len, i_ptr, pref)
-     char *out_val;
-     size_t out_val_len;
-     register inven_type *i_ptr;
-     int pref;
+objdes ( char *out_val, size_t out_val_len, register inven_type *i_ptr, int pref)
 {
   /* base name, modifier string */
   register char *basenm, *modstr;
@@ -744,9 +727,7 @@ objdes (out_val, out_val_len, i_ptr, pref)
 }
 
 void
-invcopy (to, from_index)
-     register inven_type *to;
-     int from_index;
+invcopy ( register inven_type *to, int from_index)
 {
   register treasure_type *from;
 
@@ -775,8 +756,7 @@ invcopy (to, from_index)
 
 /* Describe number of remaining charges.		-RAK-	*/
 void
-desc_charges (item_val)
-     int item_val;
+desc_charges (int item_val)
 {
   register int rem_num;
   vtype out_val;
@@ -793,8 +773,7 @@ desc_charges (item_val)
 
 /* Describe amount of item remaining.			-RAK-	*/
 void
-desc_remain (item_val)
-     int item_val;
+desc_remain ( int item_val)
 {
   bigvtype out_val, tmp_str;
   register inven_type *i_ptr;

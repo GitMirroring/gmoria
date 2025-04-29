@@ -13,21 +13,21 @@
  * Anyone having any other use in mind for this code should contact the
  * author at 4116 Brewster Dr., Raleigh NC 27606 (jnh@ecemwl.ncsu.edu).
  *
-   Copyright (C) 2014 Ben Asselstine
+   Copyright (C) 2005, 2010 Ben Asselstine
    Written by Ben Asselstine
-  
-   rcc is free software; you can redistribute it and/or modify
+   
+   mc is free software; you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
    the Free Software Foundation; either version 3 of the License, or
    (at your option) any later version.
    
-   rcc is distributed in the hope that it will be useful,
+   mc is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
    
    You should have received a copy of the GNU General Public License
-   along with rcc; if not, write to the Free Software
+   along with mc; if not, write to the Free Software
    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA 
  */
 
@@ -92,18 +92,18 @@ typedef struct {
  * functions defined in st_symtab.c
  */
 
-extern st_Table_Pt St_NewTable();
-extern void St_DelTable();
-extern int St_GetSym();
-extern int St_DefSym();
-extern int St_ReplSym();
-extern int St_DelSym();
-extern st_Table_Pt St_GetTable();
-extern void St_DumpTable();
-extern char **St_ListTable();
-extern char **St_SListTable();
-extern int St_TableSize();
-extern void St_SArgzTable ();
+extern st_Table_Pt St_NewTable( char *name, int size);
+extern void St_DelTable(st_Table_Pt st_P);
+extern int St_GetSym( st_Table_Pt st_P, char *name, int *type_P, generic_Pt gval_P);
+extern int St_DefSym( st_Table_Pt st_P, char *name, int type, generic_t gval);
+extern int St_ReplSym( st_Table_Pt st_P, char *name, int type, generic_t gval);
+extern int St_DelSym( st_Table_Pt st_P, char *name);
+extern st_Table_Pt St_GetTable( char *name);
+extern void St_DumpTable( FILE *output_F, st_Table_Pt st_P);
+extern char **St_ListTable( st_Table_Pt st_P);
+extern char **St_SListTable( st_Table_Pt st_P);
+extern int St_TableSize( st_Table_Pt st_P);
+extern void St_SArgzTable (st_Table_Pt table, char **argz, size_t *argz_len);
 
 #endif /* _ST_H_ */
 

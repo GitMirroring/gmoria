@@ -28,7 +28,6 @@
 #include "constant.h"
 
 #include <sys/types.h>
-#include <unistd.h>
 
 #define MSIGNAL signal
 
@@ -40,16 +39,14 @@
 #include "externs.h"
 
 #include <string.h>
-
-void exit ();
-unsigned sleep ();
+#include <unistd.h>
+#include <stdlib.h>
 
 static int error_sig = -1;
 static int signal_count = 0;
 
 static void
-signal_handler (sig)
-     int sig;
+signal_handler (int sig)
 {
 
   if (error_sig >= 0)		/* Ignore all second signals. */

@@ -49,9 +49,7 @@
 #endif
 
 static void
-date (day, daylen)
-     char *day;
-     size_t daylen;
+date (char *day, size_t daylen)
 {
   register char *tmp;
   long clockvar;
@@ -64,10 +62,7 @@ date (day, daylen)
 
 /* Centers a string within a 31 character string		-JWT-	 */
 static char *
-center_string (centered_str, centered_str_len, in_str)
-     char *centered_str;
-     size_t centered_str_len;
-     char *in_str;
+center_string (char *centered_str, size_t centered_str_len, char *in_str)
 {
   register int i, j;
 
@@ -94,8 +89,7 @@ center_string (centered_str, centered_str_len, in_str)
 /* An flock HACK.  LOCK_SH and LOCK_EX are not distinguished.  DO NOT release
    a lock which you failed to set!  ALWAYS release a lock you set! */
 static int
-flock (f, l)
-     int f, l;
+flock (int f, int l)
 {
   struct stat sbuf;
   char lockname[80];
@@ -127,8 +121,7 @@ flock (f, l)
 }
 
 void
-display_scores (show_player)
-     int show_player;
+display_scores (int show_player)
 {
   register int i, rank;
   high_scores score;

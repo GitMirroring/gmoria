@@ -23,7 +23,7 @@
 #include "externs.h"
 
 #include <string.h>
-static void roff ();
+static void roff (register char *p);
 
 static char *desc_atype[] = {
   "do something undefined",
@@ -142,8 +142,7 @@ static int roffpline;		/* Place to print line now being loaded. */
 
 /* Do we know anything about this monster? */
 int
-bool_roff_recall (mon_num)
-     int mon_num;
+bool_roff_recall (int mon_num)
 {
   register recall_type *mp;
   register int i;
@@ -162,8 +161,7 @@ bool_roff_recall (mon_num)
 
 /* Print out what we have discovered about this monster. */
 int
-roff_recall (mon_num)
-     int mon_num;
+roff_recall (int mon_num)
 {
   char *p, *q;
   int8u *pu;
@@ -653,8 +651,7 @@ roff_recall (mon_num)
 
 /* Print out strings, filling up lines as we go. */
 static void
-roff (p)
-     register char *p;
+roff (register char *p)
 {
   register char *q, *r;
 

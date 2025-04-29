@@ -112,9 +112,7 @@ init_config_files ()
 
 /* Initialize, restore, and get the ball rolling.	-RAK-	*/
 int
-main (argc, argv)
-     int argc;
-     char *argv[];
+main ( int argc, char *argv[])
 {
   setlocale (LC_ALL, "");
   init_config_files ();

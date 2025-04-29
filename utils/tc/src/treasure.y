@@ -575,41 +575,37 @@ static st_Table_Pt sortedtreasureT_P;	/* sorted treasure definitions	    */
 /*
  * Function declarations
  */
-
-extern void WriteTreasure ();
-extern void PutClassTemplate ();
-extern template_t GetClassTemplate ();
-extern int MergeClassTemplate (char *s, template_t *t1);
-extern void AddSpecial ();
-extern void NegSpecial ();
-extern void AddContainsFlag ();
-extern void NegContainsFlag ();
-extern void AddSpell ();
-extern void NegSpell ();
-extern void AddPrayer ();
-extern void NegPrayer ();
-extern void AddStackableFlag ();
-extern void AddRelativeSubval();
-extern void NegStackableFlag ();
-extern void AddEquipNewFlag ();
-extern void NegEquipNewFlag ();
-extern void AddBuyableFlag ();
-extern void AddEatingFlag ();
-extern void NegEatingFlag ();
-extern void AddPotionFlag ();
-extern void NegPotionFlag ();
-extern void AddScrollFlag ();
-extern void NegScrollFlag ();
-extern void AddStaffFlag ();
-extern void NegStaffFlag ();
-extern void AddWandFlag ();
-extern void NegWandFlag ();
-extern void AddTVal ();
-extern void AddAdjective ();
-extern void AddUniqueFunction ();
-extern void PutTreasure ();
-extern void PutAdjectives ();
+extern template_t GetClassTemplate (char *s);
+extern void PutTreasure (char *s, template_t *tmpl_P, int consistency_check);
+extern void PutClassTemplate (char *s, template_t *tmpl_P);
+extern void NegWandFlag (char *s);
+extern void AddWandFlag (char *s);
+extern void NegStaffFlag (char *s);
+extern void AddStaffFlag (char *s);
+extern void NegScrollFlag (char *s);
+extern void AddScrollFlag (char *s);
+extern void NegPotionFlag (char *s);
+extern void AddPotionFlag (char *s);
+extern void NegEatingFlag (char *s);
+extern void AddEatingFlag (char *s);
+extern void NegPrayer (char *s);
+extern void AddPrayer (char *s);
+extern void NegSpell (char *s);
+extern void AddSpell (char *s);
+extern void NegStackableFlag (char *s);
+extern void AddStackableFlag (char *s);
+extern void AddRelativeSubval(int id);
+extern void AddBuyableFlag(char *s, int freq);
+extern void NegSpecial (char *s);
+extern void AddSpecial (char *s);
+extern void NegContainsFlag (char *s);
+extern void AddContainsFlag (char *s);
+extern void AddTVal (char *s);
+extern void PutAdjectives (char *s);
+extern void AddAdjective (char *s);
 extern void PutSyllables ();
+void AddUniqueFunction (char *s);
+int MergeClassTemplate (char *s, template_t *t1);
 
 %}
 

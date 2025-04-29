@@ -25,8 +25,6 @@
 #include <string.h>
 #include <stdlib.h>
 
-long atol ();
-
 /* Light up the dungeon					-RAK-	*/
 void
 wizard_light ()

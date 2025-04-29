@@ -37,8 +37,7 @@ static char blank_string[] = "                        ";
 
 /* Places a particular trap at location y, x		-RAK-	*/
 void
-place_trap (y, x, subval)
-     int y, x, subval;
+place_trap ( int y, int x, int subval)
 {
   register int cur_pos;
 
@@ -50,8 +49,7 @@ place_trap (y, x, subval)
 
 /* Places rubble at location y, x			-RAK-	*/
 void
-place_rubble (y, x)
-     int y, x;
+place_rubble ( int y, int x)
 {
   register int cur_pos;
   register cave_type *cave_ptr;
@@ -66,8 +64,7 @@ place_rubble (y, x)
 
 /* Places a treasure (Gold or Gems) at given row, column -RAK-	*/
 void
-place_gold (y, x)
-     int y, x;
+place_gold ( int y, int x)
 {
   register int i, cur_pos;
   register inven_type *t_ptr;
@@ -89,8 +86,7 @@ place_gold (y, x)
 
 /* Returns the array number of a random object		-RAK-	*/
 int
-get_obj_num (level, must_be_small)
-     int level, must_be_small;
+get_obj_num (int level, int must_be_small)
 {
   register int i, j;
 
@@ -143,8 +139,7 @@ get_obj_num (level, must_be_small)
 
 /* Places an object at given row, column co-ordinate	-RAK-	*/
 void
-place_object (y, x, must_be_small)
-     int y, x, must_be_small;
+place_object (int y, int x, int must_be_small)
 {
   register int cur_pos, tmp;
 
@@ -161,9 +156,7 @@ place_object (y, x, must_be_small)
 
 /* Allocates an object for tunnels and rooms		-RAK-	*/
 void
-alloc_object (alloc_set, typ, num)
-     int (*alloc_set) ();
-     int typ, num;
+alloc_object (int (*alloc_set) (int), int typ, int num)
 {
   register int i, j, k;
 
@@ -199,8 +192,7 @@ alloc_object (alloc_set, typ, num)
 
 /* Creates objects nearby the coordinates given		-RAK-	*/
 void
-random_object (y, x, num)
-     int y, x, num;
+random_object (int y, int x, int num)
 {
   register int i, j, k;
   register cave_type *cave_ptr;
@@ -233,10 +225,7 @@ random_object (y, x, num)
 
 /* Converts stat num into string			-RAK-	*/
 void
-cnv_stat (stat, out_val, out_val_len)
-     int8u stat;
-     char *out_val;
-     size_t out_val_len;
+cnv_stat (int8u stat, char *out_val, size_t out_val_len)
 {
   register int part1, part2;
 
@@ -256,8 +245,7 @@ cnv_stat (stat, out_val, out_val_len)
 
 /* Print character stat in given row, column		-RAK-	*/
 void
-prt_stat (stat)
-     int stat;
+prt_stat (int stat)
 {
   vtype out_val1;
 
@@ -270,9 +258,7 @@ prt_stat (stat)
 /* Print character info in given row, column		-RAK-	*/
 /* the longest title is 13 characters, so only pad to 13 */
 void
-prt_field (info, row, column)
-     char *info;
-     int row, column;
+prt_field (char *info, int row, int column)
 {
   put_buffer (&blank_string[BLANK_LENGTH - 13], row, column);
   put_buffer (info, row, column);
@@ -280,10 +266,7 @@ prt_field (info, row, column)
 
 /* Print long number with header at given row, column */
 static void
-prt_lnum (header, num, row, column)
-     char *header;
-     int32 num;
-     int row, column;
+prt_lnum (char *header, int32 num, int row, int column)
 {
   vtype out_val;
 
@@ -293,10 +276,7 @@ prt_lnum (header, num, row, column)
 
 /* Print long number (7 digits of space) with header at given row, column */
 static void
-prt_7lnum (header, num, row, column)
-     char *header;
-     int32 num;
-     int row, column;
+prt_7lnum (char *header, int32 num, int row, int column)
 {
   vtype out_val;
 
@@ -306,19 +286,16 @@ prt_7lnum (header, num, row, column)
 
 /* Print number with header at given row, column	-RAK-	*/
 static void
-prt_num (header, num, row, column)
-     char *header;
-     int num, row, column;
+prt_num (char *header, int num, int row, int column)
 {
   vtype out_val;
 
   snprintf (out_val, sizeof (out_val), "%s: %6d", header, num);
   put_buffer (out_val, row, column);
 }
+
 static void
-prt_num_pair (header, num, num2, row, column)
-     char *header;
-     int num, num2, row, column;
+prt_num_pair (char *header, int num, int num2, int row, int column)
 {
   vtype out_val;
 
@@ -330,9 +307,7 @@ prt_num_pair (header, num, num2, row, column)
 
 /* Print long number at given row, column */
 static void
-prt_long (num, row, column)
-     int32 num;
-     int row, column;
+prt_long (int32 num, int row, int column)
 {
   vtype out_val;
 
@@ -342,8 +317,7 @@ prt_long (num, row, column)
 
 /* Print number at given row, column	-RAK-	*/
 static void
-prt_int (num, row, column)
-     int num, row, column;
+prt_int (int num, int row, int column)
 {
   vtype out_val;
 
@@ -354,8 +328,7 @@ prt_int (num, row, column)
 
 /* Adjustment for wisdom/intelligence				-JWT-	*/
 int
-stat_adj (stat)
-     int stat;
+stat_adj (int stat)
 {
   register int value;
 
@@ -696,9 +669,7 @@ prt_winner ()
 
 
 int8u
-modify_stat (stat, amount)
-     int stat;
-     int16 amount;
+modify_stat (int stat, int16 amount)
 {
   register int loop, i;
   register int8u tmp_stat;
@@ -732,8 +703,7 @@ modify_stat (stat, amount)
 
 /* Set the value of the stat which is actually used.	 -CJS- */
 void
-set_use_stat (stat)
-     int stat;
+set_use_stat (int stat)
 {
   py.stats.use_stat[stat] = modify_stat (stat, py.stats.mod_stat[stat]);
 
@@ -761,8 +731,7 @@ set_use_stat (stat)
 
 /* Increases a stat by one randomized level		-RAK-	*/
 int
-inc_stat (stat)
-     register int stat;
+inc_stat (register int stat)
 {
   register int tmp_stat, gain;
 
@@ -794,8 +763,7 @@ inc_stat (stat)
 
 /* Decreases a stat by one randomized level		-RAK-	*/
 int
-dec_stat (stat)
-     register int stat;
+dec_stat (register int stat)
 {
   register int tmp_stat, loss;
 
@@ -826,8 +794,7 @@ dec_stat (stat)
 
 /* Restore a stat.  Return TRUE only if this actually makes a difference. */
 int
-res_stat (stat)
-     int stat;
+res_stat (int stat)
 {
   register int i;
 
@@ -845,8 +812,7 @@ res_stat (stat)
 /* Boost a stat artificially (by wearing something). If the display argument
    is TRUE, then increase is shown on the screen. */
 void
-bst_stat (stat, amount)
-     int stat, amount;
+bst_stat (int stat, int amount)
 {
   py.stats.mod_stat[stat] += amount;
 
@@ -1099,8 +1065,7 @@ put_stats ()
 
 /* Returns a rating of x depending on y			-JWT-	*/
 char *
-likert (x, y)
-     int x, y;
+likert (int x, int y)
 {
   switch ((x / y))
     {
@@ -1292,8 +1257,7 @@ change_name ()
 
 /* Destroy an item in the inventory			-RAK-	*/
 void
-inven_destroy (item_val)
-     int item_val;
+inven_destroy (int item_val)
 {
   register int j;
   register inven_type *i_ptr;
@@ -1318,8 +1282,7 @@ inven_destroy (item_val)
 /* Copies the object in the second argument over the first argument.
    However, the second always gets a number of one except for ammo etc. */
 void
-take_one_item (s_ptr, i_ptr)
-     register inven_type *s_ptr, *i_ptr;
+take_one_item (register inven_type *s_ptr, register inven_type *i_ptr)
 {
   *s_ptr = *i_ptr;
   if ((s_ptr->number > 1) && (s_ptr->subval >= ITEM_SINGLE_STACK_MIN)
@@ -1330,8 +1293,7 @@ take_one_item (s_ptr, i_ptr)
 
 /* Drops an item from inventory to given location	-RAK-	*/
 void
-inven_drop (item_val, drop_all)
-     register int item_val, drop_all;
+inven_drop (register int item_val, register int drop_all)
 {
   int i;
   register inven_type *i_ptr;
@@ -1375,10 +1337,7 @@ inven_drop (item_val, drop_all)
 
 /* Destroys a type of item on a given percent chance	-RAK-	*/
 int
-inven_damage (typ, perc, msg)
-     int (*typ) ();
-     register int perc;
-     char *msg;
+inven_damage (int (*typ) (inven_type*), register int perc, char *msg)
 {
   register int i, j, old_ctr;
   inven_type lost_obj;
@@ -1421,8 +1380,7 @@ weight_limit ()
 
 /* this code must be identical to the inven_carry() code below */
 int
-inven_check_num (t_ptr)
-     register inven_type *t_ptr;
+inven_check_num (register inven_type *t_ptr)
 {
   register int i;
 
@@ -1444,8 +1402,7 @@ inven_check_num (t_ptr)
 
 /* return FALSE if picking up an object would change the players speed */
 int
-inven_check_weight (i_ptr)
-     register inven_type *i_ptr;
+inven_check_weight (register inven_type *i_ptr)
 {
   register int i, new_inven_weight;
 
@@ -1510,8 +1467,7 @@ check_strength ()
 /* item position for a description if needed.	       -RAK-   */
 /* this code must be identical to the inven_check_num() code above */
 int
-inven_carry (i_ptr)
-     register inven_type *i_ptr;
+inven_carry (register inven_type *i_ptr)
 {
   register int locn, i;
   register int typ, subt;
@@ -1557,8 +1513,7 @@ inven_carry (i_ptr)
 
 /* Returns spell chance of failure for spell		-RAK-	*/
 int
-spell_chance (spell)
-     int spell;
+spell_chance (int spell)
 {
   register spell_type *s_ptr;
   register int chance;
@@ -1585,10 +1540,7 @@ spell_chance (spell)
 /* if nonconsec is -1: spells numbered consecutively from 'a' to 'a'+num
                   >=0: spells numbered by offset from nonconsec */
 void
-print_spells (spell, num, comment, nonconsec)
-     int *spell;
-     register int num;
-     int comment, nonconsec;
+print_spells (int *spell, register int num, int comment, int nonconsec)
 {
   register int i, j;
   vtype out_val;
@@ -1641,12 +1593,7 @@ print_spells (spell, num, comment, nonconsec)
 
 /* Returns spell pointer				-RAK-	*/
 int
-get_spell (spell, num, sn, sc, prompt, first_spell)
-     int *spell;
-     register int num;
-     register int *sn, *sc;
-     char *prompt;
-     int first_spell;
+get_spell (int *spell, register int num, register int* sn, register int* sc, char * prompt, int first_spell)
 {
   register spell_type *s_ptr;
   int flag, redraw, offset, i;
@@ -1747,8 +1694,7 @@ count_spells_learned ()
 /* calculate number of spells player should have, and learn forget spells
    until that number is met -JEW- */
 void
-calc_spells (stat)
-     int stat;
+calc_spells (int stat)
 {
   register int i;
   register int32u mask;
@@ -2076,8 +2022,7 @@ gain_spells ()
 
 /* Gain some mana if you know at least one spell	-RAK-	*/
 void
-calc_mana (stat)
-     int stat;
+calc_mana (int stat)
 {
   register int new_mana = 0, levels;
   register struct misc *p_ptr;
@@ -2247,10 +2192,7 @@ calc_hitpoints ()
 
 /* Inserts a string into a string				*/
 void
-insert_str (object_str, object_str_len, mtc_str, insert)
-     char *object_str;
-     size_t object_str_len;
-     char *mtc_str, *insert;
+insert_str (char *object_str, size_t object_str_len, char *mtc_str, char *insert)
 {
   int obj_len;
   char *bound, *pc;
@@ -2289,12 +2231,7 @@ insert_str (object_str, object_str_len, mtc_str, insert)
 
 
 void
-insert_lnum (object_str, object_str_siz, mtc_str, number, show_sign)
-     char *object_str;
-     size_t object_str_siz;
-     register char *mtc_str;
-     int32 number;
-     int show_sign;
+insert_lnum (char *object_str, size_t object_str_siz, register char *mtc_str, int32 number, int show_sign)
 {
   int mlen;
   vtype str1, str2;
@@ -2355,9 +2292,7 @@ enter_wiz_mode ()
 
 /* Weapon weight VS strength and dexterity		-RAK-	*/
 int
-attack_blows (weight, wtohit)
-     int weight;
-     int *wtohit;
+attack_blows (int weight, int *wtohit)
 {
   register int adj_weight;
   register int str_index, dex_index, s, d;
@@ -2406,10 +2341,7 @@ attack_blows (weight, wtohit)
 
 /* Special damage due to magical abilities of object	-RAK-	*/
 int
-tot_dam (i_ptr, tdam, monster)
-     register inven_type *i_ptr;
-     register int tdam;
-     int monster;
+tot_dam (register inven_type *i_ptr, register int tdam, int monster)
 {
   register creature_type *m_ptr;
   register recall_type *r_ptr;
@@ -2467,9 +2399,7 @@ tot_dam (i_ptr, tdam, monster)
 
 /* Critical hits, Nasty way to die.			-RAK-	*/
 int
-critical_blow (weight, plus, dam, attack_type)
-     register int weight, plus, dam;
-     int attack_type;
+critical_blow (register int weight, register int plus, register int dam, int attack_type)
 {
   register int critical;
 
@@ -2508,9 +2438,7 @@ critical_blow (weight, plus, dam, attack_type)
 
 /* Given direction "dir", returns new row, column location -RAK- */
 int
-mmove (dir, y, x)
-     int dir;
-     register int *y, *x;
+mmove (int dir, register int *y, register int *x)
 {
   register int new_row = 0, new_col = 0;
   int bol;
@@ -2582,9 +2510,7 @@ player_saves ()
 
 /* Finds range of item in inventory list		-RAK-	*/
 int
-find_range (item1, item2, j, k)
-     int item1, item2;
-     register int *j, *k;
+find_range (int item1, int item2, register int *j, register int *k)
 {
   register int i;
   register inven_type *i_ptr;
@@ -2624,8 +2550,7 @@ find_range (item1, item2, j, k)
 
 /* Teleport the player to a new location		-RAK-	*/
 void
-teleport (dis)
-     int dis;
+teleport (int dis)
 {
   register int y, x, i, j;
 

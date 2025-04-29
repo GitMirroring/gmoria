@@ -294,30 +294,29 @@ static st_Table_Pt creatureT_P;		/* creature definitions		    */
 /*
  * Function declarations
  */
+void PutClassTemplate (char *s, template_t *tmpl_P);
+template_t GetClassTemplate (char *s);
+void PutCreature (char *s, template_t *tmpl_P, int consistency_check);
+void AddFreq (int i, int chance, char *kind);
+void AddAttack (char *s1, int dice, int sides, char *s2);
+void AddUnusedAttack (char *s1, int dice, int sides, char *s2);
+void NegDefense (char *s);
+void AddDefense (char *s);
+void NegTreasure (char *s);
+void AddTreasure (char *s);
+void NegMove (char *s);
+void AddMove (char *s);
+void NegSpecial (char *s);
+void AddSpecial (char *s);
+void NegBreath (char *s);
+void AddBreath (char *s);
+void NegResist (char *s);
+void AddResist (char *s);
+void NegSpell (char *s);
+void AddSpell (char *s);
+int MergeClassTemplate (char *s, template_t *t1);
+int FindAttackCount (int8u *damage);
 
-extern void AddDefense ();
-extern void NegDefense ();
-extern void AddMove ();
-extern void NegMove ();
-extern void AddTreasure ();
-extern void NegTreasure ();
-extern void AddSpecial ();
-extern void NegSpecial ();
-extern void AddSpell ();
-extern void NegSpell ();
-extern void AddBreath ();
-extern void AddFreq ();
-extern void NegBreath ();
-extern void AddResist ();
-extern void NegResist ();
-extern void AddAttack ();
-extern void AddUnusedAttack ();
-extern void WriteCreature ();
-extern void PutClassTemplate ();
-extern template_t GetClassTemplate ();
-extern int MergeClassTemplate (char *s, template_t *t1);
-extern void PutCreature ();
-extern int FindAttackCount (int8u *);
 
 %}
 

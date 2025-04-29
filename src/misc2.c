@@ -26,8 +26,7 @@
 /* Chance of treasure having magic abilities		-RAK-	*/
 /* Chance increases with each dungeon level			 */
 void
-magic_treasure (x, level)
-     int x, level;
+magic_treasure (int x, int level)
 {
   register inven_type *t_ptr;
   register int chance, special, cursed, i;

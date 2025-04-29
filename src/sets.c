@@ -22,8 +22,7 @@
 #include "types.h"
 
 int
-set_room (element)
-     register int element;
+set_room (register int element)
 {
   if ((element == DARK_FLOOR) || (element == LIGHT_FLOOR))
     return (TRUE);
@@ -31,8 +30,7 @@ set_room (element)
 }
 
 int
-set_corr (element)
-     register int element;
+set_corr (register int element)
 {
   if (element == CORR_FLOOR || element == BLOCKED_FLOOR)
     return (TRUE);
@@ -40,8 +38,7 @@ set_corr (element)
 }
 
 int
-set_floor (element)
-     int element;
+set_floor (int element)
 {
   if (element <= MAX_CAVE_FLOOR)
     return (TRUE);
@@ -50,8 +47,7 @@ set_floor (element)
 }
 
 int
-set_corrodes (item)
-     inven_type *item;
+set_corrodes (inven_type *item)
 {
   switch (item->tval)
     {
@@ -67,8 +63,7 @@ set_corrodes (item)
 
 
 int
-set_flammable (item)
-     inven_type *item;
+set_flammable (inven_type *item)
 {
   switch (item->tval)
     {
@@ -95,8 +90,7 @@ set_flammable (item)
 
 
 int
-set_frost_destroy (item)
-     inven_type *item;
+set_frost_destroy (inven_type *item)
 {
   if ((item->tval == TV_POTION1) || (item->tval == TV_POTION2)
       || (item->tval == TV_FLASK))
@@ -106,8 +100,7 @@ set_frost_destroy (item)
 
 
 int
-set_acid_affect (item)
-     inven_type *item;
+set_acid_affect (inven_type *item)
 {
   switch (item->tval)
     {
@@ -133,8 +126,7 @@ set_acid_affect (item)
 
 
 int
-set_lightning_destroy (item)
-     inven_type *item;
+set_lightning_destroy (inven_type *item)
 {
   if ((item->tval == TV_RING) || (item->tval == TV_WAND)
       || (item->tval == TV_SPIKE))
@@ -145,16 +137,14 @@ set_lightning_destroy (item)
 
 
 int
-set_null (item)
-     inven_type *item;
+set_null (inven_type *item)
 {
   return (FALSE);
 }
 
 
 int
-set_acid_destroy (item)
-     inven_type *item;
+set_acid_destroy (inven_type *item)
 {
   switch (item->tval)
     {
@@ -185,8 +175,7 @@ set_acid_destroy (item)
 
 
 int
-set_fire_destroy (item)
-     inven_type *item;
+set_fire_destroy (inven_type *item)
 {
   switch (item->tval)
     {
@@ -216,8 +205,8 @@ set_fire_destroy (item)
 }
 
 int
-set_large (item)		/* Items too large to fit in chests         -DJG- */
-     treasure_type *item;	/* Use treasure_type since item not yet created */
+set_large (treasure_type *item)  /* Items too large to fit in chests         -DJG- */
+                                /* Use treasure_type since item not yet created */
 {
   switch (item->tval)
     {
@@ -253,8 +242,7 @@ set_book (inven_type *item)
 }
 
 int
-general_store (element)
-     int element;
+general_store (int element)
 {
   switch (element)
     {
@@ -272,8 +260,7 @@ general_store (element)
 
 
 int
-armory (element)
-     int element;
+armory (int element)
 {
   switch (element)
     {
@@ -290,8 +277,7 @@ armory (element)
 
 
 int
-weaponsmith (element)
-     int element;
+weaponsmith (int element)
 {
   switch (element)
     {
@@ -309,8 +295,7 @@ weaponsmith (element)
 
 
 int
-temple (element)
-     int element;
+temple (int element)
 {
   switch (element)
     {
@@ -326,8 +311,7 @@ temple (element)
 
 
 int
-alchemist (element)
-     int element;
+alchemist (int element)
 {
   switch (element)
     {
@@ -341,8 +325,7 @@ alchemist (element)
 
 
 int
-magic_shop (element)
-     int element;
+magic_shop (int element)
 {
   switch (element)
     {

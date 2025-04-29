@@ -27,6 +27,7 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <time.h>
 
 /* This must be included after fcntl.h, which has a prototype for `open'
    on some systems.  Otherwise, the `open' prototype conflicts with the
@@ -34,26 +35,24 @@
 #include "externs.h"
 
 static int sv_write ();
-static void wr_byte ();
-static void wr_short ();
-static void wr_long ();
-static void wr_bytes ();
-static void wr_string ();
-static void wr_shorts ();
-static void wr_longs ();
-static void wr_item ();
-static void wr_monster ();
-static void rd_byte ();
-static void rd_short ();
-static void rd_long ();
-static void rd_bytes ();
-static void rd_string ();
-static void rd_shorts ();
-static void rd_longs ();
-static void rd_item ();
-static void rd_monster ();
-
-long time ();
+static void wr_byte (int8u c);
+static void wr_short (int16u c);
+static void wr_long (int32u c);
+static void wr_bytes (int8u *c, register int count);
+static void wr_string (register char *str);
+static void wr_shorts (int16u *s, register int count);
+static void wr_longs (int32u *s, register int count);
+static void wr_item (register inven_type *item);
+static void wr_monster (register monster_type *mon);
+static void rd_byte (int8u *ptr);
+static void rd_short (int16u *ptr);
+static void rd_long (int32u *ptr);
+static void rd_bytes (int8u *ch_ptr, register int count);
+static void rd_string (char *str);
+static void rd_shorts (int16u *ptr, register int count);
+static void rd_longs (int32u *ptr, register int count);
+static void rd_item (register inven_type *item);
+static void rd_monster (register monster_type *mon);
 
 /* these are used for the save file, to avoid having to pass them to every
    procedure */
@@ -405,8 +404,7 @@ save_char ()
 }
 
 int
-_save_char (fnam)
-     char *fnam;
+_save_char (char *fnam)
 {
   vtype temp;
   register int ok, fd;
@@ -481,8 +479,7 @@ _save_char (fnam)
 /* Certain checks are ommitted for the wizard. -CJS- */
 
 int
-get_char (generate)
-     int *generate;
+get_char (int *generate)
 {
   register int i, j;
   int fd, c, ok, total_count;
@@ -1071,16 +1068,14 @@ get_char (generate)
 }
 
 static void
-wr_byte (c)
-     int8u c;
+wr_byte (int8u c)
 {
   xor_byte ^= c;
   putc ((int) xor_byte, fileptr);
 }
 
 static void
-wr_short (s)
-     int16u s;
+wr_short (int16u s)
 {
   xor_byte ^= (s & 0xFF);
   putc ((int) xor_byte, fileptr);
@@ -1089,8 +1084,7 @@ wr_short (s)
 }
 
 static void
-wr_long (l)
-     register int32u l;
+wr_long (register int32u l)
 {
   xor_byte ^= (l & 0xFF);
   putc ((int) xor_byte, fileptr);
@@ -1103,9 +1097,7 @@ wr_long (l)
 }
 
 static void
-wr_bytes (c, count)
-     int8u *c;
-     register int count;
+wr_bytes (int8u *c, register int count)
 {
   register int i;
   register int8u *ptr;
@@ -1119,8 +1111,7 @@ wr_bytes (c, count)
 }
 
 static void
-wr_string (str)
-     register char *str;
+wr_string (register char *str)
 {
   while (*str != '\0')
     {
@@ -1132,9 +1123,7 @@ wr_string (str)
 }
 
 static void
-wr_shorts (s, count)
-     int16u *s;
-     register int count;
+wr_shorts (int16u *s, register int count)
 {
   register int i;
   register int16u *sptr;
@@ -1150,9 +1139,7 @@ wr_shorts (s, count)
 }
 
 static void
-wr_longs (s, count)
-     int32u *s;
-     register int count;
+wr_longs (int32u *s, register int count)
 {
   register int i;
   register int32u *sptr;
@@ -1172,8 +1159,7 @@ wr_longs (s, count)
 }
 
 static void
-wr_item (item)
-     register inven_type *item;
+wr_item (register inven_type *item)
 {
   wr_short (item->index);
   wr_byte (item->name2);
@@ -1196,8 +1182,7 @@ wr_item (item)
 }
 
 static void
-wr_monster (mon)
-     register monster_type *mon;
+wr_monster (register monster_type *mon)
 {
   wr_short ((int16u) mon->hp);
   wr_short ((int16u) mon->csleep);
@@ -1212,8 +1197,7 @@ wr_monster (mon)
 }
 
 static void
-rd_byte (ptr)
-     int8u *ptr;
+rd_byte (int8u *ptr)
 {
   int8u c;
 
@@ -1223,8 +1207,7 @@ rd_byte (ptr)
 }
 
 static void
-rd_short (ptr)
-     int16u *ptr;
+rd_short (int16u *ptr)
 {
   int8u c;
   int16u s;
@@ -1237,8 +1220,7 @@ rd_short (ptr)
 }
 
 static void
-rd_long (ptr)
-     int32u *ptr;
+rd_long (int32u *ptr)
 {
   register int32u l;
   register int8u c;
@@ -1255,9 +1237,7 @@ rd_long (ptr)
 }
 
 static void
-rd_bytes (ch_ptr, count)
-     int8u *ch_ptr;
-     register int count;
+rd_bytes (int8u *ch_ptr, register int count)
 {
   register int i;
   register int8u *ptr;
@@ -1273,8 +1253,7 @@ rd_bytes (ch_ptr, count)
 }
 
 static void
-rd_string (str)
-     char *str;
+rd_string (char *str)
 {
   register int8u c;
 
@@ -1288,9 +1267,7 @@ rd_string (str)
 }
 
 static void
-rd_shorts (ptr, count)
-     int16u *ptr;
-     register int count;
+rd_shorts (int16u *ptr, register int count)
 {
   register int i;
   register int16u *sptr;
@@ -1309,9 +1286,7 @@ rd_shorts (ptr, count)
 }
 
 static void
-rd_longs (ptr, count)
-     int32u *ptr;
-     register int count;
+rd_longs (int32u *ptr, register int count)
 {
   register int i;
   register int32u *sptr;
@@ -1334,8 +1309,7 @@ rd_longs (ptr, count)
 }
 
 static void
-rd_item (item)
-     register inven_type *item;
+rd_item (register inven_type *item)
 {
   int max_spells;
   rd_short (&item->index);
@@ -1359,8 +1333,7 @@ rd_item (item)
 }
 
 static void
-rd_monster (mon)
-     register monster_type *mon;
+rd_monster (register monster_type *mon)
 {
   rd_short ((int16u *) & mon->hp);
   rd_short ((int16u *) & mon->csleep);
@@ -1378,15 +1351,13 @@ rd_monster (mon)
 
 /* set the local fileptr to the scorefile fileptr */
 void
-set_fileptr (file)
-     FILE *file;
+set_fileptr (FILE *file)
 {
   fileptr = file;
 }
 
 void
-wr_highscore (score)
-     high_scores *score;
+wr_highscore (high_scores *score)
 {
   /* Save the encryption byte for robustness.  */
   wr_byte (xor_byte);
@@ -1407,8 +1378,7 @@ wr_highscore (score)
 }
 
 void
-rd_highscore (score)
-     high_scores *score;
+rd_highscore (high_scores *score)
 {
   /* Read the encryption byte.  */
   rd_byte (&xor_byte);

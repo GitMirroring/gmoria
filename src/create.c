@@ -50,9 +50,7 @@ get_stats ()
 
 /* Changes stats by given amount				-JWT-	*/
 static void
-change_stat (stat, amount)
-     int stat;
-     int16 amount;
+change_stat (int stat, int16 amount)
 {
   register int i;
   register int tmp_stat;
@@ -480,8 +478,7 @@ get_class ()
 /* Given a stat value, return a monetary value, which affects the amount
    of gold a player has. */
 static int
-monval (i)
-     int8u i;
+monval (int8u i)
 {
   return 5 * ((int) i - 10);
 }

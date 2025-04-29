@@ -83,8 +83,7 @@ get_rnd_seed ()
 }
 
 void
-set_rnd_seed (seedval)
-     int32u seedval;
+set_rnd_seed (int32u seedval)
 {
   /* set seed to value between 1 and m-1 */
 

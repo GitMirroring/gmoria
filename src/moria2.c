@@ -24,14 +24,13 @@
 #include "types.h"
 #include "externs.h"
 
-static int see_wall ();
+static int see_wall (int dir, int y, int x);
 
 
 /* Change a trap from invisible to visible		-RAK-	*/
 /* Note: Secret doors are handled here				 */
 void
-change_trap (y, x)
-     register int y, x;
+change_trap (register int y, register int x)
 {
   register cave_type *c_ptr;
   register inven_type *t_ptr;
@@ -56,8 +55,7 @@ change_trap (y, x)
 
 /* Searches for hidden things.			-RAK-	*/
 void
-search (y, x, chance)
-     int y, x, chance;
+search (int y, int x, int chance)
 {
   register int i, j;
   register cave_type *c_ptr;
@@ -242,8 +240,7 @@ static int find_openarea, find_breakright, find_breakleft, find_prevdir;
 static int find_direction;	/* Keep a record of which way we are going. */
 
 void
-find_init (dir)
-     int dir;
+find_init (int dir)
 {
   int row, col, deepleft, deepright;
   register int i, shortleft, shortright;
@@ -349,8 +346,7 @@ end_find ()
 
 /* Do we see a wall? Used in running.		-CJS- */
 static int
-see_wall (dir, y, x)
-     int dir, y, x;
+see_wall (int dir, int y, int x)
 {
   char c;
 
@@ -364,8 +360,7 @@ see_wall (dir, y, x)
 
 /* Do we see anything? Used in running.		-CJS- */
 static int
-see_nothing (dir, y, x)
-     int dir, y, x;
+see_nothing (int dir, int y, int x)
 {
   if (!mmove (dir, &y, &x))	/* check to see if movement there possible */
     return FALSE;
@@ -378,8 +373,7 @@ see_nothing (dir, y, x)
 
 /* Determine the next direction for a run, or if we should stop.  -CJS- */
 void
-area_affect (dir, y, x)
-     int dir, y, x;
+area_affect (int dir, int y, int x)
 {
   int newdir, t, inv, check_dir = 0, row, col;
   register int i, max, option, option2;
@@ -564,8 +558,7 @@ area_affect (dir, y, x)
 /* Note: This routine affects magical AC bonuses so that stores	  */
 /*	 can detect the damage.					 */
 int
-minus_ac (typ_dam)
-     int32u typ_dam;
+minus_ac (int32u typ_dam)
 {
   register int i, j;
   int tmp[6], minus;
@@ -634,8 +627,7 @@ minus_ac (typ_dam)
 
 /* Corrode the unsuspecting person's armor		 -RAK-	 */
 void
-corrode_gas (kb_str)
-     char *kb_str;
+corrode_gas (char *kb_str)
 {
   char *msg;
   if (!minus_ac ((int32u) TR_RES_ACID))
@@ -647,9 +639,7 @@ corrode_gas (kb_str)
 
 /* Poison gas the idiot.				-RAK-	*/
 void
-poison_gas (dam, kb_str)
-     int dam;
-     char *kb_str;
+poison_gas (int dam, char *kb_str)
 {
   if (py.flags.gas_resist)
     dam = dam / 1.5;
@@ -661,9 +651,7 @@ poison_gas (dam, kb_str)
 
 /* Burn the fool up.					-RAK-	*/
 void
-fire_dam (dam, kb_str)
-     int dam;
-     char *kb_str;
+fire_dam (int dam, char *kb_str)
 {
   char *msg;
 
@@ -679,9 +667,7 @@ fire_dam (dam, kb_str)
 
 /* Freeze him to death.				-RAK-	*/
 void
-cold_dam (dam, kb_str)
-     int dam;
-     char *kb_str;
+cold_dam (int dam, char *kb_str)
 {
   char *msg;
 
@@ -697,9 +683,7 @@ cold_dam (dam, kb_str)
 
 /* Lightning bolt the sucker away.			-RAK-	*/
 void
-light_dam (dam, kb_str)
-     int dam;
-     char *kb_str;
+light_dam (int dam, char *kb_str)
 {
   char *msg;
 
@@ -714,9 +698,7 @@ light_dam (dam, kb_str)
 
 /* Throw acid on the hapless victim			-RAK-	*/
 void
-acid_dam (dam, kb_str)
-     int dam;
-     char *kb_str;
+acid_dam (int dam, char *kb_str)
 {
   register int flag;
   char *msg;

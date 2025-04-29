@@ -28,15 +28,14 @@
 #include <ctype.h>
 
 
-static int look_ray ();
-static int look_see ();
+static int look_ray (int y, int from, int to);
+static int look_see (register int x, register int y, int *transparent);
 
 
 /* Tunnels through rubble and walls			-RAK-	*/
 /* Must take into account: secret doors,  special tools		  */
 void
-tunnel (dir)
-     int dir;
+tunnel (int dir)
 {
   register int i, tabil;
   register cave_type *c_ptr;
@@ -512,8 +511,7 @@ look ()
      |
      | */
 static int
-look_ray (y, from, to)
-     int y, from, to;
+look_ray (int y, int from, int to)
 {
   register int max_x, x;
   int transparent;
@@ -588,9 +586,7 @@ look_ray (y, from, to)
 }
 
 static int
-look_see (x, y, transparent)
-     register int x, y;
-     int *transparent;
+look_see (register int x, register int y, int *transparent)
 {
   char *dstring, *string, query = '\0';
   register cave_type *c_ptr;
@@ -699,9 +695,7 @@ look_see (x, y, transparent)
 
 
 static void
-inven_throw (item_val, t_ptr)
-     int item_val;
-     inven_type *t_ptr;
+inven_throw (int item_val, inven_type *t_ptr)
 {
   register inven_type *i_ptr;
 
@@ -722,9 +716,7 @@ inven_throw (item_val, t_ptr)
 /* Obtain the hit and damage bonuses and the maximum distance for a
    thrown missile. */
 static void
-facts (i_ptr, tbth, tpth, tdam, tdis)
-     register inven_type *i_ptr;
-     int *tbth, *tpth, *tdam, *tdis;
+facts (register inven_type *i_ptr, int *tbth, int *tpth, int *tdam, int *tdis)
 {
   register int tmp_weight;
 
@@ -818,9 +810,7 @@ facts (i_ptr, tbth, tpth, tdam, tdis)
 
 
 static void
-drop_throw (y, x, t_ptr)
-     int y, x;
-     inven_type *t_ptr;
+drop_throw (int y, int x, inven_type *t_ptr)
 {
   register int i, j, k;
   int flag, cur_pos;
@@ -1007,8 +997,7 @@ throw_object ()
 /* Make a bash attack on someone.				-CJS-
    Used to be part of bash above. */
 static void
-py_bash (y, x)
-     int y, x;
+py_bash (int y, int x)
 {
   int monster, k, avg_max_hp, base_tohit;
   register creature_type *c_ptr;

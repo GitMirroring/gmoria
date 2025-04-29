@@ -28,7 +28,6 @@
 #include <string.h>
 #include <fcntl.h>
 #include <unistd.h>
-void exit ();
 
 /* This must be included after fcntl.h, which has a prototype for `open'
    on some systems.  Otherwise, the `open' prototype conflicts with the
@@ -79,8 +78,7 @@ display_news()
 /* File perusal.	    -CJS-
    primitive, but portable */
 void
-helpfile (filename)
-     char *filename;
+helpfile (char *filename)
 {
   bigvtype tmp_str;
   FILE *file;
@@ -187,8 +185,7 @@ print_objects ()
 
 /* Print the character to a file or device		-RAK-	 */
 int
-file_character (filename1)
-     char *filename1;
+file_character ( char *filename1)
 {
   register int i;
   int j, xbth, xbthb, xfos, xsrh, xstl, xdis, xsave, xdev;
@@ -229,28 +226,28 @@ file_character (filename1)
       fprintf (file1, "%c\n\n", CTRL ('L'));
       fprintf (file1, " Name%9s %-23s", colon, py.misc.name);
       fprintf (file1, " Age%11s %6d", colon, (int) py.misc.age);
-      cnv_stat (py.stats.use_stat[A_STR], prt1);
+      cnv_stat (py.stats.use_stat[A_STR], prt1, sizeof (prt1));
       fprintf (file1, "   STR : %s\n", prt1);
       fprintf (file1, " Race%9s %-23s", colon, race[py.misc.prace].trace);
       fprintf (file1, " Height%8s %6d", colon, (int) py.misc.ht);
-      cnv_stat (py.stats.use_stat[A_INT], prt1);
+      cnv_stat (py.stats.use_stat[A_INT], prt1, sizeof (prt1));
       fprintf (file1, "   INT : %s\n", prt1);
       fprintf (file1, " Sex%10s %-23s", colon,
 	       (py.misc.male ? "Male" : "Female"));
       fprintf (file1, " Weight%8s %6d", colon, (int) py.misc.wt);
-      cnv_stat (py.stats.use_stat[A_WIS], prt1);
+      cnv_stat (py.stats.use_stat[A_WIS], prt1, sizeof (prt1));
       fprintf (file1, "   WIS : %s\n", prt1);
       fprintf (file1, " Class%8s %-23s", colon, class[py.misc.pclass].title);
       fprintf (file1, " Social Class : %6d", py.misc.sc);
-      cnv_stat (py.stats.use_stat[A_DEX], prt1);
+      cnv_stat (py.stats.use_stat[A_DEX], prt1, sizeof (prt1));
       fprintf (file1, "   DEX : %s\n", prt1);
       fprintf (file1, " Title%8s %-23s", colon, title_string ());
       fprintf (file1, "%22s", blank);
-      cnv_stat (py.stats.use_stat[A_CON], prt1);
+      cnv_stat (py.stats.use_stat[A_CON], prt1, sizeof (prt1));
       fprintf (file1, "   CON : %s\n", prt1);
       fprintf (file1, "%34s", blank);
       fprintf (file1, "%26s", blank);
-      cnv_stat (py.stats.use_stat[A_CHR], prt1);
+      cnv_stat (py.stats.use_stat[A_CHR], prt1, sizeof (prt1));
       fprintf (file1, "   CHR : %s\n\n", prt1);
 
       fprintf (file1, " + To Hit    : %6d", py.misc.dis_th);

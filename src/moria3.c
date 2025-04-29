@@ -26,8 +26,7 @@
 
 /* Player hit a trap.	(Chuckle)			-RAK-	*/
 static void
-hit_trap (y, x)
-     int y, x;
+hit_trap (int y, int x)
 {
   int i, ty, tx, num, dam;
   register cave_type *c_ptr;
@@ -242,10 +241,7 @@ hit_trap (y, x)
    returns 1 if choose a spell in book to cast
    returns 0 if don't choose a spell, i.e. exit with an escape */
 int
-cast_spell (prompt, item_val, sn, sc)
-     char *prompt;
-     int item_val;
-     int *sn, *sc;
+cast_spell (char *prompt, int item_val, int *sn, int *sc)
 {
   int32u j;
   register int i, k;
@@ -306,9 +302,7 @@ this! Confirm?");
 /* objects are picked up.  Some objects, such as open doors, just*/
 /* sit there.						       */
 static void
-carry (y, x, pickup)
-     int y, x;
-     int pickup;
+carry (int y, int x, int pickup)
 {
   register int locn, i;
   bigvtype out_val, tmp_str;
@@ -384,8 +378,7 @@ carry (y, x, pickup)
 
 /* Deletes a monster entry from the level		-RAK-	*/
 void
-delete_monster (j)
-     int j;
+delete_monster (int j)
 {
   register monster_type *m_ptr;
 
@@ -414,8 +407,7 @@ delete_monster (j)
    the monster record and reduce mfptr, this is called in breathe, and
    a couple of places in creatures.c */
 void
-fix1_delete_monster (j)
-     int j;
+fix1_delete_monster (int j)
 {
   register monster_type *m_ptr;
 
@@ -434,8 +426,7 @@ fix1_delete_monster (j)
 /* fix2_delete_monster does everything in delete_monster that wasn't done
    by fix1_monster_delete above, this is only called in creatures() */
 void
-fix2_delete_monster (j)
-     int j;
+fix2_delete_monster (int j)
 {
   register monster_type *m_ptr;
 
@@ -452,8 +443,7 @@ fix2_delete_monster (j)
 
 /* Creates objects nearby the coordinates given		-RAK-	  */
 static int
-summon_object (y, x, num, typ)
-     int y, x, num, typ;
+summon_object (int y, int x, int num, int typ)
 {
   register int i, j, k;
   register cave_type *c_ptr;
@@ -506,8 +496,7 @@ summon_object (y, x, num, typ)
 
 /* Deletes object from given location			-RAK-	*/
 int
-delete_object (y, x)
-     int y, x;
+delete_object (int y, int x)
 {
   register int delete;
   register cave_type *c_ptr;
@@ -533,9 +522,7 @@ delete_object (y, x)
 /* Returns a mask of bits from the given flags which indicates what the
    monster is seen to have dropped.  This may be added to monster memory. */
 int32u
-monster_death (y, x, flags)
-     int y, x;
-     register int32u flags;
+monster_death (int y, int x, register int32u flags)
 {
   register int i, number;
   int32u dump, res;
@@ -599,8 +586,7 @@ monster_death (y, x, flags)
 /* Decreases monsters hit points and deletes monster if needed.	*/
 /* (Picking on my babies.)			       -RAK-   */
 int
-mon_take_hit (monptr, dam)
-     int monptr, dam;
+mon_take_hit (int monptr, int dam)
 {
   register int32u i;
   int32 new_exp, new_exp_frac;
@@ -662,8 +648,7 @@ mon_take_hit (monptr, dam)
 
 /* Player attacks a (poor, defenseless) creature	-RAK-	*/
 void
-py_attack (y, x)
-     int y, x;
+py_attack (int y, int x)
 {
   register int k, blows;
   int crptr, monptr, tot_tohit, base_tohit;
@@ -783,8 +768,7 @@ py_attack (y, x)
 /* Moves player from one space to another.		-RAK-	*/
 /* Note: This routine has been pre-declared; see that for argument*/
 void
-move_char (dir, do_pickup)
-     int dir, do_pickup;
+move_char (int dir, int do_pickup)
 {
   int old_row, old_col, old_find_flag;
   int y, x;
@@ -912,8 +896,7 @@ move_char (dir, do_pickup)
 /* Chests have traps too.				-RAK-	*/
 /* Note: Chest traps are based on the FLAGS value		 */
 void
-chest_trap (y, x)
-     int y, x;
+chest_trap (int y, int x)
 {
   register int i;
   int j, k;
@@ -1149,8 +1132,7 @@ closeobject ()
 /* Tunneling through real wall: 10, 11, 12		-RAK-	*/
 /* Used by TUNNEL and WALL_TO_MUD				 */
 int
-twall (y, x, t1, t2)
-     int y, x, t1, t2;
+twall (int y, int x, int t1, int t2)
 {
   register int i, j;
   register cave_type *c_ptr;

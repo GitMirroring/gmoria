@@ -35,9 +35,7 @@ static int doorindex;
 
 /* Always picks a correct direction		*/
 static void
-correct_dir (rdir, cdir, y1, x1, y2, x2)
-     int *rdir, *cdir;
-     register int y1, x1, y2, x2;
+correct_dir (int *rdir, int *cdir, register int y1, register int x1, register int y2, register int x2)
 {
   if (y1 < y2)
     *rdir = 1;
@@ -63,8 +61,7 @@ correct_dir (rdir, cdir, y1, x1, y2, x2)
 
 /* Chance of wandering direction			*/
 static void
-rand_dir (rdir, cdir)
-     int *rdir, *cdir;
+rand_dir (int *rdir, int *cdir)
 {
   register int tmp;
 
@@ -93,8 +90,7 @@ blank_cave ()
 /* Fills in empty spots with desired rock		-RAK-	*/
 /* Note: 9 is a temporary value.				*/
 static void
-fill_cave (fval)
-     register int fval;
+fill_cave (register int fval)
 {
   register int i, j;
   register cave_type *c_ptr;
@@ -152,9 +148,7 @@ place_boundary ()
 
 /* Places "streamers" of rock through dungeon		-RAK-	*/
 static void
-place_streamer (fval, treas_chance)
-     int fval;
-     int treas_chance;
+place_streamer (int fval, int treas_chance)
 {
   register int i, tx, ty;
   int y, x, t1, t2, dir;
@@ -194,8 +188,7 @@ place_streamer (fval, treas_chance)
 
 
 static void
-place_open_door (y, x)
-     int y, x;
+place_open_door (int y, int x)
 {
   register int cur_pos;
   register cave_type *cave_ptr;
@@ -209,8 +202,7 @@ place_open_door (y, x)
 
 
 static void
-place_broken_door (y, x)
-     int y, x;
+place_broken_door (int y, int x)
 {
   register int cur_pos;
   register cave_type *cave_ptr;
@@ -225,8 +217,7 @@ place_broken_door (y, x)
 
 
 static void
-place_closed_door (y, x)
-     int y, x;
+place_closed_door (int y, int x)
 {
   register int cur_pos;
   register cave_type *cave_ptr;
@@ -240,8 +231,7 @@ place_closed_door (y, x)
 
 
 static void
-place_locked_door (y, x)
-     int y, x;
+place_locked_door (int y, int x)
 {
   register int cur_pos;
   register cave_type *cave_ptr;
@@ -256,8 +246,7 @@ place_locked_door (y, x)
 
 
 static void
-place_stuck_door (y, x)
-     int y, x;
+place_stuck_door (int y, int x)
 {
   register int cur_pos;
   register cave_type *cave_ptr;
@@ -272,8 +261,7 @@ place_stuck_door (y, x)
 
 
 static void
-place_secret_door (y, x)
-     int y, x;
+place_secret_door (int y, int x)
 {
   register int cur_pos;
   register cave_type *cave_ptr;
@@ -287,8 +275,7 @@ place_secret_door (y, x)
 
 
 static void
-place_door (y, x)
-     int y, x;
+place_door (int y, int x)
 {
   register int tmp;
 
@@ -317,8 +304,7 @@ place_door (y, x)
 
 /* Place an up staircase at given y, x			-RAK-	*/
 static void
-place_up_stairs (y, x)
-     int y, x;
+place_up_stairs (int y, int x)
 {
   register int cur_pos;
   register cave_type *cave_ptr;
@@ -334,8 +320,7 @@ place_up_stairs (y, x)
 
 /* Place a down staircase at given y, x			-RAK-	*/
 static void
-place_down_stairs (y, x)
-     int y, x;
+place_down_stairs (int y, int x)
 {
   register int cur_pos;
   register cave_type *cave_ptr;
@@ -351,8 +336,7 @@ place_down_stairs (y, x)
 
 /* Places a staircase 1=up, 2=down			-RAK-	*/
 static void
-place_stairs (typ, num, walls)
-     int typ, num, walls;
+place_stairs (int typ, int num, int walls)
 {
   register cave_type *cave_ptr;
   int i, j, flag;
@@ -407,8 +391,7 @@ place_stairs (typ, num, walls)
 
 /* Place a trap with a given displacement of point	-RAK-	*/
 static void
-vault_trap (y, x, yd, xd, num)
-     int y, x, yd, xd, num;
+vault_trap (int y, int x, int yd, int xd, int num)
 {
   register int count, y1, x1;
   int i, flag;
@@ -438,8 +421,7 @@ vault_trap (y, x, yd, xd, num)
 
 /* Place a trap with a given displacement of point	-RAK-	*/
 static void
-vault_monster (y, x, num)
-     int y, x, num;
+vault_monster (int y, int x, int num)
 {
   register int i;
   int y1, x1;
@@ -455,8 +437,7 @@ vault_monster (y, x, num)
 
 /* Builds a room at a row, column coordinate		-RAK-	*/
 static void
-build_room (yval, xval)
-     int yval, xval;
+build_room (int yval, int xval)
 {
   register int i, j, y_depth, x_right;
   int y_height, x_left;
@@ -514,8 +495,7 @@ build_room (yval, xval)
 /* Builds a room at a row, column coordinate		-RAK-	*/
 /* Type 1 unusual rooms are several overlapping rectangular ones	*/
 static void
-build_type1 (yval, xval)
-     int yval, xval;
+build_type1 (int yval, int xval)
 {
   int y_height, y_depth;
   int x_left, x_right, limit;
@@ -592,8 +572,7 @@ build_type1 (yval, xval)
 /*   4 - Inner room has a maze					*/
 /*   5 - A set of four inner rooms				*/
 static void
-build_type2 (yval, xval)
-     int yval, xval;
+build_type2 (int yval, int xval)
 {
   register int i, j, y_height, x_left;
   int y_depth, x_right, tmp;
@@ -878,8 +857,7 @@ build_type2 (yval, xval)
 /* Builds a room at a row, column coordinate		-RAK-	*/
 /* Type 3 unusual rooms are cross shaped				*/
 static void
-build_type3 (yval, xval)
-     int yval, xval;
+build_type3 (int yval, int xval)
 {
   int y_height, y_depth;
   int x_left, x_right;
@@ -1040,8 +1018,7 @@ build_type3 (yval, xval)
 
 /* Constructs a tunnel between two points		*/
 static void
-build_tunnel (row1, col1, row2, col2)
-     int row1, col1, row2, col2;
+build_tunnel (int row1, int col1, int row2, int col2)
 {
   register int tmp_row, tmp_col, i, j;
   register cave_type *c_ptr;
@@ -1186,8 +1163,7 @@ build_tunnel (row1, col1, row2, col2)
 
 
 static int
-next_to (y, x)
-     register int y, x;
+next_to (register int y, register int x)
 {
   register int next;
 
@@ -1207,8 +1183,7 @@ next_to (y, x)
 
 /* Places door at y, x position if at least 2 walls found	*/
 static void
-try_door (y, x)
-     register int y, x;
+try_door (register int y, register int x)
 {
   if ((cave[y][x].fval == CORR_FLOOR) && (randint (100) > DUN_TUN_JCT)
       && next_to (y, x))
@@ -1218,8 +1193,7 @@ try_door (y, x)
 
 /* Returns random co-ordinates				-RAK-	*/
 static void
-new_spot (y, x)
-     int16 *y, *x;
+new_spot (int16 *y, int16 *x)
 {
   register int i, j;
   register cave_type *c_ptr;
@@ -1340,8 +1314,7 @@ cave_gen ()
 
 /* Builds a store at a row, column coordinate			*/
 static void
-build_store (store_num, y, x)
-     int store_num, y, x;
+build_store (int store_num, int y, int x)
 {
   int yval, y_height, y_depth;
   int xval, x_left, x_right;

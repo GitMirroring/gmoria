@@ -25,14 +25,13 @@
 
 #include <string.h>
 
-static void insert_store ();
-static void store_create ();
+static void insert_store (register int store_num, int pos, int32 icost, inven_type *i_ptr);
+static void store_create (int store_num);
 
 
 /* Returns the value for any given object		-RAK-	*/
 int32
-item_value (i_ptr)
-     register inven_type *i_ptr;
+item_value (register inven_type *i_ptr)
 {
   register int32 value;
 
@@ -148,10 +147,7 @@ item_value (i_ptr)
 
 /* Asking price for an item				-RAK-	*/
 int32
-sell_price (snum, max_sell, min_sell, item)
-     int snum;
-     int32 *max_sell, *min_sell;
-     inven_type *item;
+sell_price (int snum, int32 *max_sell, int32 *min_sell, inven_type *item)
 {
   register int32 i;
   register store_type *s_ptr;
@@ -178,9 +174,7 @@ sell_price (snum, max_sell, min_sell, item)
 
 /* Check to see if he will be carrying too many objects	-RAK-	*/
 int
-store_check_num (t_ptr, store_num)
-     inven_type *t_ptr;
-     int store_num;
+store_check_num (inven_type *t_ptr, int store_num)
 {
   register int store_check, i;
   register store_type *s_ptr;
@@ -210,11 +204,7 @@ store_check_num (t_ptr, store_num)
 
 /* Insert INVEN_MAX at given location	*/
 static void
-insert_store (store_num, pos, icost, i_ptr)
-     register int pos;
-     int store_num;
-     int32 icost;
-     inven_type *i_ptr;
+insert_store (register int store_num, int pos, int32 icost, inven_type *i_ptr)
 {
   register int i;
   register store_type *s_ptr;
@@ -230,10 +220,7 @@ insert_store (store_num, pos, icost, i_ptr)
 
 /* Add the item in INVEN_MAX to stores inventory.	-RAK-	*/
 void
-store_carry (store_num, ipos, t_ptr)
-     int store_num;
-     int *ipos;
-     inven_type *t_ptr;
+store_carry (int store_num, int *ipos, inven_type *t_ptr)
 {
   int item_num, item_val, flag;
   register int typ, subt;
@@ -313,9 +300,7 @@ store_carry (store_num, ipos, t_ptr)
 /* Destroy an item in the stores inventory.  Note that if	*/
 /* "one_of" is false, an entire slot is destroyed	-RAK-	*/
 void
-store_destroy (store_num, item_val, one_of)
-     int store_num, item_val;
-     int one_of;
+store_destroy (int store_num, int item_val, int one_of)
 {
   register int j, number;
   register store_type *s_ptr;
@@ -407,8 +392,7 @@ store_init ()
 
 /* Creates an item and inserts it into store's inven	-RAK-	*/
 static void
-store_create (store_num)
-     int store_num;
+store_create (int store_num)
 {
   register int i, tries;
   int cur_pos, dummy;
@@ -476,9 +460,7 @@ store_maint ()
 
 /* eliminate need to bargain if player has haggled well in the past   -DJB- */
 int
-noneedtobargain (store_num, minprice)
-     int store_num;
-     int32 minprice;
+noneedtobargain (int store_num, int32 minprice)
 {
   register int flagnoneed;
   int bargain_record;
@@ -497,9 +479,7 @@ noneedtobargain (store_num, minprice)
 
 /* update the bargin info					-DJB- */
 void
-updatebargain (store_num, price, minprice)
-     int store_num;
-     int32 price, minprice;
+updatebargain (int store_num, int32 price, int32 minprice)
 {
   register store_type *s_ptr;
 

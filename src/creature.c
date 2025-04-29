@@ -28,8 +28,7 @@
 
 /* Updates screen when monsters move about		-RAK-	*/
 void
-update_mon (monptr)
-     int monptr;
+update_mon (int monptr)
 {
   register int flag;
   register cave_type *c_ptr;
@@ -96,8 +95,7 @@ update_mon (monptr)
 /* NOTE: Player must always move at least once per iteration,	  */
 /*	 a slowed player is handled by moving monsters faster	 */
 static int
-movement_rate (speed)
-     register int16 speed;
+movement_rate (register int16 speed)
 {
   if (speed > 0)
     {
@@ -116,8 +114,7 @@ movement_rate (speed)
 
 /* Makes sure a new creature gets lit up.			-CJS- */
 static int
-check_mon_lite (y, x)
-     int y, x;
+check_mon_lite (int y, int x)
 {
   register int monptr;
 
@@ -134,9 +131,7 @@ check_mon_lite (y, x)
 
 /* Choose correct directions for monster movement	-RAK-	*/
 static void
-get_moves (monptr, mm)
-     int monptr;
-     register int *mm;
+get_moves (int monptr, register int *mm)
 {
   int y, ay, x, ax, move_val;
 
@@ -312,8 +307,7 @@ get_moves (monptr, mm)
 
 /* Make an attack on the player (chuckle.)		-RAK-	*/
 static void
-make_attack (monptr)
-     int monptr;
+make_attack (int monptr)
 {
   int attype, adesc, adice, asides;
   int i, j, damage, flag, attackn, notice, visible;
@@ -1013,10 +1007,7 @@ make_attack (monptr)
 
 /* Make the move if possible, five choices		-RAK-	*/
 static void
-make_move (monptr, mm, rcmove)
-     int monptr;
-     int *mm;
-     int32u *rcmove;
+make_move (int monptr, int *mm, int32u *rcmove)
 {
   int i, newy, newx, do_turn, do_move, stuck_door;
   int32u movebits;
@@ -1210,9 +1201,7 @@ make_move (monptr, mm, rcmove)
 /* cast_spell = true if creature changes position	*/
 /* took_turn  = true if creature casts a spell		*/
 static void
-mon_cast_spell (monptr, took_turn)
-     int monptr;
-     int *took_turn;
+mon_cast_spell (int monptr, int *took_turn)
 {
   int32u i;
   int y, x, chance, thrown_spell, r1;
@@ -1447,9 +1436,7 @@ mon_cast_spell (monptr, took_turn)
 /* Places creature adjacent to given location		-RAK-	*/
 /* Rats and Flys are fun!					 */
 int
-multiply_monster (y, x, cr_index, monptr)
-     int y, x, cr_index;
-     int monptr;
+multiply_monster ( int y, int x, int cr_index, int monptr)
 {
   register int i, j, k;
   register cave_type *c_ptr;
@@ -1520,9 +1507,7 @@ multiply_monster (y, x, cr_index, monptr)
 
 /* Move the critters about the dungeon			-RAK-	*/
 static void
-mon_move (monptr, rcmove)
-     int monptr;
-     int32u *rcmove;
+mon_move (int monptr, int32u *rcmove)
 {
   register int i, j;
   int k, move_test, dir;
@@ -1723,8 +1708,7 @@ mon_move (monptr, rcmove)
 
 /* Creatures movement and attacking are done from here	-RAK-	*/
 void
-creatures (attack)
-     int attack;
+creatures ( int attack)
 {
   register int i, k;
   register monster_type *m_ptr;

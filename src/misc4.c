@@ -58,18 +58,14 @@ scribe_object ()
 
 /* Append an additional comment to an object description.	-CJS- */
 void
-add_inscribe (i_ptr, type)
-     inven_type *i_ptr;
-     int8u type;
+add_inscribe (inven_type *i_ptr, int8u type)
 {
   i_ptr->ident |= type;
 }
 
 /* Replace any existing comment in an object description with a new one. CJS*/
 void
-inscribe (i_ptr, str)
-     inven_type *i_ptr;
-     char *str;
+inscribe (inven_type *i_ptr, char *str)
 {
   snprintf (i_ptr->inscrip, sizeof (i_ptr->inscrip), "%s", str);
 }

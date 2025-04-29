@@ -28,8 +28,7 @@
 
 /* gets a new random seed for the random number generator */
 void
-init_seeds (seed)
-     int32u seed;
+init_seeds (int32u seed)
 {
   register int32u clock_var;
 
@@ -54,8 +53,7 @@ static int32u old_seed;
 
 /* change to different random number generator state */
 void
-set_seed (seed)
-     int32u seed;
+set_seed (int32u seed)
 {
   old_seed = get_rnd_seed ();
 
@@ -74,8 +72,7 @@ reset_seed ()
 
 /* Generates a random integer x where 1<=X<=MAXVAL	-RAK-	*/
 int
-randint (maxval)
-     int maxval;
+randint ( int maxval)
 {
   register long randval;
 
@@ -85,8 +82,7 @@ randint (maxval)
 
 /* Generates a random integer number of NORMAL distribution -RAK-*/
 int
-randnor (mean, stand)
-     int mean, stand;
+randnor ( int mean, int stand)
 {
   register int tmp, offset, low, iindex, high;
 
@@ -152,8 +148,7 @@ randnor (mean, stand)
 /* Returns position of first set bit			-RAK-	*/
 /*     and clears that bit */
 int
-bit_pos (test)
-     int32u *test;
+bit_pos (int32u *test)
 {
   register int i;
   register int32u mask = 0x1;
@@ -174,8 +169,7 @@ bit_pos (test)
 
 /* Checks a co-ordinate for in bounds status		-RAK-	*/
 int
-in_bounds (y, x)
-     int y, x;
+in_bounds (int y, int x)
 {
   if ((y > 0) && (y < cur_height - 1) && (x > 0) && (x < cur_width - 1))
     return (TRUE);
@@ -201,8 +195,7 @@ panel_bounds ()
 /* when a move off the screen has occurred and figures new borders.
    Force forcses the panel bounds to be recalculated, useful for 'W'here. */
 int
-get_panel (y, x, force)
-     int y, x, force;
+get_panel (int y, int x, int force)
 {
   register int prow, pcol;
   register int panel;
@@ -244,8 +237,7 @@ get_panel (y, x, force)
 /* Tests a given point to see if it is within the screen -RAK-	*/
 /* boundaries.							  */
 int
-panel_contains (y, x)
-     register int y, x;
+panel_contains (register int y, register int x)
 {
   if ((y >= panel_row_min) && (y <= panel_row_max) &&
       (x >= panel_col_min) && (x <= panel_col_max))
@@ -257,8 +249,7 @@ panel_contains (y, x)
 
 /* Distance between two points				-RAK-	*/
 int
-distance (y1, x1, y2, x2)
-     int y1, x1, y2, x2;
+distance (int y1, int x1, int y2, int x2)
 {
   register int dy, dx;
 
@@ -276,8 +267,7 @@ distance (y1, x1, y2, x2)
 /* note that y,x is always in_bounds(), i.e. 0 < y < cur_height-1, and
    0 < x < cur_width-1	*/
 int
-next_to_walls (y, x)
-     register int y, x;
+next_to_walls (register int y, register int x)
 {
   register int i;
   register cave_type *c_ptr;
@@ -304,8 +294,7 @@ next_to_walls (y, x)
 /* note that y, x is always in_bounds(), hence no need to check that
    j, k are in_bounds(), even if they are 0 or cur_x-1 is still works */
 int
-next_to_corr (y, x)
-     register int y, x;
+next_to_corr (register int y, register int x)
 {
   register int k, j, i;
   register cave_type *c_ptr;
@@ -326,8 +315,7 @@ next_to_corr (y, x)
 
 /* generates damage for 2d6 style dice rolls */
 int
-damroll (num, sides)
-     int num, sides;
+damroll (int num, int sides)
 {
   register int i, sum = 0;
 
@@ -337,8 +325,7 @@ damroll (num, sides)
 }
 
 int
-pdamroll (array)
-     int8u *array;
+pdamroll ( int8u *array)
 {
   return damroll ((int) array[0], (int) array[1]);
 }
@@ -361,8 +348,7 @@ pdamroll (array)
    may occur if deltaX and deltaY exceed 90. */
 
 int
-los (fromY, fromX, toY, toX)
-     int fromY, fromX, toY, toX;
+los ( int fromY, int fromX, int toY, int toX)
 {
   register int tmp, deltaX, deltaY;
 
@@ -522,8 +508,7 @@ los (fromY, fromX, toY, toX)
 
 /* Returns symbol for given row, column			-RAK-	*/
 unsigned char
-loc_symbol (y, x)
-     int y, x;
+loc_symbol (int y, int x)
 {
   register cave_type *cave_ptr;
   register struct flags *f_ptr;
@@ -563,8 +548,7 @@ loc_symbol (y, x)
 
 /* Tests a spot for light or field mark status		-RAK-	*/
 int
-test_light (y, x)
-     int y, x;
+test_light (int y, int x)
 {
   register cave_type *cave_ptr;
 
@@ -652,8 +636,7 @@ compact_monsters ()
 
 /* Add to the players food time				-RAK-	*/
 void
-add_food (num)
-     int num;
+add_food (int num)
 {
   register struct flags *p_ptr;
   register int extra, penalty;
@@ -701,8 +684,7 @@ popm ()
 
 /* Gives Max hit points					-RAK-	*/
 int
-max_hp (array)
-     int8u *array;
+max_hp ( int8u *array)
 {
   return (array[0] * array[1]);
 }
@@ -710,9 +692,7 @@ max_hp (array)
 
 /* Places a monster at given location			-RAK-	*/
 int
-place_monster (y, x, z, slp)
-     register int y, x, z;
-     int slp;
+place_monster (register int y, register int x, register int z, int slp)
 {
   register int cur_pos;
   register monster_type *mon_ptr;
@@ -792,8 +772,7 @@ place_win_monster ()
    high level monsters (up to the given level) slightly more common than
    low level monsters at any given level.   -CJS- */
 int
-get_mons_num (level)
-     int level;
+get_mons_num (int level)
 {
   register int i, j, num;
 
@@ -835,9 +814,7 @@ get_mons_num (level)
 
 /* Allocates a random monster				-RAK-	*/
 void
-alloc_monster (num, dis, slp)
-     int num, dis;
-     int slp;
+alloc_monster (int num, int dis, int slp)
 {
   register int y, x, i;
   int l;
@@ -867,9 +844,7 @@ alloc_monster (num, dis, slp)
 
 /* Places creature adjacent to given location		-RAK-	*/
 int
-summon_monster (y, x, slp)
-     int *y, *x;
-     int slp;
+summon_monster (int *y, int *x, int slp)
 {
   register int i, j, k;
   int l, summon;
@@ -905,8 +880,7 @@ summon_monster (y, x, slp)
 
 /* Places undead adjacent to given location		-RAK-	*/
 int
-summon_undead (y, x)
-     int *y, *x;
+summon_undead (int *y, int *x)
 {
   register int i, j, k;
   int l, m, ctr, summon;
@@ -1037,8 +1011,7 @@ popt ()
 /* Delete_object() should always be called instead, unless the object in
    question is not in the dungeon, e.g. in store1.c and files.c */
 void
-pusht (x)
-     register int8u x;
+pusht ( register int8u x)
 {
   register int i, j;
 
@@ -1059,8 +1032,7 @@ pusht (x)
 
 /* Boolean : is object enchanted	  -RAK- */
 int
-magik (chance)
-     int chance;
+magik ( int chance)
 {
   if (randint (100) <= chance)
     return (TRUE);
@@ -1071,8 +1043,7 @@ magik (chance)
 
 /* Enchant a bonus based on degree desired -RAK- */
 int
-m_bonus (base, max_std, level)
-     int base, max_std, level;
+m_bonus (int base, int max_std, int level)
 {
   register int x, stand_dev, tmp;
 

@@ -34,8 +34,7 @@
 /*	 change the speed of all the monsters.	This greatly	 */
 /*	 simplified the logic.				       */
 void
-change_speed (num)
-     register int num;
+change_speed (register int num)
 {
   register int i;
 
@@ -52,9 +51,7 @@ change_speed (num)
 /* Only calculates properties with cumulative effect.  Properties that
    depend on everything being worn are recalculated by calc_bonuses() -CJS- */
 void
-py_bonuses (t_ptr, factor)
-     register inven_type *t_ptr;
-     register int factor;
+py_bonuses (register inven_type *t_ptr, register int factor)
 {
   register int i, amount;
 
@@ -249,10 +246,7 @@ calc_bonuses ()
 /* If mask is non-zero, then only display those items which have a non-zero
    entry in the mask array.  */
 int
-show_inven (r1, r2, weight, col, mask)
-     register int r1, r2;
-     int weight, col;
-     char *mask;
+show_inven (register int r1, register int r2, int weight, int col, char *mask)
 {
   register int i;
   int total_weight, len, l, lim, current_line;
@@ -314,8 +308,7 @@ show_inven (r1, r2, weight, col, mask)
 
 /* Return a string describing how a given equipment item is carried. -CJS- */
 char *
-describe_use (i)
-     register int i;
+describe_use (register int i)
 {
   register char *p;
 
@@ -368,8 +361,7 @@ describe_use (i)
 /* Displays equipment items from r1 to end	-RAK-	*/
 /* Keep display as far right as possible. -CJS- */
 int
-show_equip (weight, col)
-     int weight, col;
+show_equip (int weight, int col)
 {
   register int i, line;
   int total_weight, l, len, lim;
@@ -480,8 +472,7 @@ show_equip (weight, col)
 
 /* Remove item from equipment list		-RAK-	*/
 void
-takeoff (item_val, posn)
-     int item_val, posn;
+takeoff (int item_val, int posn)
 {
   register char *p;
   bigvtype out_val, prt2;
@@ -513,9 +504,7 @@ takeoff (item_val, posn)
 /* Used to verify if this really is the item we wish to	 -CJS-
    wear or read. */
 int
-verify (prompt, item)
-     char *prompt;
-     int item;
+verify (char *prompt, int item)
 {
   bigvtype out_str, object;
 
@@ -566,8 +555,7 @@ static int wear_low, wear_high;
 
 /* Draw the inventory screen. */
 static void
-inven_screen (new_scr)
-     int new_scr;
+inven_screen (int new_scr)
 {
   register int line = 0;
 
@@ -621,8 +609,7 @@ inven_screen (new_scr)
 
 /* This does all the work. */
 void
-inven_command (command)
-     char command;
+inven_command (char command)
 {
   register int slot, item;
   int tmp, tmp2, selecting, from, to;
@@ -1239,12 +1226,7 @@ inven_command (command)
 
 /* Get the ID of an item and return the CTR value of it	-RAK-	*/
 int
-get_item (com_val, pmt, i, j, mask, message)
-     int *com_val;
-     char *pmt;
-     int i, j;
-     char *mask;
-     char *message;
+get_item (int *com_val, char *pmt, int i, int j, char *mask, char *message)
 {
   vtype out_val;
   char which;
@@ -1436,10 +1418,7 @@ get_item (com_val, pmt, i, j, mask, message)
 
 /* Get a quantity of a stackable item */
 int8u
-get_quantity (item, pmt, deflt)
-     inven_type *item;
-     char *pmt;
-     int8u deflt;
+get_quantity (inven_type *item, char *pmt, int8u deflt)
 {
   int col, num;
   int8u max_num;
@@ -1481,8 +1460,7 @@ no_light ()
 
 /* map rogue_like direction commands into numbers */
 static char
-map_roguedir (comval)
-     register char comval;
+map_roguedir (register char comval)
 {
   switch (comval)
     {
@@ -1521,9 +1499,7 @@ map_roguedir (comval)
 /* Prompts for a direction				-RAK-	*/
 /* Direction memory added, for repeated commands.  -CJS */
 int
-get_dir (prompt, dir)
-     char *prompt;
-     int *dir;
+get_dir (char *prompt, int *dir)
 {
   char command;
   int save;
@@ -1562,9 +1538,7 @@ get_dir (prompt, dir)
 /* Similar to get_dir, except that no memory exists, and it is		-CJS-
    allowed to enter the null direction. */
 int
-get_alldir (prompt, dir)
-     char *prompt;
-     int *dir;
+get_alldir (char *prompt, int *dir)
 {
   char command;
 
@@ -1589,8 +1563,7 @@ get_alldir (prompt, dir)
 
 /* Moves creature record from one space to another	-RAK-	*/
 void
-move_rec (y1, x1, y2, x2)
-     register int y1, x1, y2, x2;
+move_rec (register int y1, register int x1, register int y2, register int x2)
 {
   int tmp;
 
@@ -1603,8 +1576,7 @@ move_rec (y1, x1, y2, x2)
 
 /* Room is lit, make it appear				-RAK-	*/
 void
-light_room (y, x)
-     int y, x;
+light_room (int y, int x)
 {
   register int i, j, start_col, end_col;
   int tmp1, tmp2, start_row, end_row;
@@ -1640,8 +1612,7 @@ light_room (y, x)
 
 /* Lights up given location				-RAK-	*/
 void
-lite_spot (y, x)
-     register int y, x;
+lite_spot (register int y, register int x)
 {
   if (panel_contains (y, x))
     print (loc_symbol (y, x), y, x);
@@ -1651,9 +1622,7 @@ lite_spot (y, x)
 /* Normal movement					*/
 /* When FIND_FLAG,  light only permanent features	*/
 static void
-sub1_move_light (y1, x1, y2, x2)
-     register int x1, x2;
-     int y1, y2;
+sub1_move_light (register int y1, register int x1, int y2, int x2)
 {
   register int i, j;
   register cave_type *c_ptr;
@@ -1717,9 +1686,7 @@ sub1_move_light (y1, x1, y2, x2)
 /* When blinded,  move only the player symbol.		*/
 /* With no light,  movement becomes involved.		*/
 static void
-sub3_move_light (y1, x1, y2, x2)
-     register int y1, x1;
-     int y2, x2;
+sub3_move_light (register int y1, register int x1, int y2, int x2)
 {
   register int i, j;
 
@@ -1744,8 +1711,7 @@ sub3_move_light (y1, x1, y2, x2)
 /* Package for moving the character's light about the screen	 */
 /* Four cases : Normal, Finding, Blind, and Nolight	 -RAK-	 */
 void
-move_light (y1, x1, y2, x2)
-     int y1, x1, y2, x2;
+move_light (int y1, int x1, int y2, int x2)
 {
   if (py.flags.blind > 0 || !player_light)
     sub3_move_light (y1, x1, y2, x2);
@@ -1758,8 +1724,7 @@ move_light (y1, x1, y2, x2)
    The first arg indicates a major disturbance, which affects search.
    The second arg indicates a light change. */
 void
-disturb (s, l)
-     int s, l;
+disturb (int s, int l)
 {
   command_count = 0;
   if (s && (py.flags.status & PY_SEARCH))
@@ -1858,8 +1823,7 @@ rest_off ()
 
 /* Attacker's level and plusses,  defender's AC		-RAK-	*/
 int
-test_hit (bth, level, pth, ac, attack_type)
-     int bth, level, pth, ac, attack_type;
+test_hit (int bth, int level, int pth, int ac, int attack_type)
 {
   register int i, die;
 
@@ -1879,9 +1843,7 @@ test_hit (bth, level, pth, ac, attack_type)
 /* Decreases players hit points and sets death flag if necessary*/
 /*							 -RAK-	 */
 void
-take_hit (damage, hit_from)
-     int damage;
-     char *hit_from;
+take_hit (int damage, char *hit_from)
 {
   if (py.flags.invuln > 0)
     damage = 0;

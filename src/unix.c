@@ -60,8 +60,7 @@
    way of resetting the count, with a call made for commands like
    run or rest. */
 int
-check_input (microsec)
-     int microsec;
+check_input (int microsec)
 {
 #if ! WINDOWS
   struct timeval tbuf;
