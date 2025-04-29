@@ -84,6 +84,7 @@ init_curses ()
     }
   if (LINES < 24 || COLS < 80)	/* Check we have enough screen. -CJS- */
     {
+      endwin ();
       printf ("Screen too small for moria.\n");
       exit (1);
     }
