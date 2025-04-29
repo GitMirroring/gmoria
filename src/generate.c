@@ -147,6 +147,18 @@ place_boundary ()
       bottom_ptr->fval = BOUNDARY_WALL;
       bottom_ptr++;
     }
+  for (int z = 0; z < 3; z++)
+    {
+      for (int i = 0; i < cur_height; i++)
+        {
+          for (int j = 0; j < cur_width; j++)
+            {
+              if (i == 0 || j == 0 ||
+                  i == cur_height - 1 || j == cur_width - 1)
+                set_fval (z, i, j, BOUNDARY_WALL
+            }
+        }
+    }
 }
 
 
