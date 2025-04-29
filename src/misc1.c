@@ -72,7 +72,7 @@ reset_seed ()
 
 /* Generates a random integer x where 1<=X<=MAXVAL	-RAK-	*/
 int
-randint ( int maxval)
+randint (int maxval)
 {
   register long randval;
 
@@ -82,7 +82,7 @@ randint ( int maxval)
 
 /* Generates a random integer number of NORMAL distribution -RAK-*/
 int
-randnor ( int mean, int stand)
+randnor (int mean, int stand)
 {
   register int tmp, offset, low, iindex, high;
 
@@ -325,7 +325,7 @@ damroll (int num, int sides)
 }
 
 int
-pdamroll ( int8u *array)
+pdamroll (int8u *array)
 {
   return damroll ((int) array[0], (int) array[1]);
 }
@@ -348,7 +348,7 @@ pdamroll ( int8u *array)
    may occur if deltaX and deltaY exceed 90. */
 
 int
-los ( int fromY, int fromX, int toY, int toX)
+los (int fromY, int fromX, int toY, int toX)
 {
   register int tmp, deltaX, deltaY;
 
@@ -684,7 +684,7 @@ popm ()
 
 /* Gives Max hit points					-RAK-	*/
 int
-max_hp ( int8u *array)
+max_hp (int8u *array)
 {
   return (array[0] * array[1]);
 }
@@ -1011,7 +1011,7 @@ popt ()
 /* Delete_object() should always be called instead, unless the object in
    question is not in the dungeon, e.g. in store1.c and files.c */
 void
-pusht ( register int8u x)
+pusht (register int8u x)
 {
   register int i, j;
 
@@ -1032,7 +1032,7 @@ pusht ( register int8u x)
 
 /* Boolean : is object enchanted	  -RAK- */
 int
-magik ( int chance)
+magik (int chance)
 {
   if (randint (100) <= chance)
     return (TRUE);

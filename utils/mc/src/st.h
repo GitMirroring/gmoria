@@ -92,17 +92,17 @@ typedef struct {
  * functions defined in st_symtab.c
  */
 
-extern st_Table_Pt St_NewTable(char *name, int size);
-extern void St_DelTable(st_Table_Pt st_P);
-extern int St_GetSym(st_Table_Pt st_P, char *name, int *type_P, generic_Pt gval_P);
-extern int St_DefSym(st_Table_Pt st_P, char *name, int type, generic_t gval);
-extern int St_ReplSym(st_Table_Pt st_P, char *name, int type, generic_t gval);
-extern int St_DelSym(st_Table_Pt st_P, char *name);
-extern st_Table_Pt St_GetTable(char *name);
-extern void St_DumpTable( FILE *output_F, st_Table_Pt st_P);
-extern char **St_ListTable(st_Table_Pt st_P);
-extern char **St_SListTable(st_Table_Pt st_P);
-extern int St_TableSize(st_Table_Pt st_P);
+extern st_Table_Pt St_NewTable (char *name, int size);
+extern void St_DelTable (st_Table_Pt st_P);
+extern int St_GetSym (st_Table_Pt st_P, char *name, int *type_P, generic_Pt gval_P);
+extern int St_DefSym (st_Table_Pt st_P, char *name, int type, generic_t gval);
+extern int St_ReplSym (st_Table_Pt st_P, char *name, int type, generic_t gval);
+extern int St_DelSym (st_Table_Pt st_P, char *name);
+extern st_Table_Pt St_GetTable (char *name);
+extern void St_DumpTable (FILE *output_F, st_Table_Pt st_P);
+extern char **St_ListTable (st_Table_Pt st_P);
+extern char **St_SListTable (st_Table_Pt st_P);
+extern int St_TableSize (st_Table_Pt st_P);
 
 #endif /* _ST_H_ */
 

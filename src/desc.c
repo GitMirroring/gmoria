@@ -30,7 +30,7 @@ char titles[MAX_TITLES][10];
 /* Object descriptor routines					*/
 
 int
-is_a_vowel ( char ch)
+is_a_vowel (char ch)
 {
   switch (ch)
     {
@@ -139,7 +139,7 @@ magic_init ()
 }
 
 int16
-object_offset ( inven_type *t_ptr)
+object_offset (inven_type *t_ptr)
 {
   switch (t_ptr->tval)
     {
@@ -167,7 +167,7 @@ object_offset ( inven_type *t_ptr)
 
 /* Remove "Secret" symbol for identity of object			*/
 void
-known1 ( inven_type *i_ptr)
+known1 (inven_type *i_ptr)
 {
   int16 offset;
   int8u indexx;
@@ -200,7 +200,7 @@ known1_p (inven_type *i_ptr)
 
 /* Remove "Secret" symbol for identity of plusses			*/
 void
-known2 ( inven_type *i_ptr)
+known2 (inven_type *i_ptr)
 {
   i_ptr->ident &= ~(ID_MAGIK | ID_EMPTY);
   i_ptr->ident |= ID_KNOWN2;
@@ -213,7 +213,7 @@ known2_p (inven_type *i_ptr)
 }
 
 void
-clear_known2 ( inven_type *i_ptr)
+clear_known2 (inven_type *i_ptr)
 {
   i_ptr->ident &= ~ID_KNOWN2;
 }
@@ -325,7 +325,7 @@ unmagic_name (inven_type *i_ptr)
 /* note that since out_val can easily exceed 80 characters, objdes must
    always be called with a bigvtype as the first paramter */
 void
-objdes ( char *out_val, size_t out_val_len, register inven_type *i_ptr, int pref)
+objdes (char *out_val, size_t out_val_len, register inven_type *i_ptr, int pref)
 {
   /* base name, modifier string */
   register char *basenm, *modstr;
@@ -727,7 +727,7 @@ objdes ( char *out_val, size_t out_val_len, register inven_type *i_ptr, int pref
 }
 
 void
-invcopy ( register inven_type *to, int from_index)
+invcopy (register inven_type *to, int from_index)
 {
   register treasure_type *from;
 
@@ -773,7 +773,7 @@ desc_charges (int item_val)
 
 /* Describe amount of item remaining.			-RAK-	*/
 void
-desc_remain ( int item_val)
+desc_remain (int item_val)
 {
   bigvtype out_val, tmp_str;
   register inven_type *i_ptr;

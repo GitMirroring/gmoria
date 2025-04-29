@@ -185,7 +185,7 @@ print_objects ()
 
 /* Print the character to a file or device		-RAK-	 */
 int
-file_character ( char *filename1)
+file_character (char *filename1)
 {
   register int i;
   int j, xbth, xbthb, xfos, xsrh, xstl, xdis, xsave, xdev;

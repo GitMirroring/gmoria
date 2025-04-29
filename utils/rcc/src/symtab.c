@@ -70,7 +70,7 @@ static st_Table_Pt  tnt_P = NULL;
  *	Simple, stupid hash function.  Why be great, you know, when you can
  * be adequate so easily?
  */
-static int Hash( register char *s, int mod)
+static int Hash (register char *s, int mod)
 {
     register int h = 0;
 
@@ -85,7 +85,7 @@ static int Hash( register char *s, int mod)
  * LookupSym--
  *	Search for a name in a table.  Returns NULL if not found.
  */
-static st_Entry_Pt LookupSym( st_Table_Pt st_P, char *name)
+static st_Entry_Pt LookupSym (st_Table_Pt st_P, char *name)
 {
     st_Entry_Pt	entry_P;
     int		h;
@@ -107,7 +107,7 @@ static st_Entry_Pt LookupSym( st_Table_Pt st_P, char *name)
  * ASSUMES THAT NAME DOESN'T EXIST ALREADY IN TABLE (check with LookupSym
  * above before calling here).
  */
-static st_Entry_Pt AddSym( st_Table_Pt st_P, char *name)
+static st_Entry_Pt AddSym (st_Table_Pt st_P, char *name)
 {
     int		h;
     st_Entry_Pt	new_P;
@@ -131,7 +131,7 @@ static st_Entry_Pt AddSym( st_Table_Pt st_P, char *name)
  *	Create a new symbol table header.  Returns NULL if name isn't
  * unique with respect to the symbol tables currently in existence.
  */
-st_Table_Pt St_NewTable( char *name, int size)
+st_Table_Pt St_NewTable (char *name, int size)
 {
     st_Table_Pt	st_P;
     generic_t	gval;
@@ -230,7 +230,7 @@ void St_DelTable(st_Table_Pt st_P)
  * the last call to St_ListTable or St_SListTable; a call with a NULL
  * argument is a convenient way to free storage allocated by a previous call.
  */
-char **St_ListTable( st_Table_Pt st_P)
+char **St_ListTable (st_Table_Pt st_P)
 {
 
     st_Entry_Pt entry_P;
@@ -272,7 +272,7 @@ char **St_ListTable( st_Table_Pt st_P)
  *	Returns a sorted list of symbols in a table.  Otherwise is exactly
  * like St_ListTable, above.
  */
-char **St_SListTable( st_Table_Pt st_P)
+char **St_SListTable (st_Table_Pt st_P)
 {
     char    **list_A;
 
@@ -291,7 +291,7 @@ char **St_SListTable( st_Table_Pt st_P)
  * St_GetSym--
  *	Look for a symbol in a table.  Return type and ptr to val if found.
  */
-int St_GetSym( st_Table_Pt st_P, char *name, int *type_P, generic_Pt gval_P)
+int St_GetSym (st_Table_Pt st_P, char *name, int *type_P, generic_Pt gval_P)
 {
     st_Entry_Pt	entry_P;
 
@@ -314,7 +314,7 @@ int St_GetSym( st_Table_Pt st_P, char *name, int *type_P, generic_Pt gval_P)
  *	Add a symbol to a table.  Returns ST_SYM_FOUND and does nothing if
  * name is already in table.
  */
-int St_DefSym( st_Table_Pt st_P, char *name, int type, generic_t gval)
+int St_DefSym (st_Table_Pt st_P, char *name, int type, generic_t gval)
 {
     st_Entry_Pt entry_P;
 
@@ -341,7 +341,7 @@ int St_DefSym( st_Table_Pt st_P, char *name, int type, generic_t gval)
  * St_ReplSym--
  *	Add or supersede a symbol in a table.
  */
-int St_ReplSym( st_Table_Pt st_P, char *name, int type, generic_t gval)
+int St_ReplSym (st_Table_Pt st_P, char *name, int type, generic_t gval)
 {
     st_Entry_Pt entry_P;
     int		status;
@@ -373,7 +373,7 @@ int St_ReplSym( st_Table_Pt st_P, char *name, int type, generic_t gval)
  * St_DelSym--
  *	Delete a symbol from the table.
  */
-int St_DelSym( st_Table_Pt st_P, char *name)
+int St_DelSym (st_Table_Pt st_P, char *name)
 {
     st_Entry_Pt	entry_P, last_P;
     int		h;
@@ -408,7 +408,7 @@ int St_DelSym( st_Table_Pt st_P, char *name)
  * St_GetTable--
  *	Get a table by name
  */
-st_Table_Pt St_GetTable( char *name)
+st_Table_Pt St_GetTable (char *name)
 {
     int		type;
     generic_t	gval;
@@ -427,7 +427,7 @@ st_Table_Pt St_GetTable( char *name)
  * St_TableSize--
  *	Returns the number of entries in the table.
  */
-int St_TableSize( st_Table_Pt st_P)
+int St_TableSize (st_Table_Pt st_P)
 {
   return st_P->entryCt;
 }
@@ -437,7 +437,7 @@ int St_TableSize( st_Table_Pt st_P)
  * St_DumpTable--
  *	Dump a table (for debugging or utility purposes)
  */
-void St_DumpTable( FILE *output_F, st_Table_Pt st_P)
+void St_DumpTable (FILE *output_F, st_Table_Pt st_P)
 {
     st_Entry_Pt	entry_P;
     int		bucket;

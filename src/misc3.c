@@ -37,7 +37,7 @@ static char blank_string[] = "                        ";
 
 /* Places a particular trap at location y, x		-RAK-	*/
 void
-place_trap ( int y, int x, int subval)
+place_trap (int y, int x, int subval)
 {
   register int cur_pos;
 
@@ -49,7 +49,7 @@ place_trap ( int y, int x, int subval)
 
 /* Places rubble at location y, x			-RAK-	*/
 void
-place_rubble ( int y, int x)
+place_rubble (int y, int x)
 {
   register int cur_pos;
   register cave_type *cave_ptr;
@@ -64,7 +64,7 @@ place_rubble ( int y, int x)
 
 /* Places a treasure (Gold or Gems) at given row, column -RAK-	*/
 void
-place_gold ( int y, int x)
+place_gold (int y, int x)
 {
   register int i, cur_pos;
   register inven_type *t_ptr;

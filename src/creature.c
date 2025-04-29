@@ -1436,7 +1436,7 @@ mon_cast_spell (int monptr, int *took_turn)
 /* Places creature adjacent to given location		-RAK-	*/
 /* Rats and Flys are fun!					 */
 int
-multiply_monster ( int y, int x, int cr_index, int monptr)
+multiply_monster (int y, int x, int cr_index, int monptr)
 {
   register int i, j, k;
   register cave_type *c_ptr;
@@ -1708,7 +1708,7 @@ mon_move (int monptr, int32u *rcmove)
 
 /* Creatures movement and attacking are done from here	-RAK-	*/
 void
-creatures ( int attack)
+creatures (int attack)
 {
   register int i, k;
   register monster_type *m_ptr;

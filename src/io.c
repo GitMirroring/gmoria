@@ -136,7 +136,7 @@ moriaterm ()
 
 /* Dump IO to buffer					-RAK-	*/
 void
-put_buffer ( char *out_str, int row, int col)
+put_buffer (char *out_str, int row, int col)
 {
   vtype tmp_str;
 
@@ -256,7 +256,7 @@ flush ()
 
 /* Clears given line of text				-RAK-	*/
 void
-erase_line ( int row, int col)
+erase_line (int row, int col)
 {
   if (row == MSG_LINE && msg_flag)
     msg_print (NULL);
@@ -275,7 +275,7 @@ clear_screen ()
 }
 
 void
-clear_from ( int row)
+clear_from (int row)
 {
   move (row, 0);
   clrtobot ();
@@ -285,7 +285,7 @@ clear_from ( int row)
 /* Outputs a char to a given interpolated y, x position	-RAK-	*/
 /* sign bit of a character used to indicate standout mode. -CJS */
 void
-print ( char ch, int row, int col)
+print (char ch, int row, int col)
 {
   vtype tmp_str;
 
@@ -308,7 +308,7 @@ print ( char ch, int row, int col)
 
 /* Moves the cursor to a given interpolated y, x position	-RAK-	*/
 void
-move_cursor_relative ( int row, int col)
+move_cursor_relative (int row, int col)
 {
   vtype tmp_str;
 
@@ -332,7 +332,7 @@ move_cursor_relative ( int row, int col)
 
 /* Print a message so as not to interrupt a counted command. -CJS- */
 void
-count_msg_print ( char *p)
+count_msg_print (char *p)
 {
   int i;
 
@@ -344,7 +344,7 @@ count_msg_print ( char *p)
 
 /* Outputs a line to a given y, x position		-RAK-	*/
 void
-prt ( char *str_buff, int row, int col)
+prt (char *str_buff, int row, int col)
 {
   if (row == MSG_LINE && msg_flag)
     msg_print (NULL);
@@ -356,7 +356,7 @@ prt ( char *str_buff, int row, int col)
 
 /* move cursor to a given y, x position */
 void
-move_cursor ( int row, int col)
+move_cursor (int row, int col)
 {
   move (row, col);
 }
@@ -365,7 +365,7 @@ move_cursor ( int row, int col)
 /* Outputs message to top line of screen				*/
 /* These messages are kept for later reference.	 */
 void
-msg_print ( char *str_buff)
+msg_print (char *str_buff)
 {
   register int old_len, new_len;
   int combine_messages = FALSE;
@@ -443,7 +443,7 @@ msg_print ( char *str_buff)
 
 /* Used to verify a choice - user gets the chance to abort choice.  -CJS- */
 int
-get_check ( char *prompt)
+get_check (char *prompt)
 {
   int res;
   int y, x;
@@ -469,7 +469,7 @@ get_check ( char *prompt)
 /* Prompts (optional) and returns ord value of input char	*/
 /* Function returns false if <ESCAPE> is input	*/
 int
-get_com ( char *prompt, char *command)
+get_com (char *prompt, char *command)
 {
   int res;
 
@@ -487,7 +487,7 @@ get_com ( char *prompt, char *command)
 /* Gets a string terminated by <RETURN>		*/
 /* Function returns false if <ESCAPE> is input	*/
 int
-get_string ( char *in_str, int row, int column, int slen)
+get_string (char *in_str, int row, int column, int slen)
 {
   register int start_col, end_col, i;
   char *p;
@@ -554,7 +554,7 @@ get_string ( char *in_str, int row, int column, int slen)
 
 /* Pauses for user response before returning		-RAK-	*/
 void
-pause_line ( int prt_line)
+pause_line (int prt_line)
 {
   prt ("[Press any key to continue.]", prt_line, 23);
   inkey ();
@@ -566,7 +566,7 @@ pause_line ( int prt_line)
 /* NOTE: Delay is for players trying to roll up "perfect"	*/
 /*	characters.  Make them wait a bit.			*/
 void
-pause_exit ( int prt_line, int delay)
+pause_exit (int prt_line, int delay)
 {
   char dummy;
 

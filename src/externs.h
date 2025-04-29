@@ -178,8 +178,8 @@ void create_character ();
 
 /* creature.c */
 void update_mon (int monptr);
-int multiply_monster ( int y, int x, int cr_index, int monptr);
-void creatures ( int attack);
+int multiply_monster (int y, int x, int cr_index, int monptr);
+void creatures (int attack);
 
 /* death.c */
 void display_scores (int show_player);
@@ -188,24 +188,24 @@ int32 total_points ();
 void exit_game ();
 
 /* desc.c */
-int is_a_vowel ( char ch);
+int is_a_vowel (char ch);
 void magic_init ();
-int16 object_offset ( inven_type *t_ptr);
-void known1 ( inven_type *i_ptr);
+int16 object_offset (inven_type *t_ptr);
+void known1 (inven_type *i_ptr);
 int known1_p (inven_type *i_ptr);
-void known2 ( inven_type *i_ptr);
+void known2 (inven_type *i_ptr);
 int known2_p (inven_type *i_ptr);
-void clear_known2 ( inven_type *i_ptr);
+void clear_known2 (inven_type *i_ptr);
 void clear_empty (inven_type *i_ptr);
 void store_bought (inven_type *i_ptr);
 int store_bought_p (inven_type *i_ptr);
 void sample (inven_type *i_ptr);
 void identify (int *item);
 void unmagic_name (inven_type *i_ptr);
-void objdes ( char *out_val, size_t out_val_len, register inven_type *i_ptr, int pref);
-void invcopy ( register inven_type *to, int from_index);
+void objdes (char *out_val, size_t out_val_len, register inven_type *i_ptr, int pref);
+void invcopy (register inven_type *to, int from_index);
 void desc_charges (int item_val);
-void desc_remain ( int item_val);
+void desc_remain (int item_val);
 
 /* dungeon.c */
 void dungeon ();
@@ -218,7 +218,7 @@ void init_scorefile ();
 void helpfile (char *filename);
 void display_news();
 void print_objects ();
-int file_character ( char *filename1);
+int file_character (char *filename1);
 
 /* generate.c */
 void generate_cave ();
@@ -232,25 +232,25 @@ void suspend (int);
 #endif
 void init_curses ();
 void moriaterm ();
-void put_buffer ( char *out_str, int row, int col);
+void put_buffer (char *out_str, int row, int col);
 void put_qio ();
 void restore_term ();
 char inkey ();
 void flush ();
-void erase_line ( int row, int col);
+void erase_line (int row, int col);
 void clear_screen ();
-void clear_from ( int row);
-void print ( char ch, int row, int col);
-void move_cursor_relative ( int row, int col);
-void count_msg_print ( char *p);
-void prt ( char *str_buff, int row, int col);
-void move_cursor ( int row, int col);
-void msg_print ( char *str_buff);
-int get_check ( char *prompt);
-int get_com ( char *prompt, char *command);
-int get_string ( char *in_str, int row, int column, int slen);
-void pause_line ( int prt_line);
-void pause_exit ( int prt_line, int delay);
+void clear_from (int row);
+void print (char ch, int row, int col);
+void move_cursor_relative (int row, int col);
+void count_msg_print (char *p);
+void prt (char *str_buff, int row, int col);
+void move_cursor (int row, int col);
+void msg_print (char *str_buff);
+int get_check (char *prompt);
+int get_com (char *prompt, char *command);
+int get_string (char *in_str, int row, int column, int slen);
+void pause_line (int prt_line);
+void pause_exit (int prt_line, int delay);
 void save_screen ();
 void restore_screen ();
 void bell ();
@@ -263,8 +263,8 @@ void cast ();
 void init_seeds (int32u seed);
 void set_seed (int32u seed);
 void reset_seed ();
-int randint ( int maxval);
-int randnor ( int mean, int stand);
+int randint (int maxval);
+int randnor (int mean, int stand);
 int bit_pos (int32u *test);
 int in_bounds (int y, int x);
 void panel_bounds ();
@@ -274,15 +274,15 @@ int distance (int y1, int x1, int y2, int x2);
 int next_to_walls (register int y, register int x);
 int next_to_corr (register int y, register int x);
 int damroll (int num, int sides);
-int pdamroll ( int8u *array);
-int los ( int fromY, int fromX, int toY, int toX);
+int pdamroll (int8u *array);
+int los (int fromY, int fromX, int toY, int toX);
 unsigned char loc_symbol (int y, int x);
 int test_light (int y, int x);
 void prt_map ();
 int compact_monsters ();
 void add_food (int num);
 int popm ();
-int max_hp ( int8u *array);
+int max_hp (int8u *array);
 int place_monster (register int y, register int x, register int z, int slp);
 void place_win_monster ();
 int get_mons_num (int level);
@@ -290,8 +290,8 @@ void alloc_monster (int num, int dis, int slp);
 int summon_monster (int *y, int *x, int slp);
 int summon_undead (int *y, int *x);
 int popt ();
-void pusht ( register int8u x);
-int magik ( int chance);
+void pusht (register int8u x);
+int magik (int chance);
 int m_bonus (int base, int max_std, int level);
 
 /* misc2.c */
@@ -301,9 +301,9 @@ void set_options ();
 /* misc3.c */
 void alloc_object (int (*alloc_set) (int), int typ, int num);
 int inven_damage (int (*typ) (inven_type*), register int perc, char *msg);
-void place_trap ( int y, int x, int subval);
-void place_rubble ( int y, int x);
-void place_gold ( int y, int x);
+void place_trap (int y, int x, int subval);
+void place_rubble (int y, int x);
+void place_gold (int y, int x);
 int get_obj_num (int level, int must_be_small);
 void place_object (int y, int x, int must_be_small);
 void random_object (int y, int x, int num);
