@@ -65,7 +65,7 @@ Libraries:
 
 For the build system:
   make
-  yacc
+  bison
 
 For the man page:
   help2man
