@@ -55,12 +55,6 @@ class worthless
               cost: 0;
 };
 
-class cure_light_wounds_potion : potion
-{
-      relsubval: 15;                 cost: 15;       p1: 50;
-     potion_causes: cure_wounds_i, cure_blindness;
-};
-
 class heroism_potion : potion
 {
       relsubval: 34;                 cost: 35;       p1: 0;
@@ -2104,20 +2098,32 @@ treasure "Restore Charisma" : stacks_with_others_of_this_kind
            sold: by_alchemist;
 };
 
-treasure "Cure Light Wounds" : cure_light_wounds_potion
+treasure "Cure Light Wounds" : stacks_with_others_of_this_kind
 {
-          level: 0;     quantity: 1;
+           kind: POTION;           letter: "!";   level: 0;     quantity: 1;
+      relsubval: 15;                 cost: 15;   weight: 4;           p1: 50;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 1|1;
+  potion_causes: cure_wounds_i, cure_blindness;
            sold: by_temple*3;
 };
 
-treasure "Cure Light Wounds" : cure_light_wounds_potion
+treasure "Cure Light Wounds" : stacks_with_others_of_this_kind
 {
-          level: 1;     quantity: 1;
+           kind: POTION;           letter: "!";   level: 1;     quantity: 1;
+      relsubval: 15;                 cost: 15;   weight: 4;           p1: 50;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 1|1;
+  potion_causes: cure_wounds_i, cure_blindness;
 };
 
-treasure "Cure Light Wounds" : cure_light_wounds_potion
+treasure "Cure Light Wounds" : stacks_with_others_of_this_kind
 {
-          level: 2;     quantity: 1;
+           kind: POTION;           letter: "!";   level: 2;     quantity: 1;
+      relsubval: 15;                 cost: 15;   weight: 4;           p1: 50;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 1|1;
+  potion_causes: cure_wounds_i, cure_blindness;
 };
 
 treasure "Cure Serious Wounds" : stacks_with_others_of_this_kind
@@ -3230,9 +3236,13 @@ treasure "Word-of-Recall" : stacks_with_others_of_this_kind
            sold: by_temple, by_alchemist*3, exclusively_in_town;
 };
 
-treasure "Cure Light Wounds" : cure_light_wounds_potion
+treasure "Cure Light Wounds" : stacks_with_others_of_this_kind
 {
-          level: 0;     quantity: 2;
+           kind: POTION;           letter: "!";   level: 0;     quantity: 2;
+      relsubval: 15;                 cost: 15;   weight: 4;           p1: 50;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 1|1;
+  potion_causes: cure_wounds_i, cure_blindness;
            sold: exclusively_in_town;
 };
 
