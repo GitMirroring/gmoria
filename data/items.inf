@@ -6,15 +6,6 @@ class stacks_with_others_of_same_p1 { stackable: with_same_p1; };
 class stacks_with_same_p1_and_kind { stackable: with_same_p1, with_same_kind; };
 class not_pickupable { stackable: never; };
 
-class flask: stacks_with_others_of_this_kind
-{
-           kind: FLASK;            letter: "!";
-      relsubval: 0;                  cost: 3;    weight: 10;          p1: 7500;
-          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
-        special: ego_flame_tongue;
-};
-
 treasure "Poison" : stacks_with_others_of_this_kind
 {
            kind: MUSHROOM;         letter: ",";   level: 7;     quantity: 1;
@@ -2390,9 +2381,13 @@ treasure "Infra-Vision" : stacks_with_others_of_this_kind
   potion_causes: infravision;
 };
 
-treasure "& Flask~ of Oil" : flask
+treasure "& Flask~ of Oil" : stacks_with_others_of_this_kind
 {
-          level: 1;     quantity: 1;
+           kind: FLASK;            letter: "!";   level: 1;     quantity: 1;
+      relsubval: 0;                  cost: 3;    weight: 10;          p1: 7500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 2|6;
+        special: ego_flame_tongue;
 };
 
 treasure "Light" : not_stackable
@@ -3311,9 +3306,13 @@ treasure "& Wooden Torch~" : stacks_with_same_p1_and_kind
            sold: by_general_store*3, exclusively_in_town;
 };
 
-treasure "& Flask~ of Oil" : flask
+treasure "& Flask~ of Oil" : stacks_with_others_of_this_kind
 {
-          level: 1;     quantity: 5;
+           kind: FLASK;            letter: "!";   level: 1;     quantity: 5;
+      relsubval: 0;                  cost: 3;    weight: 10;          p1: 7500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 2|6;
+        special: ego_flame_tongue;
            sold: by_general_store*2, exclusively_in_town;
 };
 
