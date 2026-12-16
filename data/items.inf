@@ -62,12 +62,6 @@ class worthless
               cost: 0;
 };
 
-class magic_mapping_scroll : scroll
-{
-      relsubval: 11;                 cost: 40;
-   scroll_casts: magic_mapping;
-};
-
 class treasure_detection_scroll : scroll
 {
       relsubval: 14;                 cost: 15;
@@ -1712,9 +1706,13 @@ treasure "Monster Confusion" : stacks_with_others_of_this_kind
    scroll_casts: confuse_monster;
 };
 
-treasure "Magic Mapping" : magic_mapping_scroll
+treasure "Magic Mapping" : stacks_with_others_of_this_kind
 {
-          level: 5;     quantity: 1;
+           kind: SCROLL;           letter: "?";   level: 5;     quantity: 1;
+      relsubval: 11;                 cost: 40;   weight: 5;           p1: 0;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
+   scroll_casts: magic_mapping;
 };
 
 treasure "Sleep Monster" : stacks_with_others_of_this_kind
@@ -3189,9 +3187,13 @@ treasure "Phase Door" : stacks_with_others_of_this_kind
            sold: by_alchemist*2, exclusively_in_town;
 };
 
-treasure "Magic Mapping" : magic_mapping_scroll
+treasure "Magic Mapping" : stacks_with_others_of_this_kind
 {
-          level: 0;     quantity: 2;
+           kind: SCROLL;           letter: "?";   level: 0;     quantity: 2;
+      relsubval: 11;                 cost: 40;   weight: 5;           p1: 0;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
+   scroll_casts: magic_mapping;
            sold: by_alchemist*2, exclusively_in_town;
 };
 
