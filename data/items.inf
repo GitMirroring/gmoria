@@ -62,12 +62,6 @@ class worthless
               cost: 0;
 };
 
-class blessing_scroll : scroll
-{
-      relsubval: 35;                 cost: 15;
-   scroll_casts: bless_i;
-};
-
 class word_of_recall_scroll : scroll
 {
       relsubval: 38;                 cost: 150;
@@ -1941,9 +1935,13 @@ treasure "Summon Undead" : stacks_with_others_of_this_kind
    scroll_casts: summon_undead;
 };
 
-treasure "Blessing" : blessing_scroll
+treasure "Blessing" : stacks_with_others_of_this_kind
 {
-          level: 1;     quantity: 1;
+           kind: SCROLL;           letter: "?";   level: 1;     quantity: 1;
+      relsubval: 35;                 cost: 15;   weight: 5;           p1: 0;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
+   scroll_casts: bless_i;
 };
 
 treasure "Holy Chant" : stacks_with_others_of_this_kind
@@ -3221,9 +3219,13 @@ treasure "Detect Invisible" : stacks_with_others_of_this_kind
            sold: by_alchemist, exclusively_in_town;
 };
 
-treasure "Blessing" : blessing_scroll
+treasure "Blessing" : stacks_with_others_of_this_kind
 {
-          level: 0;     quantity: 2;
+           kind: SCROLL;           letter: "?";   level: 0;     quantity: 2;
+      relsubval: 35;                 cost: 15;   weight: 5;           p1: 0;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
+   scroll_casts: bless_i;
            sold: by_temple, exclusively_in_town;
 };
 
