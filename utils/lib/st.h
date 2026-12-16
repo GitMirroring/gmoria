@@ -105,5 +105,30 @@ extern char **St_SListTable (st_Table_Pt st_P);
 extern int St_TableSize (st_Table_Pt st_P);
 extern void St_SArgzTable (st_Table_Pt table, char **argz, size_t *argz_len);
 
+#define	MAX_TOK_LEN	1024		/* maximum acceptable token length  */
+#define	YYSTACKSIZE	128
+
+#define GEN_TYPE_TMPL	256		/* type of a template for st	    */
+
+#define INPUT_BUF_SIZE 2048
+extern char	inputBuf[INPUT_BUF_SIZE];
+extern char	*inputBufp;
+extern int	lineNo;
+extern FILE	*input_F;
+extern char     tokStr[MAX_TOK_LEN];
+extern int tokType;
+int MyFGetC (FILE *input_F);
+void Advance (FILE *input_F);
+void yyl_set_float_hook (float f);
+void yyl_set_int_hook (int i);
+void yyl_set_bool_hook (int i);
+void yyl_set_string_hook (char *s);
+void yyl_set_keyword_hook (char *s);
+void yyl_set_identifier_hook (char *s);
+void ErrMsg (char *s);
+void ErrMsgLineNo (char *s, int line_no);
+int yyerror (char *s);
+int yylex ();
+extern st_Table_Pt keywordT_P;
 #endif /* _ST_H_ */
 

@@ -32,9 +32,6 @@
 #include "creature.h"
 #include "mcheck.h"
 
-int yylex();
-int yyerror( char *s );
-
 /*
  * defined_t is used to indicate whether all fields have been defined
  */
@@ -241,28 +238,6 @@ attackDescInit[] =
 
 
 
-/*
- * Maximum token length = maximum string constant length
- * Also, trim the stack to an "acceptable" size.
- */
-
-#define	MAX_TOK_LEN	64		/* maximum acceptable token length  */
-#define	YYSTACKSIZE	128
-
-#define GEN_TYPE_TMPL	256		/* type of a template for st	    */
-
-/*
- * Globals used by the tokenizer (lexical analyzer)
- */
-
-#define INPUT_BUF_SIZE 256
-static char	inputBuf[INPUT_BUF_SIZE] = { 0 };
-					/* input line buffer		    */
-static char	*inputBufp = inputBuf;	/* position in input line buffer    */
-static int	lineNo = 0;		/* number of current line	    */
-static FILE	*input_F;
-static char	tokStr[MAX_TOK_LEN];	/* text of current token	    */
-static	int	tokType;		/* type of current token	    */
 
 static template_t blankTemplate;	/* blank template for init-ing     */
 static template_t tmpTemplate;		/* working template for current     */
@@ -279,7 +254,6 @@ static int maxCreatureLevel = 0;
  * Global symbol tables
  */
 
-static st_Table_Pt keywordT_P;		/* parser's keywords		    */
 static st_Table_Pt defenseT_P;		/* defense flags		    */
 static st_Table_Pt moveT_P;		/* movement flags		    */
 static st_Table_Pt specialT_P;		/* special flags		    */
@@ -642,258 +616,49 @@ more_specials	:	',' special more_specials
 
 %%
 
+void
+yyl_set_float_hook (float f)
+{
+  yylval.dval = f;
+  tokType = FLOAT_LIT;
+}
+
+void
+yyl_set_int_hook (int i)
+{
+  yylval.ival = i;
+  tokType = INT_LIT;
+}
+
+void
+yyl_set_bool_hook (int i)
+{
+  yylval.ival = i;
+  tokType = BOOL_LIT;
+}
+
+void
+yyl_set_string_hook (char *s)
+{
+  strncpy (yylval.sval, s, MAX_TOK_LEN - 1);
+  yylval.sval[MAX_TOK_LEN - 1] = 0;
+  tokType = STRING_LIT;
+}
+
+void yyl_set_keyword_hook (char *s)
+{
+  strncpy (yylval.sval, s, MAX_TOK_LEN - 1);
+  yylval.sval[MAX_TOK_LEN - 1] = 0;
+}
+
+void yyl_set_identifier_hook (char *s)
+{
+  strncpy (yylval.sval, s, MAX_TOK_LEN - 1);
+  yylval.sval[MAX_TOK_LEN - 1] = 0;
+  tokType = IDENTIFIER;
+}
 
 
-/*
- * MyFGetC--
- *	fgetc with support for comments
- *
- *	# is the comment character.  comment lasts till end of line.
- * Spews out an extra char of whitespace at EOF since something seems to
- * need it.  I'll figure this out eventually...
- */
-static int 
-MyFGetC (FILE *input_F)
-{
-  while (!*inputBufp || (*inputBufp == '#')) 
-    {
-      (void) fgets (inputBuf, INPUT_BUF_SIZE, input_F);
-      if (feof (input_F))
-	return EOF;
-      lineNo++;
-      inputBufp = inputBuf;
-    }
-  return *inputBufp++;
-}
-
-
-
-/*
- * Advance--
- *	Advance to the next token in the input stream and set tokStr,
- * tokType.
- *
- *	On error, tokType is set to a negative value.
- */
-static void 
-Advance (FILE *input_F)
-{
-  register char *tok = tokStr;	/* accumulating token string		    */
-  register int len = 0;		/* length of current token		    */
-  static int c = 32;		/* current character; ' ' is harmless init  */
-
-
-  /*
-   * Skip whitespace in the stream
-   */
-  while ((c != EOF) && isspace (c))
-    c = MyFGetC (input_F);
-
-  /*
-   * At end of file?
-   */
-  if (c == EOF) 
-    {
-      tokType = EOF;
-      strcpy (tokStr, "[EOF]");
-      return;
-    }
-
-  /*
-   * Recognize a number [+|-][dddd][.][dddd][{e|E}[+|-]dddd]
-   */
-  if (isdigit (c) || (c == '.') || (c == '+') || (c == '-')) 
-    {
-      register int decPt = FALSE,   /* seen a decimal point yet?	*/
-	       hasExp = FALSE;	    /* has an exponent?			*/
-
-      if ((c == '-') || (c == '+')) 
-	{
-	  *tok++ = c;
-	  c = MyFGetC (input_F);
-	}
-
-      while ((len < MAX_TOK_LEN - 1) && (isdigit (c) || (c == '.'))) 
-	{
-	  if (c == '.') 
-	    {
-	      if (decPt)
-		break;
-	      else
-		decPt = TRUE;
-	    }
-
-	  *tok++ = c;
-	  c = MyFGetC (input_F);
-	  len++;
-	}
-
-      if ((c == 'e') || (c == 'E')) 
-	{
-	  hasExp = TRUE;
-	  *tok++ = c;
-	  c = MyFGetC (input_F);
-	  len++;
-
-	  if ((c == '-') || (c == '+')) 
-	    {
-	      *tok++ = c;
-	      c = MyFGetC (input_F);
-	      len++;
-	    }
-
-	  while ((len < MAX_TOK_LEN - 1) && isdigit (c)) 
-	    {
-	      *tok++ = c;
-	      c = MyFGetC (input_F);
-	      len++;
-	    }
-	}
-
-      *tok = 0;
-
-      if (decPt || hasExp) 
-	{
-	  tokType = FLOAT_LIT;
-	  yylval.dval = atof (tokStr);
-	} 
-      else 
-	{
-	  tokType = INT_LIT;
-	  yylval.ival = atoi (tokStr);
-	}
-
-      return;
-
-    }
-
-  /*
-   * Recognize a quoted string
-   */
-  if (c == '\"') 
-    {
-
-      c = MyFGetC (input_F);
-
-      while ((len < MAX_TOK_LEN - 1) &&
-	     (c != EOF) && (c != '\n') && (c != '\"')) 
-	{
-	  *tok++ = c;
-	  c = MyFGetC (input_F);
-	}
-
-      *tok = 0;
-
-      c = MyFGetC (input_F);
-
-      tokType = STRING_LIT;
-      strncpy (yylval.sval, tokStr, MAX_TOK_LEN - 1);
-      yylval.sval[MAX_TOK_LEN - 1] = 0;
-
-      return;
-
-    }
-
-  /*
-   * Recognize an identifier and try to match it with a keyword.
-   * Identifiers begin with a letter and continue in letters and/or
-   * digits.  Convert it to lowercase.
-   */
-  if (isalpha (c) || (c == '_') || (c == '$')) {
-
-    if (isupper (c))
-      c = tolower (c);
-    *tok++ = c;
-    c = MyFGetC (input_F);
-    len++;
-
-    while ((len < MAX_TOK_LEN - 1) && (isalpha (c) || isdigit (c) ||
-				       (c == '_') || (c == '$'))) 
-      {
-	if (isupper (c))
-	  c = tolower (c);
-	*tok++ = c;
-	c = MyFGetC (input_F);
-	len++;
-      }
-
-    *tok = 0;
-
-    /*
-     * We've got the identifier; see if it matches any keywords.
-     */
-
-      {
-	generic_t gval;
-	int type;
-	if (St_GetSym (keywordT_P, tokStr, &type, &gval) == ST_SYM_FOUND) 
-	  {
-	    tokType = gval.i;
-	    strncpy (yylval.sval, tokStr, MAX_TOK_LEN - 1);
-	    yylval.sval[MAX_TOK_LEN - 1] = 0;
-	  } 
-	else if (!strcmp (tokStr, "true")) 
-	  {
-	    tokType = BOOL_LIT;
-	    yylval.ival = 1;
-	  } 
-	else if (!strcmp (tokStr, "false")) 
-	  {
-	    tokType = BOOL_LIT;
-	    yylval.ival = 0;
-	  } 
-	else 
-	  {
-	    tokType = IDENTIFIER;
-	    strncpy (yylval.sval, tokStr, MAX_TOK_LEN - 1);
-	    yylval.sval[MAX_TOK_LEN - 1] = 0;
-	  }
-      }
-
-    return;
-
-  }
-
-  /*
-   * Recognize punctuation
-   */
-
-  tokType = c;
-  *tok++ = c;
-  *tok = 0;
-  c = MyFGetC (input_F);
-  return;
-}
-
-void 
-ErrMsg (char *s)
-{
-  int i;
-
-  fprintf (stderr, "Error: %s at line %d\n", s, lineNo);
-  fprintf (stderr, "%s", inputBuf);
-  for (i = 0; i < inputBufp - inputBuf; i++) 
-    {
-      fputc ((inputBuf[i] == '\t' ? '\t' : ' '), stderr);
-    }
-  fprintf (stderr, "^ before here\n\n");
-  return;
-}
-
-int 
-yyerror (char *s)
-{
-  ErrMsg (s);
-  return 0;
-}
-
-
-int 
-yylex ()
-{
-  Advance (input_F);
-  return tokType;
-}
 
 void 
 AddSpell (char *s)

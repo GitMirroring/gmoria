@@ -37,7 +37,9 @@
 #include <string.h>
 #include <ctype.h>
 #include <argz.h>
+#include "c-ctype.h"
 
+#include <limits.h>
 #include <stdlib.h>
 
 #include "st.h"
@@ -557,6 +559,375 @@ St_SArgzTable (st_Table_Pt table, char **argz, size_t *argz_len)
   return;
 }
 
+/*
+ * Maximum token length = maximum string constant length
+ * Also, trim the stack to an "acceptable" size.
+ */
+
+char	inputBuf[INPUT_BUF_SIZE] = { 0 };
+					/* input line buffer		    */
+char	*inputBufp = inputBuf;	/* position in input line buffer    */
+int	lineNo = 0;		/* number of current line	    */
+FILE	*input_F;
+char     tokStr[MAX_TOK_LEN];	/* text of current token	    */
+int tokType;		/* type of current token	    */
+st_Table_Pt keywordT_P;         /* the parser's keywords            */
+
+static int inside_string_literal;	/* reading the body of a string	    */
+static int in_block_comment;		/* inside a block comment	    */
+static int block_comment_line;		/* line the block comment began on  */
+
+void ErrMsgLineNo (char *s, int line_no);
+
+/*
+ * MyFGetC--
+ *	fgetc with support for comments
+ *
+ *	Three kinds of comment are recognized outside of string literals:
+ *
+ *	  # ...		lasts till end of line
+ *	  // ...		lasts till end of line
+ *	  / * ... * /	may span lines (the spaces are here only so that this
+ *			note doesn't end its own comment)
+ *
+ *	A line comment is replaced by a newline and a block comment by a
+ *	single space, so a comment always separates the tokens on either
+ *	side of it.  Block comments do not nest.  An unterminated block
+ *	comment is a fatal error.
+ */
+int
+MyFGetC (FILE *input_F)
+{
+  for (;;)
+    {
+      /*
+       * Refill the line buffer when it runs dry.
+       */
+      while (!*inputBufp)
+	{
+	  if (!fgets (inputBuf, INPUT_BUF_SIZE, input_F))
+	    {
+	      if (in_block_comment)
+		{
+		  ErrMsgLineNo ("unterminated comment", block_comment_line);
+		  exit (1);
+		}
+	      return EOF;
+	    }
+	  lineNo++;
+	  inputBufp = inputBuf;
+	}
+
+      if (in_block_comment)
+	{
+	  if (inputBufp[0] == '*' && inputBufp[1] == '/')
+	    {
+	      inputBufp += 2;
+	      in_block_comment = 0;
+	      return ' ';
+	    }
+          inputBufp++;
+	  continue;
+	}
+
+      if (!inside_string_literal)
+	{
+	  if (inputBufp[0] == '#' ||
+	      (inputBufp[0] == '/' && inputBufp[1] == '/'))
+	    {
+	      inputBufp += strlen (inputBufp);	/* drop the rest of the line */
+	      return '\n';
+	    }
+
+	  if (inputBufp[0] == '/' && inputBufp[1] == '*')
+	    {
+	      in_block_comment = 1;
+	      block_comment_line = lineNo;
+	      inputBufp += 2;
+	      continue;
+	    }
+	}
+
+      {
+        int c = *inputBufp;
+        inputBufp++;
+	return c;
+      }
+    }
+}
+
+/*
+ * append_char--
+ *	Append c to the token in tokStr, leaving room for the terminator.
+ */
+static void
+append_char (char **tok, char c)
+{
+  if (*tok - tokStr + 1 >= MAX_TOK_LEN)
+    {
+      ErrMsg ("token too long");
+      exit (1);
+    }
+
+  *(*tok)++ = c;
+}
+
+/*
+ * Advance--
+ *	Advance to the next token in the input stream and set tokStr,
+ * tokType.
+ *
+ *	Malformed input (a bad number, an unterminated string or comment,
+ * an overlong token) is reported with ErrMsg and is fatal.
+ */
+void
+Advance (FILE *input_F)
+{
+  char *tok = tokStr;	/* accumulating token string		    */
+  int len = 0;		/* length of current token		    */
+  static int c = ' ';		/* current character; ' ' is harmless init  */
+
+
+  /*
+   * Skip whitespace in the stream
+   */
+  while ((c != EOF) && c_isspace (c))
+    c = MyFGetC (input_F);
+
+  /*
+   * At end of file?
+   */
+  if (c == EOF)
+    {
+      tokType = EOF;
+      strncpy (tokStr, "[EOF]", 6);
+      return;
+    }
+
+  /*
+   * Recognize a number [+|-][dddd][.][dddd][{e|E}[+|-]dddd]
+   */
+  if (c_isdigit (c) || (c == '.') || (c == '+') || (c == '-'))
+    {
+      int decPt = FALSE,	/* seen a decimal point yet?	*/
+	  hasExp = FALSE,	/* has an exponent?		*/
+	  nDigits = 0;		/* digits in the mantissa	*/
+
+      if ((c == '-') || (c == '+'))
+	{
+	  append_char (&tok, c);
+	  c = MyFGetC (input_F);
+	}
+
+      while ((len < MAX_TOK_LEN - 1) && (c_isdigit (c) || (c == '.')))
+	{
+	  if (c == '.')
+	    {
+	      if (decPt)
+		break;
+	      else
+		decPt = TRUE;
+	    }
+	  else
+	    nDigits++;
+
+	  append_char (&tok, c);
+	  c = MyFGetC (input_F);
+	  len++;
+	}
+
+      /*
+       * A lone sign or decimal point is not a number.
+       */
+      if (nDigits == 0)
+	{
+	  ErrMsg ("malformed number");
+	  exit (1);
+	}
+
+      if ((c == 'e') || (c == 'E'))
+	{
+	  hasExp = TRUE;
+	  append_char (&tok, c);
+	  c = MyFGetC (input_F);
+	  len++;
+
+	  if ((c == '-') || (c == '+'))
+	    {
+	      append_char (&tok, c);
+	      c = MyFGetC (input_F);
+	      len++;
+	    }
+
+	  while ((len < MAX_TOK_LEN - 1) && c_isdigit (c))
+	    {
+	      append_char (&tok, c);
+	      c = MyFGetC (input_F);
+	      len++;
+	    }
+	}
+
+      *tok = 0;
+
+      if (decPt || hasExp)
+	yyl_set_float_hook (atof (tokStr));
+      else
+	{
+	  char *end;
+	  long v;
+
+	  errno = 0;
+	  v = strtol (tokStr, &end, 10);
+	  if (*end != '\0' || errno == ERANGE || v > INT_MAX || v < INT_MIN)
+	    {
+	      ErrMsg ("integer out of range");
+	      exit (1);
+	    }
+	  yyl_set_int_hook ((int) v);
+	}
+
+      return;
+
+    }
+
+  /*
+   * Recognize a quoted string
+   */
+  if (c == '\"')
+    {
+      inside_string_literal = 1;
+
+      c = MyFGetC (input_F);
+
+      while ((c != EOF) && (c != '\n') && (c != '\"'))
+	{
+	  append_char (&tok, c);
+	  c = MyFGetC (input_F);
+	}
+
+      *tok = 0;
+
+      /*
+       * The loop only stops early at end of line or end of file.
+       */
+      if (c != '\"')
+	{
+	  inside_string_literal = 0;
+	  ErrMsg ("unterminated string");
+	  exit (1);
+	}
+
+      /*
+       * Clear the flag *before* reading past the closing quote, so a
+       * comment that immediately follows the string is recognized.
+       */
+      inside_string_literal = 0;
+      c = MyFGetC (input_F);
+
+      yyl_set_string_hook (tokStr);
+
+      return;
+
+    }
+
+  /*
+   * Recognize an identifier and try to match it with a keyword.
+   * Identifiers begin with a letter and continue in letters and/or
+   * digits.  Convert it to lowercase.
+   */
+  if (c_isalpha (c) || (c == '_') || (c == '$')) {
+
+    if (c_isupper (c))
+      c = c_tolower (c);
+    append_char (&tok, c);
+    c = MyFGetC (input_F);
+    len++;
+
+    while ((len < MAX_TOK_LEN - 1) && (c_isalpha (c) || c_isdigit (c) ||
+				       (c == '_') || (c == '$')))
+      {
+	if (c_isupper (c))
+	  c = c_tolower (c);
+	append_char (&tok, c);
+	c = MyFGetC (input_F);
+	len++;
+      }
+
+    *tok = 0;
+
+    /*
+     * We've got the identifier; see if it matches any keywords.
+     */
+
+      {
+	generic_t gval;
+	int type;
+	if (St_GetSym (keywordT_P, tokStr, &type, &gval) == ST_SYM_FOUND)
+	  {
+	    tokType = gval.i;
+	    yyl_set_keyword_hook (tokStr);
+	  }
+	else if (!strcmp (tokStr, "true"))
+	  yyl_set_bool_hook (1);
+	else if (!strcmp (tokStr, "false"))
+	  yyl_set_bool_hook (0);
+	else
+	  yyl_set_identifier_hook (tokStr);
+      }
+
+    return;
+
+  }
+
+  /*
+   * Recognize punctuation
+   */
+
+  tokType = c;
+  append_char (&tok, c);
+  *tok = 0;
+  c = MyFGetC (input_F);
+  return;
+}
+
+void
+ErrMsgLineNo (char *s, int line_no)
+{
+  if (line_no >= 0)
+    fprintf (stderr, "Error: %s at line %d\n", s, line_no);
+  else
+    fprintf (stderr, "Error: %s\n", s);
+}
+
+void
+ErrMsg (char *s)
+{
+  int i;
+
+  fprintf (stderr, "Error: %s at line %d\n", s, lineNo);
+  fprintf (stderr, "%s", inputBuf);
+  for (i = 0; i < inputBufp - inputBuf; i++)
+    {
+      fputc ((inputBuf[i] == '\t' ? '\t' : ' '), stderr);
+    }
+  fprintf (stderr, "^ before here\n\n");
+  return;
+}
+
+int
+yyerror (char *s)
+{
+  ErrMsg (s);
+  return 0;
+}
+
+
+int
+yylex (void)
+{
+  Advance (input_F);
+  return tokType;
+}
 
 #ifdef _TESTING_
 

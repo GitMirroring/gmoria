@@ -18,6 +18,6 @@
 noinst_LTLIBRARIES = libsymtab.la
 
 libsymtab_la_SOURCES= st.h generic.h symtab.c
-libsymtab_la_CPPFLAGS=-I$(top_srcdir)/src $(GLIB_CFLAGS)
+libsymtab_la_CPPFLAGS=-I$(top_srcdir)/src $(GLIB_CFLAGS) -I$(top_srcdir)/lib
 
 AM_CFLAGS = -Wall -Og -g -Wno-format-truncation
