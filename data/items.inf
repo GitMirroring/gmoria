@@ -6,20 +6,6 @@ class stacks_with_others_of_same_p1 { stackable: with_same_p1; };
 class stacks_with_same_p1_and_kind { stackable: with_same_p1, with_same_kind; };
 class not_pickupable { stackable: never; };
 
-class mushroom : stacks_with_others_of_this_kind
-{
-         letter: ",";
-          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
-           kind: MUSHROOM;         weight: 1;        p1: 500;
-       quantity: 1;
-};
-
-class worthless
-{
-              cost: 0;
-};
-
 class flask: stacks_with_others_of_this_kind
 {
            kind: FLASK;            letter: "!";
@@ -29,133 +15,193 @@ class flask: stacks_with_others_of_this_kind
         special: ego_flame_tongue;
 };
 
-treasure "Poison" : mushroom, worthless
+treasure "Poison" : stacks_with_others_of_this_kind
 {
-             level: 7; relsubval: 0;
+           kind: MUSHROOM;         letter: ",";   level: 7;     quantity: 1;
+      relsubval: 0;                  cost: 0;    weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: poisoning;
 };
 
-treasure "Blindness" : mushroom, worthless
+treasure "Blindness" : stacks_with_others_of_this_kind
 {
-             level: 9; relsubval: 1;
+           kind: MUSHROOM;         letter: ",";   level: 9;     quantity: 1;
+      relsubval: 1;                  cost: 0;    weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: blindness;
 };
 
-treasure "Paranoia" : mushroom, worthless
+treasure "Paranoia" : stacks_with_others_of_this_kind
 {
-             level: 9; relsubval: 2;
+           kind: MUSHROOM;         letter: ",";   level: 9;     quantity: 1;
+      relsubval: 2;                  cost: 0;    weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: fear;
 };
 
-treasure "Confusion" : mushroom, worthless
+treasure "Confusion" : stacks_with_others_of_this_kind
 {
-             level: 7; relsubval: 3;
+           kind: MUSHROOM;         letter: ",";   level: 7;     quantity: 1;
+      relsubval: 3;                  cost: 0;    weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: confusion_i;
 };
 
-treasure "Hallucination" : mushroom, worthless
+treasure "Hallucination" : stacks_with_others_of_this_kind
 {
-             level: 13; relsubval: 4;
+           kind: MUSHROOM;         letter: ",";   level: 13;    quantity: 1;
+      relsubval: 4;                  cost: 0;    weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: confusion_ii;
 };
 
-treasure "Cure Poison" : mushroom
+treasure "Cure Poison" : stacks_with_others_of_this_kind
 {
-             level: 8; relsubval: 5;                 cost: 60;
+           kind: MUSHROOM;         letter: ",";   level: 8;     quantity: 1;
+      relsubval: 5;                  cost: 60;   weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: cure_poison;
 };
 
-treasure "Cure Blindness" : mushroom
+treasure "Cure Blindness" : stacks_with_others_of_this_kind
 {
-             level: 10; relsubval: 6;                cost: 50;
+           kind: MUSHROOM;         letter: ",";   level: 10;     quantity: 1;
+      relsubval: 6;                  cost: 50;   weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: cure_blindness;
 };
 
-treasure "Cure Paranoia" : mushroom
+treasure "Cure Paranoia" : stacks_with_others_of_this_kind
 {
-             level: 12; relsubval: 7;                cost: 25;
+           kind: MUSHROOM;         letter: ",";   level: 12;     quantity: 1;
+      relsubval: 7;                  cost: 25;   weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: cure_fear;
 };
 
-treasure "Cure Confusion" : mushroom
+treasure "Cure Confusion" : stacks_with_others_of_this_kind
 {
-             level: 6; relsubval: 8;                 cost: 50;
+           kind: MUSHROOM;         letter: ",";   level: 6;     quantity: 1;
+      relsubval: 8;                  cost: 50;   weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: cure_confusion;
 };
 
-treasure "Weakness" : mushroom, worthless
+treasure "Weakness" : stacks_with_others_of_this_kind
 {
-             level: 7; relsubval: 9;
+           kind: MUSHROOM;         letter: ",";   level: 7;     quantity: 1;
+      relsubval: 9;                  cost: 0;    weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: lose_strength, cause_wounds;
 };
 
-treasure "Unhealth" : mushroom
+treasure "Unhealth" : stacks_with_others_of_this_kind
 {
-             level: 15; relsubval: 10;               cost: 50;
+           kind: MUSHROOM;         letter: ",";   level: 15;    quantity: 1;
+      relsubval: 10;                 cost: 50;   weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
          damage: 10|10;
   eating_causes: lose_constitution, cause_wounds;
 };
 
-treasure "Restore Constitution" : mushroom
+treasure "Restore Constitution" : stacks_with_others_of_this_kind
 {
-            level: 20; relsubval: 11;                cost: 350;
+           kind: MUSHROOM;         letter: ",";   level: 20;    quantity: 1;
+      relsubval: 11;                 cost: 350;  weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: restore_constitution;
 };
 
-treasure "First-Aid" : mushroom
+treasure "First-Aid" : stacks_with_others_of_this_kind
 {
-             level: 6; relsubval: 12;                cost: 5;
+           kind: MUSHROOM;         letter: ",";   level: 6;     quantity: 1;
+      relsubval: 12;                 cost: 5;    weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: cure_wounds_i;
 };
 
-treasure "Minor Cures" : mushroom
+treasure "Minor Cures" : stacks_with_others_of_this_kind
 {
-             level: 7; relsubval: 13;                cost: 20;
+           kind: MUSHROOM;         letter: ",";   level: 7;     quantity: 1;
+      relsubval: 13;                 cost: 20;   weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: cure_wounds_ii;
 };
 
-treasure "Light Cures" : mushroom
+treasure "Light Cures" : stacks_with_others_of_this_kind
 {
-             level: 10; relsubval: 14;               cost: 30;
+           kind: MUSHROOM;         letter: ",";   level: 10;    quantity: 1;
+      relsubval: 14;                 cost: 30;   weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: cure_wounds_iii;
 };
 
-treasure "Restoration" : mushroom
+treasure "Restoration" : stacks_with_others_of_this_kind
 {
-             level: 30; relsubval: 15;               cost: 1000;
-  eating_causes: restore_strength, restore_constitution, restore_intelligence;
-  eating_causes: restore_wisdom, restore_dexterity, restore_charisma;
+           kind: MUSHROOM;         letter: ",";   level: 30;    quantity: 1;
+      relsubval: 15;                 cost: 1000; weight: 1;           p1: 500;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
+  eating_causes: restore_strength, restore_constitution, restore_intelligence,
+                 restore_wisdom, restore_dexterity, restore_charisma;
 };
 
-treasure "Poison" : mushroom, worthless
+treasure "Poison" : stacks_with_others_of_this_kind
 {
-             level: 15; relsubval: 16;                 p1: 1200;
+           kind: MUSHROOM;         letter: ",";   level: 15;    quantity: 1;
+      relsubval: 16;                 cost: 0;    weight: 1;           p1: 1200;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: poisoning;
 };
 
-treasure "Hallucination" : mushroom, worthless
+treasure "Hallucination" : stacks_with_others_of_this_kind
 {
-             level: 18; relsubval: 17;                 p1: 1200;
+           kind: MUSHROOM;         letter: ",";   level: 18;    quantity: 1;
+      relsubval: 17;                 cost: 0;    weight: 1;           p1: 1200;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: confusion_ii;
 };
 
-treasure "Cure Poison" : mushroom
+treasure "Cure Poison" : stacks_with_others_of_this_kind
 {
-             level: 19; relsubval: 18;               cost: 75;       p1: 1200;
+           kind: MUSHROOM;         letter: ",";   level: 19;    quantity: 1;
+      relsubval: 18;                 cost: 75;   weight: 1;           p1: 1200;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: cure_poison;
 };
 
-treasure "Unhealth" : mushroom
+treasure "Unhealth" : stacks_with_others_of_this_kind
 {
-             level: 28; relsubval: 19;               cost: 75;       p1: 1200;
+           kind: MUSHROOM;         letter: ",";   level: 28;    quantity: 1;
+      relsubval: 19;                 cost: 75;   weight: 1;           p1: 1200;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
          damage: 10|12;
   eating_causes: lose_constitution, cause_wounds;
 };
 
-treasure "Major Cures" : mushroom
+treasure "Major Cures" : stacks_with_others_of_this_kind
 {
-             level: 16; relsubval: 20;               cost: 75;       p1: 1200;
-            weight: 2;
+           kind: MUSHROOM;         letter: ",";   level: 16;    quantity: 1;
+      relsubval: 20;                 cost: 75;   weight: 2;           p1: 1200;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
   eating_causes: cure_wounds_iv;
 };
 
