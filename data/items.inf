@@ -55,12 +55,6 @@ class worthless
               cost: 0;
 };
 
-class heroism_potion : potion
-{
-      relsubval: 34;                 cost: 35;       p1: 0;
-  potion_causes: heroism;
-};
-
 class boldness_potion : potion
 {
       relsubval: 36;                 cost: 10;       p1: 0;
@@ -2285,9 +2279,13 @@ treasure "Invulnerability" : stacks_with_others_of_this_kind
   potion_causes: invulnerability;
 };
 
-treasure "Heroism" : heroism_potion
+treasure "Heroism" : stacks_with_others_of_this_kind
 {
-          level: 1;     quantity: 1;
+           kind: POTION;           letter: "!";   level: 1;     quantity: 1;
+      relsubval: 34;                 cost: 35;   weight: 4;           p1: 0;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 1|1;
+  potion_causes: heroism;
 };
 
 treasure "Super Heroism" : stacks_with_others_of_this_kind
@@ -3246,9 +3244,13 @@ treasure "Cure Light Wounds" : stacks_with_others_of_this_kind
            sold: exclusively_in_town;
 };
 
-treasure "Heroism" : heroism_potion
+treasure "Heroism" : stacks_with_others_of_this_kind
 {
-          level: 0;     quantity: 2;
+           kind: POTION;           letter: "!";   level: 0;     quantity: 2;
+      relsubval: 34;                 cost: 35;   weight: 4;           p1: 0;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 1|1;
+  potion_causes: heroism;
            sold: by_temple, exclusively_in_town;
 };
 
