@@ -21,4 +21,4 @@ CLEANFILES=moria.dvi
 
 EXTRA_DIST=faq
 
-AM_MAKEINFOFLAGS = --no-split --no-headers
+AM_MAKEINFOFLAGS = --info --no-split

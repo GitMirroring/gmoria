@@ -16,13 +16,22 @@
 #  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA 
 
 noinst_PROGRAMS = moria-mc
-moria_mc_SOURCES=creature.y symtab.c generic.h st.h opts.c opts.h mc.c \
+moria_mc_SOURCES=creature.y opts.c opts.h mc.c \
 		 creature.h mcheck.c mcheck.h
 
 $(top_builddir)/lib/libgnu.la: 
 	make -C $(top_srcdir)/lib
 
-moria_mc_LDADD=$(UTIL_LIBS) $(top_builddir)/lib/libgnu.la
-AM_CPPFLAGS=-I$(top_builddir)/lib -I$(top_srcdir)/lib -I$(top_srcdir)/src
+moria_mc_LDADD=\
+  $(UTIL_LIBS) \
+  $(top_builddir)/lib/libgnu.la \
+  $(top_builddir)/utils/lib/libsymtab.la
+
+AM_CPPFLAGS=\
+  -I$(top_builddir)/lib \
+  -I$(top_srcdir)/lib \
+  -I$(top_srcdir)/src \
+  -I$(top_srcdir)/utils/lib
+
 AM_CFLAGS = -DGAME_NAME=\"${GAME_NAME}\"
 CLEANFILES=creature.c

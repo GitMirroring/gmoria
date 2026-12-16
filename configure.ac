@@ -100,6 +100,7 @@ fi
 AC_CONFIG_FILES([Makefile 
                  lib/Makefile
                  utils/Makefile
+                 utils/lib/Makefile
                  utils/mc/Makefile
                  utils/mc/src/Makefile
                  utils/mc/doc/Makefile

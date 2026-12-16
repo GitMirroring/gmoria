@@ -16,13 +16,22 @@
 #  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA 
 
 noinst_PROGRAMS = moria-tc
-moria_tc_SOURCES=treasure.y symtab.c generic.h st.h opts.c opts.h tc.c \
-		   treasure.h tcheck.c tcheck.h
+moria_tc_SOURCES=treasure.y opts.c opts.h tc.c \
+		 treasure.h tcheck.c tcheck.h
 
 $(top_builddir)/lib/libgnu.la: 
 	make -C $(top_srcdir)/lib
 
 CLEANFILES=treasure.c
-moria_tc_LDADD = $(UTIL_LIBS) $(top_builddir)/lib/libgnu.la
-AM_CPPFLAGS=-I$(top_builddir)/lib -I$(top_srcdir)/lib -I$(top_srcdir)/src
+moria_tc_LDADD = \
+  $(UTIL_LIBS) \
+  $(top_builddir)/lib/libgnu.la \
+  $(top_builddir)/utils/lib/libsymtab.la
+
+AM_CPPFLAGS=\
+  -I$(top_builddir)/lib \
+  -I$(top_srcdir)/lib \
+  -I$(top_srcdir)/src \
+  -I$(top_srcdir)/utils/lib
+
 AM_CFLAGS = -DGAME_NAME=\"${GAME_NAME}\"

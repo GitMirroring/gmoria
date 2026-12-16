@@ -16,13 +16,22 @@
 #  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA 
 
 noinst_PROGRAMS = moria-rcc
-moria_rcc_SOURCES=race-class.y symtab.c generic.h st.h opts.c opts.h rcc.c \
+moria_rcc_SOURCES=race-class.y opts.c opts.h rcc.c \
 		 race-class.h
 
 $(top_builddir)/lib/libgnu.la: 
 	make -C $(top_srcdir)/lib
 
-moria_rcc_LDADD=$(UTIL_LIBS) $(top_builddir)/lib/libgnu.la
-AM_CPPFLAGS=-I$(top_builddir)/lib -I$(top_srcdir)/lib -I$(top_srcdir)/src
+moria_rcc_LDADD=\
+  $(UTIL_LIBS) \
+  $(top_builddir)/lib/libgnu.la \
+  $(top_builddir)/utils/lib/libsymtab.la
+
+AM_CPPFLAGS=\
+  -I$(top_builddir)/lib \
+  -I$(top_srcdir)/lib \
+  -I$(top_srcdir)/src \
+  -I$(top_srcdir)/utils/lib
+
 AM_CFLAGS = -DGAME_NAME=\"${GAME_NAME}\"
 CLEANFILES=race-class.c

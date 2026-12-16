@@ -4,7 +4,6 @@
 @c This file uses the @command command introduced in Texinfo 4.0.
 @c %s**start of header
 @setfilename moria.info
-@setcontentsaftertitlepage
 @settitle The Moria Manual
 @finalout
 @setchapternewpage odd

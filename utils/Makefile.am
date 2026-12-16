@@ -16,5 +16,5 @@
 #   Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 
 if WANT_UTILS
-SUBDIRS = mc tc rcc
+SUBDIRS = lib mc tc rcc
 endif
