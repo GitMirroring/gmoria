@@ -6,14 +6,6 @@ class stacks_with_others_of_same_p1 { stackable: with_same_p1; };
 class stacks_with_same_p1_and_kind { stackable: with_same_p1, with_same_kind; };
 class not_pickupable { stackable: never; };
 
-class foodstuff : stacks_with_others_of_this_kind
-{
-         letter: ",";
-          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
-          kind: FOOD;     quantity: 1;
-};
-
 class mushroom : stacks_with_others_of_this_kind
 {
          letter: ",";
