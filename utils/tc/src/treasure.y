@@ -630,7 +630,7 @@ int MergeClassTemplate (char *s, template_t *t1);
 
 %token CLASS TREASURE SPECIAL TVAL TCHAR P1 COST NUMBER WEIGHT TO_HIT
 %token TO_DAM AC TO_AC DAMAGE LEVEL NONE PRAYER SPELL BUYABLE
-%token STACKABLE SUBVAL UNIQUE_FUNCTION EATING_CAUSES CONTAINS RELSUBVAL
+%token STACKABLE UNIQUE_FUNCTION EATING_CAUSES CONTAINS SUBVAL
 %token POTION_CAUSES SCROLL_CASTS UNIDENTIFIED WAND_CASTS STAFF_CASTS SYLLABLES
 /*
  * Entities
@@ -661,7 +661,6 @@ keywordInit[] =
     { "none", NONE},
     { "stackable", STACKABLE},
     { "subval", SUBVAL},
-    { "relsubval", RELSUBVAL},
     { "unique_function", UNIQUE_FUNCTION},
     { "sold", BUYABLE},
     { "eating_causes", EATING_CAUSES},
@@ -786,10 +785,7 @@ feature		:	LEVEL ':' INT_LIT
 		|	COST ':' INT_LIT
 				{ tmpTemplate.val.cost = $<ival>3;
 				  tmpTemplate.def.cost = TRUE; }
-		|	RELSUBVAL ':' INT_LIT { AddRelativeSubval ($<ival>3); } 
-		|	SUBVAL ':' INT_LIT
-				{ tmpTemplate.val.subval = $<ival>3;
-				  tmpTemplate.def.subval = TRUE; }
+		|	SUBVAL ':' INT_LIT { AddRelativeSubval ($<ival>3); } 
 		|	AC ':' INT_LIT
 				{ tmpTemplate.val.ac = $<ival>3;
 				  tmpTemplate.def.ac = TRUE; }
