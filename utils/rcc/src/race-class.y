@@ -462,6 +462,7 @@ keywordInit[] =
 %token <sval> IDENTIFIER	/* identifier, not a keyword		    */
 %token <dval> FLOAT_LIT		/* floating-pt literal			    */
 %token <ival> INT_LIT		/* integer literal			    */
+%token <ival> CHAR_LIT		/* character literal			    */
 %token <sval> STRING_LIT	/* string literal			    */
 %token <ival> BOOL_LIT		/* boolean literal			    */
 %type <dice> HITDICE_LIT        /* 1d1, 2d3 etc                             */
@@ -772,17 +773,17 @@ more_shop_attrs :       shopkeep_attr ';' more_shop_attrs
                 |               /* empty */
                 ;
 
-shopkeep_attr   :       STORE ':' STRING_LIT
+shopkeep_attr   :       STORE ':' CHAR_LIT
                                 {
+                                 char c = (char) $<ival>3;
                                  if (arguments.rcc.consistency_check)
                                    {
-                                     if (strlen ($<sval>3) > 1 || 
-                                         strlen ($<sval>3) == 0 ||
-                                         $<sval>3[0] - '1' > MAX_STORES)
+                                     int num = c - '1';
+                                     if (num < 0 || num > MAX_STORES)
                                        yyerror ("invalid store");
                                    }
                                  tmpShopkeep.def.store = TRUE;
-                                 tmpShopkeep.val.pstore = $<sval>3[0] - '1';}
+                                 tmpShopkeep.val.pstore = c - '1';}
                 |       HAGGLE_PER ':' INT_LIT
                                 {tmpShopkeep.def.haggle_per = TRUE;
                                  tmpShopkeep.val.haggle_per = $<ival>3;}
@@ -1154,6 +1155,13 @@ prayer_name      :       IDENTIFIER ':' STRING_LIT ';'
                          }
                 ;
 %%
+
+void
+yyl_set_char_lit_hook(int ch)
+{
+  yylval.ival = ch;
+  tokType = CHAR_LIT;
+}
 
 void
 yyl_set_float_hook (float f)

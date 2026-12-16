@@ -125,6 +125,7 @@ void yyl_set_bool_hook (int i);
 void yyl_set_string_hook (char *s);
 void yyl_set_keyword_hook (char *s);
 void yyl_set_identifier_hook (char *s);
+void yyl_set_char_lit_hook(int ch);
 void ErrMsg (char *s);
 void ErrMsgLineNo (char *s, int line_no);
 int yyerror (char *s);

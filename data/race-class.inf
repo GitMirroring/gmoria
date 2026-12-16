@@ -36,31 +36,31 @@ race "Human"
 
   shopkeep "Erick the Honest" "Human" "General Store"
     {
-            store: "1";        haggle_per: 4;        inflate: 108d67;
+            store: '1';        haggle_per: 4;        inflate: 108d67;
       max_insults: 12;	         max_cost: 250;
     };
 
   shopkeep "Hardblow the Humble" "Human" "Temple"
     {
-            store: "4";        haggle_per: 6;        inflate: 109d66;
+            store: '4';        haggle_per: 6;        inflate: 109d66;
       max_insults: 15;           max_cost: 3500;	
     };
 
   shopkeep "Gunnar the Paladin" "Human" "Temple"
     {
-            store: "4";        haggle_per: 5;        inflate: 110d75;
+            store: '4';        haggle_per: 5;        inflate: 110d75;
       max_insults: 23;           max_cost: 5000;
     };
 
   shopkeep "Darg-Low the Grim" "Human" "Armory"
     {
-            store: "2";        haggle_per: 4;        inflate: 111d79;
+            store: '2';        haggle_per: 4;        inflate: 111d79;
       max_insults: 9;            max_cost: 10000;
     };
 
   shopkeep "Inglorian the Mage" "Human?" "Magic Shop"
     {
-            store: "6";        haggle_per: 7;        inflate: 110d90;
+            store: '6';        haggle_per: 7;        inflate: 110d90;
       max_insults: 10;           max_cost: 32000;
     };
 
@@ -262,19 +262,19 @@ race "Half-Elf"
 
   shopkeep "Arndal Beast-Slayer" "Half-Elf" "Weaponsmith"
     {
-            store: "3";        haggle_per: 5;        inflate: 110d75;
+            store: '3';        haggle_per: 5;        inflate: 110d75;
       max_insults: 8;            max_cost: 10000;
     };
 
   shopkeep "Mauser the Chemist" "Half-Elf" "Alchemist"
     {
-            store: "5";        haggle_per: 5;        inflate: 111d79;
+            store: '5';        haggle_per: 5;        inflate: 111d79;
       max_insults: 8;            max_cost: 10000;
     };
 
   shopkeep "Delilah the Pure" "Half-Elf" "Temple"
     {
-            store: "4";        haggle_per: 6;        inflate: 107d73;
+            store: '4';        haggle_per: 6;        inflate: 107d73;
       max_insults: 20;           max_cost: 25000;
     };
 
@@ -344,13 +344,13 @@ race "Elf"
 
   shopkeep "Valeria Starshine" "Elf" "Magic Shop"
     {
-            store: "6";        haggle_per: 5;        inflate: 110d65;
+            store: '6';        haggle_per: 5;        inflate: 110d65;
       max_insults: 11;           max_cost: 32000;
     };
 
   shopkeep "Lyar-el the Comely" "Elf" "General Store"
     {
-            store: "1";        haggle_per: 6;        inflate: 107d58;
+            store: '1';        haggle_per: 6;        inflate: 107d58;
       max_insults: 18;           max_cost: 300;
     };
 
@@ -491,13 +491,13 @@ race "Halfling"
 
   shopkeep "Andy the Friendly" "Halfling" "General Store"
     {
-            store: "1";        haggle_per: 5;        inflate: 108d62;
+            store: '1';        haggle_per: 5;        inflate: 108d62;
       max_insults: 15;           max_cost: 200;
     };
 
   shopkeep "Wizzle the Chaotic" "Halfling" "Alchemist"
     {
-            store: "5";        haggle_per: 6;        inflate: 110d80;
+            store: '5';        haggle_per: 6;        inflate: 110d80;
       max_insults: 8;            max_cost: 10000;
     };
 
@@ -586,13 +586,13 @@ race "Gnome"
 
   shopkeep "Ga-nat the Greedy" "Gnome" "Alchemist"
     {
-            store: "5";        haggle_per: 4;        inflate: 115d105;
+            store: '5';        haggle_per: 4;        inflate: 115d105;
       max_insults: 9;            max_cost: 12000;
     };
 
   shopkeep "Gopher the Great!" "Gnome" "Magic Shop"
     {
-            store: "6";        haggle_per: 6;      inflate: 113d102;
+            store: '6';        haggle_per: 6;      inflate: 113d102;
       max_insults: 10;           max_cost: 20000;
     };
 
@@ -669,13 +669,13 @@ race "Dwarf"
 
   shopkeep "Mauglin the Grumpy" "Dwarf" "Armory"
     {
-            store: "2";        haggle_per: 4;        inflate: 112d88;
+            store: '2';        haggle_per: 4;        inflate: 112d88;
       max_insults: 5;            max_cost: 32000;
     };
 
   shopkeep "Oglign Dragon-Slayer" "Dwarf" "Weaponsmith"
     {
-            store: "3";        haggle_per: 4;        inflate: 112d83;
+            store: '3';        haggle_per: 4;        inflate: 112d83;
       max_insults: 8;            max_cost: 32000;
     };
 
@@ -830,7 +830,7 @@ race "Half-Orc"
 
   shopkeep "Mauglim the Horrible" "Half-Orc" "Armory"
     {
-            store: "2";        haggle_per: 5;        inflate: 113d87;
+            store: '2';        haggle_per: 5;        inflate: 113d87;
       max_insults: 9;           max_cost: 3000;
     };
 
@@ -891,7 +891,7 @@ race "Half-Troll"
 
   shopkeep "Ithyl-Mak the Beastly" "Half-Troll" "Weaponsmith"
     {
-            store: "3";        haggle_per: 6;      inflate: 115d95;
+            store: '3';        haggle_per: 6;      inflate: 115d95;
       max_insults: 8;           max_cost: 3000;
     };
 

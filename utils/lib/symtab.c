@@ -31,7 +31,7 @@
    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA 
  */
 
-
+
 #include "config.h"
 #include <stdio.h>
 #include <string.h>
@@ -190,7 +190,7 @@ st_Table_Pt St_NewTable (char *name, int size)
 
 
 
-
+
 /*
  * St_DelTable--
  *	Delete a symbol table and associated storage.  If entries in the
@@ -224,7 +224,7 @@ void St_DelTable(st_Table_Pt st_P)
 
 
 
-
+
 /*
  * St_ListTable--
  *	Returns an unsorted list of symbols in the table.  The list will be
@@ -370,7 +370,7 @@ int St_ReplSym (st_Table_Pt st_P, char *name, int type, generic_t gval)
 
 
 
-
+
 /*
  * St_DelSym--
  *	Delete a symbol from the table.
@@ -788,6 +788,114 @@ Advance (FILE *input_F)
 
       return;
 
+    }
+
+  /*
+   * Recognize a C character literal '...'
+   */
+  if (c == '\'')
+    {
+      int ch_val = 0;
+
+      inside_string_literal = 1;
+      c = MyFGetC (input_F);
+
+      if (c == EOF || c == '\n' || c == '\'')
+	{
+	  inside_string_literal = 0;
+	  ErrMsg ("invalid or empty character literal");
+	  exit (1);
+	}
+
+      if (c == '\\')
+	{
+	  int esc = MyFGetC (input_F);
+	  if (esc == EOF || esc == '\n')
+	    {
+	      inside_string_literal = 0;
+	      ErrMsg ("unterminated character literal");
+	      exit (1);
+	    }
+
+	  switch (esc)
+	    {
+	      case '\'': ch_val = '\''; c = MyFGetC (input_F); break;
+	      case '\"': ch_val = '\"'; c = MyFGetC (input_F); break;
+	      case '\?': ch_val = '\?'; c = MyFGetC (input_F); break;
+	      case '\\': ch_val = '\\'; c = MyFGetC (input_F); break;
+	      case 'a':  ch_val = '\a'; c = MyFGetC (input_F); break;
+	      case 'b':  ch_val = '\b'; c = MyFGetC (input_F); break;
+	      case 'f':  ch_val = '\f'; c = MyFGetC (input_F); break;
+	      case 'n':  ch_val = '\n'; c = MyFGetC (input_F); break;
+	      case 'r':  ch_val = '\r'; c = MyFGetC (input_F); break;
+	      case 't':  ch_val = '\t'; c = MyFGetC (input_F); break;
+	      case 'v':  ch_val = '\v'; c = MyFGetC (input_F); break;
+	      case '0': case '1': case '2': case '3':
+	      case '4': case '5': case '6': case '7':
+		{
+		  int val = esc - '0';
+		  int digits = 1;
+		  c = MyFGetC (input_F);
+		  while (digits < 3 && c >= '0' && c <= '7')
+		    {
+		      val = (val * 8) + (c - '0');
+		      digits++;
+		      c = MyFGetC (input_F);
+		    }
+		  ch_val = val & 0xff;
+		  break;
+		}
+	      case 'x':
+	      case 'X':
+		{
+		  int val = 0;
+		  int digits = 0;
+		  c = MyFGetC (input_F);
+		  while (c != EOF && c_isxdigit (c))
+		    {
+		      val *= 16;
+		      if (c >= '0' && c <= '9')
+			val += c - '0';
+		      else if (c >= 'a' && c <= 'f')
+			val += 10 + (c - 'a');
+		      else if (c >= 'A' && c <= 'F')
+			val += 10 + (c - 'A');
+		      digits++;
+		      c = MyFGetC (input_F);
+		    }
+		  if (digits == 0)
+		    {
+		      inside_string_literal = 0;
+		      ErrMsg ("invalid hex escape in character literal");
+		      exit (1);
+		    }
+		  ch_val = val & 0xff;
+		  break;
+		}
+	      default:
+		ch_val = esc;
+		c = MyFGetC (input_F);
+		break;
+	    }
+	}
+      else
+	{
+	  ch_val = (unsigned char) c;
+	  c = MyFGetC (input_F);
+	}
+
+      if (c != '\'')
+	{
+	  inside_string_literal = 0;
+	  ErrMsg ("unterminated or multi-character literal");
+	  exit (1);
+	}
+
+      inside_string_literal = 0;
+      c = MyFGetC (input_F);
+
+      yyl_set_char_lit_hook (ch_val);
+      return;
     }
 
   /*

@@ -661,6 +661,7 @@ keywordInit[] =
 %token <sval> IDENTIFIER	/* identifier, not a keyword		    */
 %token <dval> FLOAT_LIT		/* floating-pt literal			    */
 %token <ival> INT_LIT		/* integer literal			    */
+%token <ival> CHAR_LIT		/* character literal			    */
 %token <sval> STRING_LIT	/* string literal			    */
 %token <ival> BOOL_LIT		/* boolean literal			    */
 %type <dice> HITDICE_LIT        /* 1d1, 2d3 etc                             */
@@ -854,11 +855,8 @@ feature		:	LEVEL ':' INT_LIT
 		|	AC ':' INT_LIT
 				{ tmpTemplate.val.ac = $<ival>3;
 				  tmpTemplate.def.ac = TRUE; }
-		|	TCHAR ':' STRING_LIT
-				{ tmpTemplate.val.tchar = $<sval>3[0];
-				  tmpTemplate.def.tchar = TRUE; }
-		|	TCHAR ':' INT_LIT
-				{ tmpTemplate.val.tchar = $<ival>3; //XXX
+		|	TCHAR ':' CHAR_LIT
+				{ tmpTemplate.val.tchar = (char) $<ival>3;
 				  tmpTemplate.def.tchar = TRUE; }
 		|	TO_AC ':' INT_LIT
 				{ tmpTemplate.val.toac = $<ival>3;
@@ -1033,6 +1031,13 @@ more_wandcauses:	',' wandcause more_wandcauses
 		;
 %%
 
+
+void
+yyl_set_char_lit_hook(int ch)
+{
+  yylval.ival = ch;
+  tokType = CHAR_LIT;
+}
 
 void
 yyl_set_float_hook (float f)

@@ -361,6 +361,7 @@ keywordInit[] =
 %token <sval> IDENTIFIER	/* identifier, not a keyword		    */
 %token <dval> FLOAT_LIT		/* floating-pt literal			    */
 %token <ival> INT_LIT		/* integer literal			    */
+%token <ival> CHAR_LIT          /* character literal                        */
 %token <sval> STRING_LIT	/* string literal			    */
 %token <ival> BOOL_LIT		/* boolean literal			    */
 %type <dice> HITDICE_LIT        /* 1d1, 2d3 etc                             */
@@ -540,8 +541,8 @@ feature		:	LEVEL ':' INT_LIT
 		|	XP ':' INT_LIT
 				{ tmpTemplate.val.mexp = $<ival>3;
 				  tmpTemplate.def.mexp = TRUE; }
-		|	CCHAR ':' STRING_LIT
-				{ tmpTemplate.val.cchar = $<sval>3[0];
+		|	CCHAR ':' CHAR_LIT
+				{ tmpTemplate.val.cchar = (char)$<ival>3;
 				  tmpTemplate.def.cchar = TRUE; }
 		|	AC ':' INT_LIT
 				{ tmpTemplate.val.ac = $<ival>3;
@@ -701,6 +702,105 @@ more_specials	:	',' special more_specials
 
 
 %%
+
+static int
+parse_c_char_lit(const char *raw, int *out_ch, int *ok)
+{
+  const char *p = raw;
+  *ok = 0;
+
+  /* Expect surrounding single quotes, e.g. 'a' or '\'' */
+  if (!p || p[0] != '\'')
+    return 0;
+  p++;
+
+  if (*p == '\0' || *p == '\'')
+    return 0;
+
+  if (*p != '\\')
+    {
+      unsigned char ch = (unsigned char) *p++;
+      if (*p != '\'')
+        return 0;
+      *out_ch = ch;
+      *ok = 1;
+      return 1;
+    }
+
+  /* Escaped character */
+  p++;
+  if (*p == '\0')
+    return 0;
+
+  switch (*p)
+    {
+      case '\'': *out_ch = '\''; p++; break;
+      case '"':  *out_ch = '"';  p++; break;
+      case '?':  *out_ch = '?';  p++; break;
+      case '\\': *out_ch = '\\'; p++; break;
+      case 'a':  *out_ch = '\a'; p++; break;
+      case 'b':  *out_ch = '\b'; p++; break;
+      case 'f':  *out_ch = '\f'; p++; break;
+      case 'n':  *out_ch = '\n'; p++; break;
+      case 'r':  *out_ch = '\r'; p++; break;
+      case 't':  *out_ch = '\t'; p++; break;
+      case 'v':  *out_ch = '\v'; p++; break;
+      case '0': case '1': case '2': case '3':
+      case '4': case '5': case '6': case '7':
+        {
+          int val = 0;
+          int digits = 0;
+          while (digits < 3 && *p >= '0' && *p <= '7')
+            {
+              val = (val * 8) + (*p - '0');
+              p++;
+              digits++;
+            }
+          *out_ch = (unsigned char) val;
+          break;
+        }
+      case 'x':
+      case 'X':
+        {
+          int val = 0;
+          int digits = 0;
+          p++;
+          while (isxdigit((unsigned char) *p))
+            {
+              char c = *p++;
+              val *= 16;
+              if (c >= '0' && c <= '9')
+                val += c - '0';
+              else if (c >= 'a' && c <= 'f')
+                val += 10 + (c - 'a');
+              else if (c >= 'A' && c <= 'F')
+                val += 10 + (c - 'A');
+              digits++;
+            }
+          if (digits == 0)
+            return 0;
+          *out_ch = (unsigned char) val;
+          break;
+        }
+      default:
+        /* Unknown escape: keep character or reject as needed */
+        *out_ch = (unsigned char) *p++;
+        break;
+    }
+
+  if (*p != '\'')
+    return 0;
+
+  *ok = 1;
+  return 1;
+}
+
+void
+yyl_set_char_lit_hook(int ch)
+{
+  yylval.ival = ch;
+  tokType = CHAR_LIT;
+}
 
 void
 yyl_set_float_hook (float f)

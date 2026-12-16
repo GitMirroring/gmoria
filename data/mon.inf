@@ -4,7 +4,7 @@
 
 creature "Filthy Street Urchin"
 {
-        level: 0;       hd: 1d4;        letter: "p";      exp: 0;
+        level: 0;       hd: 1d4;        letter: 'p';      exp: 0;
         speed: 1;       ac: 1;          radius: 4;      sleep: 40;
      treasure: none;
       defense: evil, frost, fire, infra;
@@ -17,7 +17,7 @@ creature "Filthy Street Urchin"
 
 creature "Blubbering Idiot"
 {
-        level: 0;       hd: 1d2;        letter: "p";      exp: 0;
+        level: 0;       hd: 1d2;        letter: 'p';      exp: 0;
         speed: 1;       ac: 1;          radius: 6;      sleep: 0;
      treasure: none;
       defense: frost, fire, infra;
@@ -29,7 +29,7 @@ creature "Blubbering Idiot"
 
 creature "Pitiful-Looking Beggar"
 {
-        level: 0;       hd: 1d4;        letter: "p";      exp: 0;
+        level: 0;       hd: 1d4;        letter: 'p';      exp: 0;
         speed: 1;       ac: 1;          radius: 10;     sleep: 40;
      treasure: none;
       defense: frost, fire, infra;
@@ -41,7 +41,7 @@ creature "Pitiful-Looking Beggar"
 
 creature "Mangy-Looking Leper"
 {
-        level: 0;       hd: 1d1;        letter: "p";      exp: 0;
+        level: 0;       hd: 1d1;        letter: 'p';      exp: 0;
         speed: 1;       ac: 1;          radius: 10;     sleep: 50;
      treasure: none;
       defense: frost, fire, infra;
@@ -53,7 +53,7 @@ creature "Mangy-Looking Leper"
 
 creature "Squint-Eyed Rogue"
 {
-        level: 0;       hd: 2d8;        letter: "p";      exp: 0;
+        level: 0;       hd: 2d8;        letter: 'p';      exp: 0;
         speed: 1;       ac: 8;          radius: 10;     sleep: 99;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: evil, frost, fire, infra;
@@ -66,7 +66,7 @@ creature "Squint-Eyed Rogue"
 
 creature "Singing, Happy Drunk"
 {
-        level: 0;       hd: 2d3;        letter: "p";      exp: 0;
+        level: 0;       hd: 2d3;        letter: 'p';      exp: 0;
         speed: 1;       ac: 1;          radius: 10;     sleep: 0;
      treasure: carry_gold, has_random_60;
       defense: frost, fire, infra;
@@ -78,7 +78,7 @@ creature "Singing, Happy Drunk"
 
 creature "Mean-Looking Mercenary"
 {
-        level: 0;       hd: 5d8;        letter: "p";      exp: 0;
+        level: 0;       hd: 5d8;        letter: 'p';      exp: 0;
         speed: 1;       ac: 20;         radius: 10;     sleep: 250;
      treasure: carry_obj, carry_gold, has_random_90;
       defense: evil, frost, fire, infra;
@@ -90,7 +90,7 @@ creature "Mean-Looking Mercenary"
 
 creature "Battle-Scarred Veteran"
 {
-        level: 0;       hd: 7d8;        letter: "p";      exp: 0;
+        level: 0;       hd: 7d8;        letter: 'p';      exp: 0;
         speed: 1;       ac: 30;         radius: 10;     sleep: 250;
      treasure: carry_obj, carry_gold, has_random_90;
       defense: frost, fire, infra;
@@ -102,7 +102,7 @@ creature "Battle-Scarred Veteran"
 
 creature "Grey Mushroom patch"
 {
-        level: 1;       hd: 1d2;        letter: ",";      exp: 1;
+        level: 1;       hd: 1d2;        letter: ',';      exp: 1;
         speed: 1;       ac: 1;          radius: 2;      sleep: 0;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -114,7 +114,7 @@ creature "Grey Mushroom patch"
 
 creature "Giant Yellow Centipede"
 {
-        level: 1;       hd: 2d6;        letter: "c";      exp: 2;
+        level: 1;       hd: 2d6;        letter: 'c';      exp: 2;
         speed: 1;       ac: 12;         radius: 8;      sleep: 30;
      treasure: none;
       defense: animal;
@@ -127,7 +127,7 @@ creature "Giant Yellow Centipede"
 
 creature "Giant White Centipede"
 {
-        level: 1;       hd: 3d5;        letter: "c";      exp: 2;
+        level: 1;       hd: 3d5;        letter: 'c';      exp: 2;
         speed: 1;       ac: 10;         radius: 7;      sleep: 40;
      treasure: none;
       defense: animal;
@@ -140,7 +140,7 @@ creature "Giant White Centipede"
 
 creature "White Icky-Thing"
 {
-        level: 1;       hd: 3d5;        letter: "i";      exp: 2;
+        level: 1;       hd: 3d5;        letter: 'i';      exp: 2;
         speed: 1;       ac: 7;          radius: 12;     sleep: 10;
      treasure: none;
       defense: fire;
@@ -152,7 +152,7 @@ creature "White Icky-Thing"
 
 creature "Clear Icky-Thing"
 {
-        level: 1;       hd: 2d5;        letter: "i";      exp: 1;
+        level: 1;       hd: 2d5;        letter: 'i';      exp: 1;
         speed: 1;       ac: 6;          radius: 12;     sleep: 10;
      treasure: none;
       defense: fire;
@@ -164,7 +164,7 @@ creature "Clear Icky-Thing"
 
 creature "Giant White Mouse"
 {
-        level: 1;       hd: 1d3;        letter: "r";      exp: 1;
+        level: 1;       hd: 1d3;        letter: 'r';      exp: 1;
         speed: 1;       ac: 4;          radius: 8;      sleep: 20;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -177,7 +177,7 @@ creature "Giant White Mouse"
 
 creature "Large Brown Snake"
 {
-        level: 1;       hd: 4d6;        letter: "R";      exp: 3;
+        level: 1;       hd: 4d6;        letter: 'R';      exp: 3;
         speed: 0;       ac: 35;         radius: 4;      sleep: 99;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -190,7 +190,7 @@ creature "Large Brown Snake"
 
 creature "Large White Snake"
 {
-        level: 1;       hd: 3d6;        letter: "R";      exp: 2;
+        level: 1;       hd: 3d6;        letter: 'R';      exp: 2;
         speed: 1;       ac: 30;         radius: 4;      sleep: 99;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -202,7 +202,7 @@ creature "Large White Snake"
 
 creature "Kobold"
 {
-        level: 1;       hd: 3d7;        letter: "k";      exp: 5;
+        level: 1;       hd: 3d7;        letter: 'k';      exp: 5;
         speed: 1;       ac: 16;         radius: 20;     sleep: 10;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
       defense: frost, fire, infra;
@@ -214,7 +214,7 @@ creature "Kobold"
 
 creature "White Worm mass"
 {
-        level: 1;       hd: 4d4;        letter: "w";      exp: 2;
+        level: 1;       hd: 4d4;        letter: 'w';      exp: 2;
         speed: 0;       ac: 1;          radius: 7;      sleep: 10;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -227,7 +227,7 @@ creature "White Worm mass"
 
 creature "Floating Eye"
 {
-        level: 1;       hd: 3d6;        letter: "e";      exp: 1;
+        level: 1;       hd: 3d6;        letter: 'e';      exp: 1;
         speed: 1;       ac: 6;          radius: 2;      sleep: 10;
      treasure: none;
       defense: light, infra;
@@ -239,7 +239,7 @@ creature "Floating Eye"
 
 creature "Shrieker Mushroom patch"
 {
-        level: 2;       hd: 1d1;        letter: ",";      exp: 1;
+        level: 2;       hd: 1d1;        letter: ',';      exp: 1;
         speed: 1;       ac: 1;          radius: 2;      sleep: 0;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -251,7 +251,7 @@ creature "Shrieker Mushroom patch"
 
 creature "Blubbering Icky-Thing"
 {
-        level: 2;       hd: 5d8;        letter: "i";      exp: 8;
+        level: 2;       hd: 5d8;        letter: 'i';      exp: 8;
         speed: 1;       ac: 4;          radius: 14;     sleep: 10;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_90;
       defense: fire;
@@ -264,7 +264,7 @@ creature "Blubbering Icky-Thing"
 
 creature "Metallic Green Centipede"
 {
-        level: 2;       hd: 4d4;        letter: "c";      exp: 3;
+        level: 2;       hd: 4d4;        letter: 'c';      exp: 3;
         speed: 2;       ac: 4;          radius: 5;      sleep: 10;
      treasure: none;
       defense: animal;
@@ -276,7 +276,7 @@ creature "Metallic Green Centipede"
 
 creature "Novice Warrior"
 {
-        level: 2;       hd: 9d4;        letter: "p";      exp: 6;
+        level: 2;       hd: 9d4;        letter: 'p';      exp: 6;
         speed: 1;       ac: 16;         radius: 20;     sleep: 5;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: frost, fire, infra;
@@ -288,7 +288,7 @@ creature "Novice Warrior"
 
 creature "Novice Rogue"
 {
-        level: 2;       hd: 8d4;        letter: "p";      exp: 6;
+        level: 2;       hd: 8d4;        letter: 'p';      exp: 6;
         speed: 1;       ac: 12;         radius: 20;     sleep: 5;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: evil, frost, fire, infra;
@@ -301,7 +301,7 @@ creature "Novice Rogue"
 
 creature "Novice Priest"
 {
-        level: 2;       hd: 7d4;        letter: "p";      exp: 7;
+        level: 2;       hd: 7d4;        letter: 'p';      exp: 7;
         speed: 1;       ac: 10;         radius: 20;     sleep: 5;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: frost, fire, infra;
@@ -313,7 +313,7 @@ creature "Novice Priest"
 
 creature "Novice Mage"
 {
-        level: 2;       hd: 6d4;        letter: "p";      exp: 7;
+        level: 2;       hd: 6d4;        letter: 'p';      exp: 7;
         speed: 1;       ac: 6;          radius: 20;     sleep: 5;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: frost, fire, infra;
@@ -325,7 +325,7 @@ creature "Novice Mage"
 
 creature "Yellow Mushroom patch"
 {
-        level: 2;       hd: 1d1;        letter: ",";      exp: 2;
+        level: 2;       hd: 1d1;        letter: ',';      exp: 2;
         speed: 1;       ac: 1;          radius: 2;      sleep: 0;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -337,7 +337,7 @@ creature "Yellow Mushroom patch"
 
 creature "White Jelly"
 {
-        level: 2;       hd: 8d8;        letter: "J";      exp: 10;
+        level: 2;       hd: 8d8;        letter: 'J';      exp: 10;
         speed: 2;       ac: 1;          radius: 2;      sleep: 99;
      treasure: none;
       defense: fire, acid, light, no_sleep;
@@ -349,7 +349,7 @@ creature "White Jelly"
 
 creature "Giant Green Frog"
 {
-        level: 2;       hd: 2d8;        letter: "f";      exp: 6;
+        level: 2;       hd: 2d8;        letter: 'f';      exp: 6;
         speed: 1;       ac: 8;          radius: 12;     sleep: 30;
      treasure: none;
       defense: animal, fire, acid;
@@ -361,7 +361,7 @@ creature "Giant Green Frog"
 
 creature "Giant Black Ant"
 {
-        level: 2;       hd: 3d6;        letter: "a";      exp: 8;
+        level: 2;       hd: 3d6;        letter: 'a';      exp: 8;
         speed: 1;       ac: 20;         radius: 8;      sleep: 80;
      treasure: none;
       defense: animal;
@@ -373,7 +373,7 @@ creature "Giant Black Ant"
 
 creature "White Harpy"
 {
-        level: 2;       hd: 2d5;        letter: "h";      exp: 5;
+        level: 2;       hd: 2d5;        letter: 'h';      exp: 5;
         speed: 1;       ac: 17;         radius: 16;     sleep: 10;
      treasure: none;
       defense: evil, frost, fire, infra;
@@ -387,7 +387,7 @@ creature "White Harpy"
 
 creature "Blue Yeek"
 {
-        level: 2;       hd: 2d6;        letter: "y";      exp: 4;
+        level: 2;       hd: 2d6;        letter: 'y';      exp: 4;
         speed: 1;       ac: 14;         radius: 18;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: frost, fire, infra;
@@ -399,7 +399,7 @@ creature "Blue Yeek"
 
 creature "Green Worm mass"
 {
-        level: 2;       hd: 6d4;        letter: "w";      exp: 3;
+        level: 2;       hd: 6d4;        letter: 'w';      exp: 3;
         speed: 0;       ac: 3;          radius: 7;      sleep: 10;
      treasure: none;
       defense: animal, frost, fire, light;
@@ -411,7 +411,7 @@ creature "Green Worm mass"
 
 creature "Large Black Snake"
 {
-        level: 2;       hd: 4d8;        letter: "R";      exp: 9;
+        level: 2;       hd: 4d8;        letter: 'R';      exp: 9;
         speed: 0;       ac: 38;         radius: 5;      sleep: 75;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -424,7 +424,7 @@ creature "Large Black Snake"
 
 creature "Poltergeist"
 {
-        level: 3;       hd: 2d5;        letter: "G";      exp: 6;
+        level: 3;       hd: 2d5;        letter: 'G';      exp: 6;
         speed: 3;       ac: 15;         radius: 8;      sleep: 10;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
      treasure: has_random_90;
@@ -437,7 +437,7 @@ creature "Poltergeist"
 
 creature "Metallic Blue Centipede"
 {
-        level: 3;       hd: 4d5;        letter: "c";      exp: 7;
+        level: 3;       hd: 4d5;        letter: 'c';      exp: 7;
         speed: 2;       ac: 6;          radius: 6;      sleep: 15;
      treasure: none;
       defense: animal;
@@ -449,7 +449,7 @@ creature "Metallic Blue Centipede"
 
 creature "Giant White Louse"
 {
-        level: 3;       hd: 1d1;        letter: "l";      exp: 1;
+        level: 3;       hd: 1d1;        letter: 'l';      exp: 1;
         speed: 2;       ac: 5;          radius: 6;      sleep: 10;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -462,7 +462,7 @@ creature "Giant White Louse"
 
 creature "Black Naga"
 {
-        level: 3;       hd: 6d8;        letter: "n";      exp: 20;
+        level: 3;       hd: 6d8;        letter: 'n';      exp: 20;
         speed: 1;       ac: 40;         radius: 16;     sleep: 120;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: evil, fire, poison, acid;
@@ -475,7 +475,7 @@ creature "Black Naga"
 
 creature "Spotted Mushroom patch"
 {
-        level: 3;       hd: 1d1;        letter: ",";      exp: 3;
+        level: 3;       hd: 1d1;        letter: ',';      exp: 3;
         speed: 1;       ac: 1;          radius: 2;      sleep: 0;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -487,7 +487,7 @@ creature "Spotted Mushroom patch"
 
 creature "Yellow Jelly"
 {
-        level: 3;       hd: 10d8;       letter: "J";      exp: 12;
+        level: 3;       hd: 10d8;       letter: 'J';      exp: 12;
         speed: 2;       ac: 1;          radius: 2;      sleep: 99;
      treasure: none;
       defense: fire, acid, light, no_sleep;
@@ -499,7 +499,7 @@ creature "Yellow Jelly"
 
 creature "Scruffy-Looking Hobbit"
 {
-        level: 3;       hd: 3d5;        letter: "p";      exp: 4;
+        level: 3;       hd: 3d5;        letter: 'p';      exp: 4;
         speed: 1;       ac: 8;          radius: 16;     sleep: 10;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
       defense: evil, frost, fire, infra;
@@ -512,7 +512,7 @@ creature "Scruffy-Looking Hobbit"
 
 creature "Huge Brown Bat"
 {
-        level: 3;       hd: 2d6;        letter: "b";      exp: 4;
+        level: 3;       hd: 2d6;        letter: 'b';      exp: 4;
         speed: 3;       ac: 12;         radius: 8;      sleep: 40;
      treasure: none;
       defense: animal, fire, poison, light;
@@ -525,7 +525,7 @@ creature "Huge Brown Bat"
 
 creature "Giant White Ant"
 {
-        level: 3;       hd: 3d6;        letter: "a";      exp: 7;
+        level: 3;       hd: 3d6;        letter: 'a';      exp: 7;
         speed: 1;       ac: 16;         radius: 8;      sleep: 80;
      treasure: none;
       defense: animal;
@@ -537,7 +537,7 @@ creature "Giant White Ant"
 
 creature "Yellow Mold"
 {
-        level: 3;       hd: 8d8;        letter: "m";      exp: 9;
+        level: 3;       hd: 8d8;        letter: 'm';      exp: 9;
         speed: 1;       ac: 10;         radius: 2;      sleep: 99;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -549,7 +549,7 @@ creature "Yellow Mold"
 
 creature "Metallic Red Centipede"
 {
-        level: 3;       hd: 4d8;        letter: "c";      exp: 12;
+        level: 3;       hd: 4d8;        letter: 'c';      exp: 12;
         speed: 2;       ac: 9;          radius: 8;      sleep: 20;
      treasure: none;
       defense: animal;
@@ -561,7 +561,7 @@ creature "Metallic Red Centipede"
 
 creature "Yellow Worm mass"
 {
-        level: 3;       hd: 4d8;        letter: "w";      exp: 4;
+        level: 3;       hd: 4d8;        letter: 'w';      exp: 4;
         speed: 0;       ac: 4;          radius: 7;      sleep: 10;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -574,7 +574,7 @@ creature "Yellow Worm mass"
 
 creature "Large Green Snake"
 {
-        level: 3;       hd: 6d8;        letter: "R";      exp: 10;
+        level: 3;       hd: 6d8;        letter: 'R';      exp: 10;
         speed: 0;       ac: 40;         radius: 5;      sleep: 70;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -587,7 +587,7 @@ creature "Large Green Snake"
 
 creature "Radiation Eye"
 {
-        level: 3;       hd: 3d6;        letter: "e";      exp: 6;
+        level: 3;       hd: 3d6;        letter: 'e';      exp: 6;
         speed: 1;       ac: 6;          radius: 2;      sleep: 10;
      treasure: none;
       defense: light, infra;
@@ -599,7 +599,7 @@ creature "Radiation Eye"
 
 creature "Drooling Harpy"
 {
-        level: 3;       hd: 2d8;        letter: "h";      exp: 7;
+        level: 3;       hd: 2d8;        letter: 'h';      exp: 7;
         speed: 1;       ac: 22;         radius: 16;     sleep: 10;
      treasure: none;
       defense: evil, frost, fire, infra;
@@ -614,7 +614,7 @@ creature "Drooling Harpy"
 
 creature "Silver Mouse"
 {
-        level: 4;       hd: 1d1;        letter: "r";      exp: 1;
+        level: 4;       hd: 1d1;        letter: 'r';      exp: 1;
         speed: 1;       ac: 5;          radius: 8;      sleep: 10;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -626,7 +626,7 @@ creature "Silver Mouse"
 
 creature "Black Mushroom patch"
 {
-        level: 4;       hd: 8d8;        letter: ",";      exp: 8;
+        level: 4;       hd: 8d8;        letter: ',';      exp: 8;
         speed: 1;       ac: 1;          radius: 2;      sleep: 0;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -638,7 +638,7 @@ creature "Black Mushroom patch"
 
 creature "Blue Jelly"
 {
-        level: 4;       hd: 12d8;       letter: "J";      exp: 14;
+        level: 4;       hd: 12d8;       letter: 'J';      exp: 14;
         speed: 1;       ac: 1;          radius: 2;      sleep: 99;
      treasure: none;
       defense: fire, acid, light, no_sleep;
@@ -650,7 +650,7 @@ creature "Blue Jelly"
 
 creature "Creeping Copper Coins"
 {
-        level: 4;       hd: 7d8;        letter: "$";      exp: 9;
+        level: 4;       hd: 7d8;        letter: '$';      exp: 9;
         speed: 0;       ac: 24;         radius: 3;      sleep: 10;
      treasure: carry_gold, has_1d2_obj;
       defense: no_sleep;
@@ -663,7 +663,7 @@ creature "Creeping Copper Coins"
 
 creature "Giant White Rat"
 {
-        level: 4;       hd: 2d2;        letter: "r";      exp: 1;
+        level: 4;       hd: 2d2;        letter: 'r';      exp: 1;
         speed: 1;       ac: 7;          radius: 8;      sleep: 30;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -676,7 +676,7 @@ creature "Giant White Rat"
 
 creature "Giant Black Centipede"
 {
-        level: 4;       hd: 5d8;        letter: "c";      exp: 11;
+        level: 4;       hd: 5d8;        letter: 'c';      exp: 11;
         speed: 1;       ac: 20;         radius: 8;      sleep: 30;
      treasure: none;
       defense: animal;
@@ -689,7 +689,7 @@ creature "Giant Black Centipede"
 
 creature "Giant Blue Centipede"
 {
-        level: 4;       hd: 4d8;        letter: "c";      exp: 10;
+        level: 4;       hd: 4d8;        letter: 'c';      exp: 10;
         speed: 1;       ac: 20;         radius: 8;      sleep: 50;
      treasure: none;
       defense: animal;
@@ -702,7 +702,7 @@ creature "Giant Blue Centipede"
 
 creature "Blue Worm mass"
 {
-        level: 4;       hd: 5d8;        letter: "w";      exp: 5;
+        level: 4;       hd: 5d8;        letter: 'w';      exp: 5;
         speed: 0;       ac: 12;         radius: 7;      sleep: 10;
      treasure: none;
       defense: animal, fire, acid, light;
@@ -714,7 +714,7 @@ creature "Blue Worm mass"
 
 creature "Large Grey Snake"
 {
-        level: 4;       hd: 6d8;        letter: "R";      exp: 14;
+        level: 4;       hd: 6d8;        letter: 'R';      exp: 14;
         speed: 0;       ac: 41;         radius: 6;      sleep: 50;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -727,7 +727,7 @@ creature "Large Grey Snake"
 
 creature "Jackal"
 {
-        level: 4;       hd: 3d8;        letter: "j";      exp: 8;
+        level: 4;       hd: 3d8;        letter: 'j';      exp: 8;
         speed: 1;       ac: 16;         radius: 12;     sleep: 30;
      treasure: none;
       defense: animal, frost, fire, infra;
@@ -739,7 +739,7 @@ creature "Jackal"
 
 creature "Green Naga"
 {
-        level: 5;       hd: 9d8;        letter: "n";      exp: 30;
+        level: 5;       hd: 9d8;        letter: 'n';      exp: 30;
         speed: 1;       ac: 40;         radius: 18;     sleep: 120;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: evil, fire, poison, infra;
@@ -752,7 +752,7 @@ creature "Green Naga"
 
 creature "Green Glutton Ghost"
 {
-        level: 5;       hd: 3d6;        letter: "G";      exp: 15;
+        level: 5;       hd: 3d6;        letter: 'G';      exp: 15;
         speed: 3;       ac: 20;         radius: 10;     sleep: 10;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
      treasure: has_random_90;
@@ -765,7 +765,7 @@ creature "Green Glutton Ghost"
 
 creature "White Mushroom patch"
 {
-        level: 5;       hd: 1d1;        letter: ",";      exp: 5;
+        level: 5;       hd: 1d1;        letter: ',';      exp: 5;
         speed: 1;       ac: 1;          radius: 2;      sleep: 0;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -777,7 +777,7 @@ creature "White Mushroom patch"
 
 creature "Green Jelly"
 {
-        level: 5;       hd: 22d8;       letter: "J";      exp: 18;
+        level: 5;       hd: 22d8;       letter: 'J';      exp: 18;
         speed: 2;       ac: 1;          radius: 2;      sleep: 99;
      treasure: none;
       defense: fire, light, no_sleep;
@@ -789,7 +789,7 @@ creature "Green Jelly"
 
 creature "Skeleton Kobold"
 {
-        level: 5;       hd: 5d8;        letter: "s";      exp: 12;
+        level: 5;       hd: 5d8;        letter: 's';      exp: 12;
         speed: 1;       ac: 26;         radius: 20;     sleep: 40;
      treasure: none;
       defense: evil, undead, no_sleep;
@@ -801,7 +801,7 @@ creature "Skeleton Kobold"
 
 creature "Silver Jelly"
 {
-        level: 5;       hd: 20d8;       letter: "J";      exp: 15;
+        level: 5;       hd: 20d8;       letter: 'J';      exp: 15;
         speed: 1;       ac: 25;         radius: 2;      sleep: 40;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -813,7 +813,7 @@ creature "Silver Jelly"
 
 creature "Giant Black Frog"
 {
-        level: 5;       hd: 4d8;        letter: "f";      exp: 12;
+        level: 5;       hd: 4d8;        letter: 'f';      exp: 12;
         speed: 1;       ac: 18;         radius: 12;     sleep: 40;
      treasure: none;
       defense: animal, fire, acid;
@@ -825,7 +825,7 @@ creature "Giant Black Frog"
 
 creature "Grey Icky-Thing"
 {
-        level: 5;       hd: 4d8;        letter: "i";      exp: 10;
+        level: 5;       hd: 4d8;        letter: 'i';      exp: 10;
         speed: 1;       ac: 12;         radius: 14;     sleep: 15;
      treasure: none;
       defense: fire;
@@ -837,7 +837,7 @@ creature "Grey Icky-Thing"
 
 creature "Disenchanter Eye"
 {
-        level: 5;       hd: 7d8;        letter: "e";      exp: 20;
+        level: 5;       hd: 7d8;        letter: 'e';      exp: 20;
         speed: 0;       ac: 10;         radius: 2;      sleep: 10;
      treasure: none;
       defense: light, infra;
@@ -849,7 +849,7 @@ creature "Disenchanter Eye"
 
 creature "Black Yeek"
 {
-        level: 5;       hd: 2d8;        letter: "y";      exp: 8;
+        level: 5;       hd: 2d8;        letter: 'y';      exp: 8;
         speed: 1;       ac: 16;         radius: 18;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: frost, fire, infra;
@@ -861,7 +861,7 @@ creature "Black Yeek"
 
 creature "Red Worm mass"
 {
-        level: 5;       hd: 5d8;        letter: "w";      exp: 6;
+        level: 5;       hd: 5d8;        letter: 'w';      exp: 6;
         speed: 0;       ac: 12;         radius: 7;      sleep: 10;
      treasure: none;
       defense: animal, frost, acid, light;
@@ -874,7 +874,7 @@ creature "Red Worm mass"
 
 creature "Giant House Fly"
 {
-        level: 5;       hd: 3d8;        letter: "F";      exp: 10;
+        level: 5;       hd: 3d8;        letter: 'F';      exp: 10;
         speed: 3;       ac: 16;         radius: 12;     sleep: 20;
      treasure: none;
       defense: animal, fire, poison;
@@ -886,7 +886,7 @@ creature "Giant House Fly"
 
 creature "Copperhead Snake"
 {
-        level: 5;       hd: 4d6;        letter: "R";      exp: 15;
+        level: 5;       hd: 4d6;        letter: 'R';      exp: 15;
         speed: 1;       ac: 20;         radius: 6;      sleep: 1;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -898,7 +898,7 @@ creature "Copperhead Snake"
 
 creature "Rot Jelly"
 {
-        level: 5;       hd: 20d8;       letter: "J";      exp: 15;
+        level: 5;       hd: 20d8;       letter: 'J';      exp: 15;
         speed: 1;       ac: 30;         radius: 2;      sleep: 99;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -910,7 +910,7 @@ creature "Rot Jelly"
 
 creature "Purple Mushroom patch"
 {
-        level: 6;       hd: 1d1;        letter: ",";      exp: 12;
+        level: 6;       hd: 1d1;        letter: ',';      exp: 12;
         speed: 2;       ac: 1;          radius: 2;      sleep: 0;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -922,7 +922,7 @@ creature "Purple Mushroom patch"
 
 creature "Brown Mold"
 {
-        level: 6;       hd: 15d8;       letter: "m";      exp: 20;
+        level: 6;       hd: 15d8;       letter: 'm';      exp: 20;
         speed: 1;       ac: 12;         radius: 2;      sleep: 99;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -934,7 +934,7 @@ creature "Brown Mold"
 
 creature "Giant Brown Bat"
 {
-        level: 6;       hd: 3d8;        letter: "b";      exp: 10;
+        level: 6;       hd: 3d8;        letter: 'b';      exp: 10;
         speed: 3;       ac: 15;         radius: 10;     sleep: 30;
      treasure: none;
       defense: animal, fire, poison, light;
@@ -947,7 +947,7 @@ creature "Giant Brown Bat"
 
 creature "Creeping Silver Coins"
 {
-        level: 6;       hd: 12d8;       letter: "$";      exp: 18;
+        level: 6;       hd: 12d8;       letter: '$';      exp: 18;
         speed: 0;       ac: 30;         radius: 4;      sleep: 10;
      treasure: carry_gold, has_random_60, has_1d2_obj;
       defense: no_sleep;
@@ -960,7 +960,7 @@ creature "Creeping Silver Coins"
 
 creature "Orc"
 {
-        level: 6;       hd: 9d8;        letter: "o";      exp: 16;
+        level: 6;       hd: 9d8;        letter: 'o';      exp: 16;
         speed: 1;       ac: 32;         radius: 20;     sleep: 30;
      treasure: carry_obj, carry_gold, has_random_90;
       defense: evil, frost, fire, infra;
@@ -972,7 +972,7 @@ creature "Orc"
 
 creature "Grey Harpy"
 {
-        level: 6;       hd: 3d8;        letter: "h";      exp: 14;
+        level: 6;       hd: 3d8;        letter: 'h';      exp: 14;
         speed: 2;       ac: 20;         radius: 16;     sleep: 10;
      treasure: none;
       defense: evil, frost, fire, infra;
@@ -986,7 +986,7 @@ creature "Grey Harpy"
 
 creature "Blue Icky-Thing"
 {
-        level: 6;       hd: 4d8;        letter: "i";      exp: 12;
+        level: 6;       hd: 4d8;        letter: 'i';      exp: 12;
         speed: 1;       ac: 14;         radius: 14;     sleep: 20;
      treasure: none;
       defense: fire;
@@ -998,7 +998,7 @@ creature "Blue Icky-Thing"
 
 creature "Rattlesnake"
 {
-        level: 6;       hd: 6d7;        letter: "R";      exp: 20;
+        level: 6;       hd: 6d7;        letter: 'R';      exp: 20;
         speed: 1;       ac: 24;         radius: 6;      sleep: 1;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -1010,7 +1010,7 @@ creature "Rattlesnake"
 
 creature "Bloodshot Eye"
 {
-        level: 7;       hd: 4d8;        letter: "e";      exp: 15;
+        level: 7;       hd: 4d8;        letter: 'e';      exp: 15;
         speed: 1;       ac: 6;          radius: 2;      sleep: 10;
      treasure: none;
       defense: light, infra;
@@ -1022,7 +1022,7 @@ creature "Bloodshot Eye"
 
 creature "Red Naga"
 {
-        level: 7;       hd: 11d8;       letter: "n";      exp: 40;
+        level: 7;       hd: 11d8;       letter: 'n';      exp: 40;
         speed: 1;       ac: 40;         radius: 20;     sleep: 120;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: evil, fire, poison, acid;
@@ -1036,7 +1036,7 @@ creature "Red Naga"
 
 creature "Red Jelly"
 {
-        level: 7;       hd: 26d8;       letter: "J";      exp: 26;
+        level: 7;       hd: 26d8;       letter: 'J';      exp: 26;
         speed: 1;       ac: 1;          radius: 2;      sleep: 99;
      treasure: none;
       defense: fire, acid, light, no_sleep;
@@ -1048,7 +1048,7 @@ creature "Red Jelly"
 
 creature "Giant Red Frog"
 {
-        level: 7;       hd: 5d8;        letter: "f";      exp: 16;
+        level: 7;       hd: 5d8;        letter: 'f';      exp: 16;
         speed: 1;       ac: 16;         radius: 12;     sleep: 50;
      treasure: none;
       defense: animal, fire, acid;
@@ -1060,7 +1060,7 @@ creature "Giant Red Frog"
 
 creature "Green Icky-Thing"
 {
-        level: 7;       hd: 5d8;        letter: "i";      exp: 18;
+        level: 7;       hd: 5d8;        letter: 'i';      exp: 18;
         speed: 1;       ac: 12;         radius: 14;     sleep: 20;
      treasure: none;
       defense: fire;
@@ -1072,7 +1072,7 @@ creature "Green Icky-Thing"
 
 creature "Zombie Kobold"
 {
-        level: 7;       hd: 6d8;        letter: "z";      exp: 14;
+        level: 7;       hd: 6d8;        letter: 'z';      exp: 14;
         speed: 1;       ac: 14;         radius: 20;     sleep: 30;
      treasure: none;
       defense: evil, undead, fire, no_sleep;
@@ -1085,7 +1085,7 @@ creature "Zombie Kobold"
 
 creature "Lost Soul"
 {
-        level: 7;       hd: 2d8;        letter: "G";      exp: 18;
+        level: 7;       hd: 2d8;        letter: 'G';      exp: 18;
         speed: 1;       ac: 10;         radius: 12;     sleep: 10;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
      treasure: has_random_90;
@@ -1099,7 +1099,7 @@ creature "Lost Soul"
 
 creature "Greedy Little Gnome"
 {
-        level: 7;       hd: 3d8;        letter: "p";      exp: 13;
+        level: 7;       hd: 3d8;        letter: 'p';      exp: 13;
         speed: 1;       ac: 14;         radius: 18;     sleep: 10;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_90;
       defense: evil, frost, fire, infra;
@@ -1112,7 +1112,7 @@ creature "Greedy Little Gnome"
 
 creature "Giant Green Fly"
 {
-        level: 7;       hd: 3d8;        letter: "F";      exp: 15;
+        level: 7;       hd: 3d8;        letter: 'F';      exp: 15;
         speed: 2;       ac: 14;         radius: 12;     sleep: 20;
      treasure: none;
       defense: animal, fire, poison;
@@ -1124,7 +1124,7 @@ creature "Giant Green Fly"
 
 creature "Brown Yeek"
 {
-        level: 8;       hd: 3d8;        letter: "y";      exp: 11;
+        level: 8;       hd: 3d8;        letter: 'y';      exp: 11;
         speed: 1;       ac: 18;         radius: 18;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: frost, fire, infra;
@@ -1136,7 +1136,7 @@ creature "Brown Yeek"
 
 creature "Green Mold"
 {
-        level: 8;       hd: 21d8;       letter: "m";      exp: 28;
+        level: 8;       hd: 21d8;       letter: 'm';      exp: 28;
         speed: 1;       ac: 14;         radius: 2;      sleep: 75;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -1148,7 +1148,7 @@ creature "Green Mold"
 
 creature "Skeleton Orc"
 {
-        level: 8;       hd: 10d8;       letter: "s";      exp: 26;
+        level: 8;       hd: 10d8;       letter: 's';      exp: 26;
         speed: 1;       ac: 36;         radius: 20;     sleep: 40;
      treasure: none;
       defense: evil, undead, no_sleep;
@@ -1160,7 +1160,7 @@ creature "Skeleton Orc"
 
 creature "Seedy Looking Human"
 {
-        level: 8;       hd: 8d8;        letter: "p";      exp: 22;
+        level: 8;       hd: 8d8;        letter: 'p';      exp: 22;
         speed: 1;       ac: 26;         radius: 20;     sleep: 20;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: evil, frost, fire, infra;
@@ -1172,7 +1172,7 @@ creature "Seedy Looking Human"
 
 creature "Red Icky-Thing"
 {
-        level: 8;       hd: 4d8;        letter: "i";      exp: 22;
+        level: 8;       hd: 4d8;        letter: 'i';      exp: 22;
         speed: 2;       ac: 18;         radius: 14;     sleep: 20;
      treasure: none;
       defense: fire;
@@ -1185,7 +1185,7 @@ creature "Red Icky-Thing"
 
 creature "Bandit"
 {
-        level: 8;       hd: 8d8;        letter: "p";      exp: 26;
+        level: 8;       hd: 8d8;        letter: 'p';      exp: 26;
         speed: 1;       ac: 24;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: evil, frost, fire, infra;
@@ -1198,7 +1198,7 @@ creature "Bandit"
 
 creature "Yeti"
 {
-        level: 9;       hd: 11d8;       letter: "Y";      exp: 30;
+        level: 9;       hd: 11d8;       letter: 'Y';      exp: 30;
         speed: 1;       ac: 24;         radius: 20;     sleep: 10;
      treasure: none;
       defense: evil, fire, infra;
@@ -1212,7 +1212,7 @@ creature "Yeti"
 
 creature "Bloodshot Icky-Thing"
 {
-        level: 9;       hd: 7d8;        letter: "i";      exp: 24;
+        level: 9;       hd: 7d8;        letter: 'i';      exp: 24;
         speed: 1;       ac: 18;         radius: 14;     sleep: 20;
      treasure: none;
       defense: fire;
@@ -1225,7 +1225,7 @@ creature "Bloodshot Icky-Thing"
 
 creature "Giant Grey Rat"
 {
-        level: 9;       hd: 2d3;        letter: "r";      exp: 2;
+        level: 9;       hd: 2d3;        letter: 'r';      exp: 2;
         speed: 1;       ac: 12;         radius: 8;      sleep: 20;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -1238,7 +1238,7 @@ creature "Giant Grey Rat"
 
 creature "Black Harpy"
 {
-        level: 9;       hd: 3d8;        letter: "h";      exp: 19;
+        level: 9;       hd: 3d8;        letter: 'h';      exp: 19;
         speed: 2;       ac: 22;         radius: 16;     sleep: 10;
      treasure: none;
       defense: evil, frost, fire, infra;
@@ -1252,7 +1252,7 @@ creature "Black Harpy"
 
 creature "Giant Black Bat"
 {
-        level: 9;       hd: 2d8;        letter: "b";      exp: 16;
+        level: 9;       hd: 2d8;        letter: 'b';      exp: 16;
         speed: 3;       ac: 18;         radius: 12;     sleep: 25;
      treasure: none;
       defense: animal, fire, poison, light;
@@ -1265,7 +1265,7 @@ creature "Giant Black Bat"
 
 creature "Clear Yeek"
 {
-        level: 9;       hd: 3d6;        letter: "y";      exp: 14;
+        level: 9;       hd: 3d6;        letter: 'y';      exp: 14;
         speed: 1;       ac: 24;         radius: 18;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: frost, fire;
@@ -1277,7 +1277,7 @@ creature "Clear Yeek"
 
 creature "Orc Shaman"
 {
-        level: 9;       hd: 7d8;        letter: "o";      exp: 30;
+        level: 9;       hd: 7d8;        letter: 'o';      exp: 30;
         speed: 1;       ac: 15;         radius: 20;     sleep: 20;
      treasure: carry_obj, carry_gold, has_random_90;
       defense: evil, frost, fire, infra;
@@ -1289,7 +1289,7 @@ creature "Orc Shaman"
 
 creature "Giant Red Ant"
 {
-        level: 9;       hd: 4d8;        letter: "a";      exp: 22;
+        level: 9;       hd: 4d8;        letter: 'a';      exp: 22;
         speed: 1;       ac: 34;         radius: 12;     sleep: 60;
      treasure: none;
       defense: animal;
@@ -1302,7 +1302,7 @@ creature "Giant Red Ant"
 
 creature "King Cobra"
 {
-        level: 9;       hd: 8d8;        letter: "R";      exp: 28;
+        level: 9;       hd: 8d8;        letter: 'R';      exp: 28;
         speed: 1;       ac: 30;         radius: 8;      sleep: 1;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -1315,7 +1315,7 @@ creature "King Cobra"
 
 creature "Clear Mushroom patch"
 {
-        level: 10;      hd: 1d1;        letter: ",";      exp: 1;
+        level: 10;      hd: 1d1;        letter: ',';      exp: 1;
         speed: 2;       ac: 1;          radius: 4;      sleep: 0;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -1327,7 +1327,7 @@ creature "Clear Mushroom patch"
 
 creature "Giant White Tick"
 {
-        level: 10;      hd: 15d8;       letter: "t";      exp: 27;
+        level: 10;      hd: 15d8;       letter: 't';      exp: 27;
         speed: 0;       ac: 40;         radius: 12;     sleep: 20;
      treasure: none;
       defense: animal, fire;
@@ -1339,7 +1339,7 @@ creature "Giant White Tick"
 
 creature "Hairy Mold"
 {
-        level: 10;      hd: 15d8;       letter: "m";      exp: 32;
+        level: 10;      hd: 15d8;       letter: 'm';      exp: 32;
         speed: 1;       ac: 15;         radius: 2;      sleep: 70;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -1351,7 +1351,7 @@ creature "Hairy Mold"
 
 creature "Disenchanter Mold"
 {
-        level: 10;      hd: 16d8;       letter: "m";      exp: 40;
+        level: 10;      hd: 16d8;       letter: 'm';      exp: 40;
         speed: 1;       ac: 20;         radius: 2;      sleep: 70;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -1363,7 +1363,7 @@ creature "Disenchanter Mold"
 
 creature "Giant Red Centipede"
 {
-        level: 10;      hd: 3d8;        letter: "c";      exp: 24;
+        level: 10;      hd: 3d8;        letter: 'c';      exp: 24;
         speed: 2;       ac: 26;         radius: 12;     sleep: 50;
      treasure: none;
       defense: animal;
@@ -1376,7 +1376,7 @@ creature "Giant Red Centipede"
 
 creature "Creeping Gold Coins"
 {
-        level: 10;      hd: 18d8;       letter: "$";      exp: 32;
+        level: 10;      hd: 18d8;       letter: '$';      exp: 32;
         speed: 0;       ac: 36;         radius: 5;      sleep: 10;
      treasure: carry_gold, has_random_90, has_1d2_obj;
       defense: no_sleep;
@@ -1389,7 +1389,7 @@ creature "Creeping Gold Coins"
 
 creature "Giant Fruit Fly"
 {
-        level: 10;      hd: 2d2;        letter: "F";      exp: 4;
+        level: 10;      hd: 2d2;        letter: 'F';      exp: 4;
         speed: 2;       ac: 14;         radius: 8;      sleep: 10;
      treasure: none;
       defense: animal, fire, poison;
@@ -1401,7 +1401,7 @@ creature "Giant Fruit Fly"
 
 creature "Brigand"
 {
-        level: 10;      hd: 9d8;        letter: "p";      exp: 35;
+        level: 10;      hd: 9d8;        letter: 'p';      exp: 35;
         speed: 1;       ac: 32;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: evil, frost, fire, infra;
@@ -1414,7 +1414,7 @@ creature "Brigand"
 
 creature "Orc Zombie"
 {
-        level: 11;      hd: 11d8;       letter: "z";      exp: 30;
+        level: 11;      hd: 11d8;       letter: 'z';      exp: 30;
         speed: 1;       ac: 24;         radius: 20;     sleep: 25;
      treasure: none;
       defense: evil, undead, fire, no_sleep;
@@ -1427,7 +1427,7 @@ creature "Orc Zombie"
 
 creature "Orc Warrior"
 {
-        level: 11;      hd: 11d8;       letter: "o";      exp: 34;
+        level: 11;      hd: 11d8;       letter: 'o';      exp: 34;
         speed: 1;       ac: 36;         radius: 20;     sleep: 25;
      treasure: carry_obj, carry_gold, has_random_90;
       defense: evil, frost, fire, infra;
@@ -1439,7 +1439,7 @@ creature "Orc Warrior"
 
 creature "Vorpal Bunny"
 {
-        level: 11;      hd: 2d3;        letter: "r";      exp: 2;
+        level: 11;      hd: 2d3;        letter: 'r';      exp: 2;
         speed: 2;       ac: 10;         radius: 8;      sleep: 30;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -1452,7 +1452,7 @@ creature "Vorpal Bunny"
 
 creature "Nasty Little Gnome"
 {
-        level: 11;      hd: 4d8;        letter: "p";      exp: 32;
+        level: 11;      hd: 4d8;        letter: 'p';      exp: 32;
         speed: 1;       ac: 10;         radius: 18;     sleep: 10;
      treasure: carry_small_obj, carry_obj, carry_gold, has_1d2_obj;
       defense: evil, frost, fire, infra;
@@ -1465,7 +1465,7 @@ creature "Nasty Little Gnome"
 
 creature "Hobgoblin"
 {
-        level: 11;      hd: 12d8;       letter: "H";      exp: 38;
+        level: 11;      hd: 12d8;       letter: 'H';      exp: 38;
         speed: 1;       ac: 38;         radius: 20;     sleep: 30;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, frost, fire, infra;
@@ -1477,7 +1477,7 @@ creature "Hobgoblin"
 
 creature "Black Mamba"
 {
-        level: 12;      hd: 10d8;       letter: "R";      exp: 40;
+        level: 12;      hd: 10d8;       letter: 'R';      exp: 40;
         speed: 2;       ac: 32;         radius: 10;     sleep: 1;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -1489,7 +1489,7 @@ creature "Black Mamba"
 
 creature "Grape Jelly"
 {
-        level: 12;      hd: 52d8;       letter: "J";      exp: 60;
+        level: 12;      hd: 52d8;       letter: 'J';      exp: 60;
         speed: 1;       ac: 1;          radius: 2;      sleep: 99;
      treasure: none;
       defense: fire, acid, light, no_sleep;
@@ -1501,7 +1501,7 @@ creature "Grape Jelly"
 
 creature "Master Yeek"
 {
-        level: 12;      hd: 5d8;        letter: "y";      exp: 28;
+        level: 12;      hd: 5d8;        letter: 'y';      exp: 28;
         speed: 1;       ac: 24;         radius: 18;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: frost, fire, infra;
@@ -1513,7 +1513,7 @@ creature "Master Yeek"
 
 creature "Priest"
 {
-        level: 12;      hd: 7d8;        letter: "p";      exp: 36;
+        level: 12;      hd: 7d8;        letter: 'p';      exp: 36;
         speed: 1;       ac: 22;         radius: 20;     sleep: 40;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: frost, fire, infra;
@@ -1525,7 +1525,7 @@ creature "Priest"
 
 creature "Giant Clear Ant"
 {
-        level: 12;      hd: 3d7;        letter: "a";      exp: 24;
+        level: 12;      hd: 3d7;        letter: 'a';      exp: 24;
         speed: 1;       ac: 18;         radius: 12;     sleep: 60;
      treasure: none;
       defense: animal;
@@ -1537,7 +1537,7 @@ creature "Giant Clear Ant"
 
 creature "Air Spirit"
 {
-        level: 12;      hd: 5d8;        letter: "E";      exp: 40;
+        level: 12;      hd: 5d8;        letter: 'E';      exp: 40;
         speed: 3;       ac: 20;         radius: 12;     sleep: 20;
      treasure: none;
       defense: no_sleep;
@@ -1549,7 +1549,7 @@ creature "Air Spirit"
 
 creature "Skeleton Human"
 {
-        level: 12;      hd: 12d8;       letter: "s";      exp: 38;
+        level: 12;      hd: 12d8;       letter: 's';      exp: 38;
         speed: 1;       ac: 30;         radius: 20;     sleep: 30;
      treasure: none;
       defense: evil, undead, no_sleep;
@@ -1561,7 +1561,7 @@ creature "Skeleton Human"
 
 creature "Human Zombie"
 {
-        level: 12;      hd: 11d8;       letter: "z";      exp: 34;
+        level: 12;      hd: 11d8;       letter: 'z';      exp: 34;
         speed: 1;       ac: 24;         radius: 20;     sleep: 20;
      treasure: none;
       defense: evil, undead, fire, no_sleep;
@@ -1574,7 +1574,7 @@ creature "Human Zombie"
 
 creature "Moaning Spirit"
 {
-        level: 12;      hd: 4d8;        letter: "G";      exp: 44;
+        level: 12;      hd: 4d8;        letter: 'G';      exp: 44;
         speed: 1;       ac: 20;         radius: 14;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, undead, light, no_sleep;
@@ -1587,7 +1587,7 @@ creature "Moaning Spirit"
 
 creature "Swordsman"
 {
-        level: 12;      hd: 11d8;       letter: "p";      exp: 40;
+        level: 12;      hd: 11d8;       letter: 'p';      exp: 40;
         speed: 1;       ac: 34;         radius: 20;     sleep: 20;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: frost, fire, infra;
@@ -1599,7 +1599,7 @@ creature "Swordsman"
 
 creature "Killer Brown Beetle"
 {
-        level: 13;      hd: 13d8;       letter: "K";      exp: 38;
+        level: 13;      hd: 13d8;       letter: 'K';      exp: 38;
         speed: 1;       ac: 40;         radius: 10;     sleep: 30;
      treasure: none;
       defense: animal;
@@ -1611,7 +1611,7 @@ creature "Killer Brown Beetle"
 
 creature "Ogre"
 {
-        level: 13;      hd: 13d8;       letter: "o";      exp: 42;
+        level: 13;      hd: 13d8;       letter: 'o';      exp: 42;
         speed: 1;       ac: 32;         radius: 20;     sleep: 30;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: evil, frost, fire, infra;
@@ -1623,7 +1623,7 @@ creature "Ogre"
 
 creature "Giant Red Speckled Frog"
 {
-        level: 13;      hd: 6d8;        letter: "f";      exp: 32;
+        level: 13;      hd: 6d8;        letter: 'f';      exp: 32;
         speed: 1;       ac: 20;         radius: 12;     sleep: 30;
      treasure: none;
       defense: animal, fire, acid;
@@ -1635,7 +1635,7 @@ creature "Giant Red Speckled Frog"
 
 creature "Magic User"
 {
-        level: 13;      hd: 7d8;        letter: "p";      exp: 35;
+        level: 13;      hd: 7d8;        letter: 'p';      exp: 35;
         speed: 1;       ac: 10;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: frost, fire, infra;
@@ -1647,7 +1647,7 @@ creature "Magic User"
 
 creature "Black Orc"
 {
-        level: 13;      hd: 12d8;       letter: "o";      exp: 40;
+        level: 13;      hd: 12d8;       letter: 'o';      exp: 40;
         speed: 1;       ac: 36;         radius: 20;     sleep: 20;
      treasure: carry_obj, carry_gold, has_random_90;
       defense: evil, frost, fire, infra;
@@ -1659,7 +1659,7 @@ creature "Black Orc"
 
 creature "Giant Long-Eared Bat"
 {
-        level: 13;      hd: 5d8;        letter: "b";      exp: 20;
+        level: 13;      hd: 5d8;        letter: 'b';      exp: 20;
         speed: 3;       ac: 20;         radius: 12;     sleep: 20;
      treasure: none;
       defense: animal, fire, poison, light;
@@ -1674,7 +1674,7 @@ creature "Giant Long-Eared Bat"
 
 creature "Giant Gnat"
 {
-        level: 13;      hd: 1d2;        letter: "F";      exp: 1;
+        level: 13;      hd: 1d2;        letter: 'F';      exp: 1;
         speed: 3;       ac: 4;          radius: 8;      sleep: 10;
      treasure: none;
       defense: animal, fire, poison;
@@ -1686,7 +1686,7 @@ creature "Giant Gnat"
 
 creature "Killer Green Beetle"
 {
-        level: 14;      hd: 16d8;       letter: "K";      exp: 46;
+        level: 14;      hd: 16d8;       letter: 'K';      exp: 46;
         speed: 1;       ac: 45;         radius: 12;     sleep: 30;
      treasure: none;
       defense: animal;
@@ -1698,7 +1698,7 @@ creature "Killer Green Beetle"
 
 creature "Giant Flea"
 {
-        level: 14;      hd: 2d2;        letter: "F";      exp: 1;
+        level: 14;      hd: 2d2;        letter: 'F';      exp: 1;
         speed: 2;       ac: 25;         radius: 8;      sleep: 10;
      treasure: none;
       defense: animal, fire, poison;
@@ -1710,7 +1710,7 @@ creature "Giant Flea"
 
 creature "Giant White Dragon Fly"
 {
-        level: 14;      hd: 5d8;        letter: "F";      exp: 54;
+        level: 14;      hd: 5d8;        letter: 'F';      exp: 54;
         speed: 1;       ac: 20;         radius: 20;     sleep: 50;
      treasure: none;
       defense: animal, fire, poison;
@@ -1723,7 +1723,7 @@ creature "Giant White Dragon Fly"
 
 creature "Hill Giant"
 {
-        level: 14;      hd: 16d8;       letter: "P";      exp: 52;
+        level: 14;      hd: 16d8;       letter: 'P';      exp: 52;
         speed: 1;       ac: 36;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: evil, frost, fire, infra;
@@ -1735,7 +1735,7 @@ creature "Hill Giant"
 
 creature "Skeleton Hobgoblin"
 {
-        level: 14;      hd: 13d8;       letter: "s";      exp: 46;
+        level: 14;      hd: 13d8;       letter: 's';      exp: 46;
         speed: 1;       ac: 34;         radius: 20;     sleep: 30;
      treasure: none;
       defense: evil, undead, no_sleep;
@@ -1747,7 +1747,7 @@ creature "Skeleton Hobgoblin"
 
 creature "Flesh Golem"
 {
-        level: 14;      hd: 12d8;       letter: "g";      exp: 48;
+        level: 14;      hd: 12d8;       letter: 'g';      exp: 48;
         speed: 1;       ac: 10;         radius: 12;     sleep: 10;
      treasure: none;
       defense: frost, fire, no_sleep;
@@ -1760,7 +1760,7 @@ creature "Flesh Golem"
 
 creature "White Dragon Bat"
 {
-        level: 14;      hd: 2d6;        letter: "b";      exp: 40;
+        level: 14;      hd: 2d6;        letter: 'b';      exp: 40;
         speed: 3;       ac: 20;         radius: 12;     sleep: 50;
      treasure: none;
       defense: animal, fire, poison, light;
@@ -1773,7 +1773,7 @@ creature "White Dragon Bat"
 
 creature "Giant Black Louse"
 {
-        level: 14;      hd: 1d1;        letter: "l";      exp: 1;
+        level: 14;      hd: 1d1;        letter: 'l';      exp: 1;
         speed: 2;       ac: 7;          radius: 6;      sleep: 10;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -1786,7 +1786,7 @@ creature "Giant Black Louse"
 
 creature "Guardian Naga"
 {
-        level: 15;      hd: 24d8;       letter: "n";      exp: 60;
+        level: 15;      hd: 24d8;       letter: 'n';      exp: 60;
         speed: 1;       ac: 50;         radius: 20;     sleep: 120;
      treasure: carry_obj, carry_gold, has_random_60, has_1d2_obj;
       defense: evil, fire, poison, acid;
@@ -1800,7 +1800,7 @@ creature "Guardian Naga"
 
 creature "Giant Grey Bat"
 {
-        level: 15;      hd: 4d8;        letter: "b";      exp: 22;
+        level: 15;      hd: 4d8;        letter: 'b';      exp: 22;
         speed: 3;       ac: 22;         radius: 12;     sleep: 15;
      treasure: none;
       defense: animal, fire, poison, light;
@@ -1815,7 +1815,7 @@ creature "Giant Grey Bat"
 
 creature "Giant Clear Centipede"
 {
-        level: 15;      hd: 5d8;        letter: "c";      exp: 30;
+        level: 15;      hd: 5d8;        letter: 'c';      exp: 30;
         speed: 1;       ac: 30;         radius: 12;     sleep: 30;
      treasure: none;
       defense: animal;
@@ -1828,7 +1828,7 @@ creature "Giant Clear Centipede"
 
 creature "Giant Yellow Tick"
 {
-        level: 15;      hd: 20d8;       letter: "t";      exp: 48;
+        level: 15;      hd: 20d8;       letter: 't';      exp: 48;
         speed: 0;       ac: 48;         radius: 12;     sleep: 20;
      treasure: none;
       defense: animal, fire;
@@ -1840,7 +1840,7 @@ creature "Giant Yellow Tick"
 
 creature "Giant Ebony Ant"
 {
-        level: 15;      hd: 3d4;        letter: "a";      exp: 3;
+        level: 15;      hd: 3d4;        letter: 'a';      exp: 3;
         speed: 1;       ac: 24;         radius: 12;     sleep: 60;
      treasure: none;
       defense: animal;
@@ -1852,7 +1852,7 @@ creature "Giant Ebony Ant"
 
 creature "Frost Giant"
 {
-        level: 15;      hd: 17d8;       letter: "P";      exp: 54;
+        level: 15;      hd: 17d8;       letter: 'P';      exp: 54;
         speed: 1;       ac: 38;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: evil, fire;
@@ -1864,7 +1864,7 @@ creature "Frost Giant"
 
 creature "Clay Golem"
 {
-        level: 15;      hd: 14d8;       letter: "g";      exp: 50;
+        level: 15;      hd: 14d8;       letter: 'g';      exp: 50;
         speed: 1;       ac: 20;         radius: 12;     sleep: 10;
      treasure: none;
       defense: stone, no_sleep;
@@ -1877,7 +1877,7 @@ creature "Clay Golem"
 
 creature "Huge White Bat"
 {
-        level: 15;      hd: 3d8;        letter: "b";      exp: 3;
+        level: 15;      hd: 3d8;        letter: 'b';      exp: 3;
         speed: 2;       ac: 12;         radius: 7;      sleep: 40;
      treasure: none;
       defense: animal, fire, poison, light;
@@ -1890,7 +1890,7 @@ creature "Huge White Bat"
 
 creature "Giant Tan Bat"
 {
-        level: 15;      hd: 3d8;        letter: "b";      exp: 18;
+        level: 15;      hd: 3d8;        letter: 'b';      exp: 18;
         speed: 2;       ac: 18;         radius: 12;     sleep: 40;
      treasure: none;
       defense: animal, fire, poison, light;
@@ -1905,7 +1905,7 @@ creature "Giant Tan Bat"
 
 creature "Violet Mold"
 {
-        level: 15;      hd: 17d8;       letter: "m";      exp: 50;
+        level: 15;      hd: 17d8;       letter: 'm';      exp: 50;
         speed: 1;       ac: 15;         radius: 2;      sleep: 70;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -1917,7 +1917,7 @@ creature "Violet Mold"
 
 creature "Umber Hulk"
 {
-        level: 16;      hd: 20d8;       letter: "U";      exp: 75;
+        level: 16;      hd: 20d8;       letter: 'U';      exp: 75;
         speed: 1;       ac: 20;         radius: 20;     sleep: 10;
      treasure: none;
       defense: evil, fire, light, infra;
@@ -1932,7 +1932,7 @@ creature "Umber Hulk"
 
 creature "Gelatinous Cube"
 {
-        level: 16;      hd: 45d8;       letter: "C";      exp: 36;
+        level: 16;      hd: 45d8;       letter: 'C';      exp: 36;
         speed: 0;       ac: 18;         radius: 12;     sleep: 1;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
      treasure: has_random_90, has_2d2_obj;
@@ -1945,7 +1945,7 @@ creature "Gelatinous Cube"
 
 creature "Giant Black Rat"
 {
-        level: 16;      hd: 3d4;        letter: "r";      exp: 3;
+        level: 16;      hd: 3d4;        letter: 'r';      exp: 3;
         speed: 1;       ac: 16;         radius: 8;      sleep: 20;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -1958,7 +1958,7 @@ creature "Giant Black Rat"
 
 creature "Giant Green Dragon Fly"
 {
-        level: 16;      hd: 5d8;        letter: "F";      exp: 58;
+        level: 16;      hd: 5d8;        letter: 'F';      exp: 58;
         speed: 1;       ac: 20;         radius: 20;     sleep: 50;
      treasure: none;
       defense: animal, frost, fire;
@@ -1971,7 +1971,7 @@ creature "Giant Green Dragon Fly"
 
 creature "Fire Giant"
 {
-        level: 16;      hd: 20d8;       letter: "P";      exp: 62;
+        level: 16;      hd: 20d8;       letter: 'P';      exp: 62;
         speed: 1;       ac: 40;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: evil, frost, infra;
@@ -1983,7 +1983,7 @@ creature "Fire Giant"
 
 creature "Green Dragon Bat"
 {
-        level: 16;      hd: 2d7;        letter: "b";      exp: 44;
+        level: 16;      hd: 2d7;        letter: 'b';      exp: 44;
         speed: 3;       ac: 22;         radius: 12;     sleep: 50;
      treasure: none;
       defense: animal, frost, light, infra;
@@ -1996,7 +1996,7 @@ creature "Green Dragon Bat"
 
 creature "Quasit"
 {
-        level: 16;      hd: 5d8;        letter: "q";      exp: 48;
+        level: 16;      hd: 5d8;        letter: 'q';      exp: 48;
         speed: 1;       ac: 30;         radius: 20;     sleep: 20;
      treasure: carry_small_obj, carry_obj, has_1d2_obj;
       defense: evil, no_sleep;
@@ -2011,7 +2011,7 @@ creature "Quasit"
 
 creature "Troll"
 {
-        level: 17;      hd: 17d8;       letter: "T";      exp: 64;
+        level: 17;      hd: 17d8;       letter: 'T';      exp: 64;
         speed: 1;       ac: 40;         radius: 20;     sleep: 40;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, fire, infra;
@@ -2025,7 +2025,7 @@ creature "Troll"
 
 creature "Water Spirit"
 {
-        level: 17;      hd: 8d8;        letter: "E";      exp: 58;
+        level: 17;      hd: 8d8;        letter: 'E';      exp: 58;
         speed: 2;       ac: 28;         radius: 12;     sleep: 40;
      treasure: none;
       defense: fire, no_sleep;
@@ -2037,7 +2037,7 @@ creature "Water Spirit"
 
 creature "Giant Brown Scorpion"
 {
-        level: 17;      hd: 11d8;       letter: "S";      exp: 62;
+        level: 17;      hd: 11d8;       letter: 'S';      exp: 62;
         speed: 1;       ac: 44;         radius: 12;     sleep: 20;
      treasure: none;
       defense: animal;
@@ -2050,7 +2050,7 @@ creature "Giant Brown Scorpion"
 
 creature "Earth Spirit"
 {
-        level: 17;      hd: 13d8;       letter: "E";      exp: 64;
+        level: 17;      hd: 13d8;       letter: 'E';      exp: 64;
         speed: 1;       ac: 40;         radius: 10;     sleep: 50;
      treasure: none;
       defense: stone, no_sleep;
@@ -2063,7 +2063,7 @@ creature "Earth Spirit"
 
 creature "Fire Spirit"
 {
-        level: 18;      hd: 10d8;       letter: "E";      exp: 66;
+        level: 18;      hd: 10d8;       letter: 'E';      exp: 66;
         speed: 2;       ac: 30;         radius: 16;     sleep: 20;
      treasure: none;
       defense: frost, no_sleep, infra;
@@ -2075,7 +2075,7 @@ creature "Fire Spirit"
 
 creature "Uruk-Hai Orc"
 {
-        level: 18;      hd: 14d8;       letter: "o";      exp: 68;
+        level: 18;      hd: 14d8;       letter: 'o';      exp: 68;
         speed: 1;       ac: 42;         radius: 20;     sleep: 20;
      treasure: carry_obj, carry_gold, has_random_90;
       defense: evil, frost, fire, infra;
@@ -2087,7 +2087,7 @@ creature "Uruk-Hai Orc"
 
 creature "Stone Giant"
 {
-        level: 18;      hd: 22d8;       letter: "P";      exp: 80;
+        level: 18;      hd: 22d8;       letter: 'P';      exp: 80;
         speed: 1;       ac: 40;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: evil, stone, infra;
@@ -2099,7 +2099,7 @@ creature "Stone Giant"
 
 creature "Stone Golem"
 {
-        level: 19;      hd: 28d8;       letter: "g";      exp: 100;
+        level: 19;      hd: 28d8;       letter: 'g';      exp: 100;
         speed: 0;       ac: 75;         radius: 12;     sleep: 10;
      treasure: none;
       defense: stone, no_sleep;
@@ -2112,7 +2112,7 @@ creature "Stone Golem"
 
 creature "Grey Ooze"
 {
-        level: 19;      hd: 6d8;        letter: "O";      exp: 40;
+        level: 19;      hd: 6d8;        letter: 'O';      exp: 40;
         speed: 1;       ac: 10;         radius: 15;     sleep: 1;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
       defense: fire, acid, no_sleep;
@@ -2124,7 +2124,7 @@ creature "Grey Ooze"
 
 creature "Disenchanter Ooze"
 {
-        level: 19;      hd: 6d8;        letter: "O";      exp: 50;
+        level: 19;      hd: 6d8;        letter: 'O';      exp: 50;
         speed: 1;       ac: 15;         radius: 15;     sleep: 1;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
       defense: frost, fire, acid, no_sleep;
@@ -2136,7 +2136,7 @@ creature "Disenchanter Ooze"
 
 creature "Giant Spotted Rat"
 {
-        level: 19;      hd: 4d3;        letter: "r";      exp: 3;
+        level: 19;      hd: 4d3;        letter: 'r';      exp: 3;
         speed: 1;       ac: 20;         radius: 8;      sleep: 20;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -2149,7 +2149,7 @@ creature "Giant Spotted Rat"
 
 creature "Mummified Kobold"
 {
-        level: 19;      hd: 13d8;       letter: "M";      exp: 46;
+        level: 19;      hd: 13d8;       letter: 'M';      exp: 46;
         speed: 1;       ac: 24;         radius: 20;     sleep: 75;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_90;
       defense: evil, undead, fire, no_sleep;
@@ -2162,7 +2162,7 @@ creature "Mummified Kobold"
 
 creature "Killer Black Beetle"
 {
-        level: 19;      hd: 18d8;       letter: "K";      exp: 75;
+        level: 19;      hd: 18d8;       letter: 'K';      exp: 75;
         speed: 1;       ac: 46;         radius: 12;     sleep: 30;
      treasure: none;
       defense: animal;
@@ -2174,7 +2174,7 @@ creature "Killer Black Beetle"
 
 creature "Red Mold"
 {
-        level: 19;      hd: 17d8;       letter: "m";      exp: 64;
+        level: 19;      hd: 17d8;       letter: 'm';      exp: 64;
         speed: 1;       ac: 16;         radius: 2;      sleep: 70;
      treasure: none;
       defense: frost, acid, no_sleep, infra;
@@ -2186,7 +2186,7 @@ creature "Red Mold"
 
 creature "Quylthulg"
 {
-        level: 20;      hd: 4d8;        letter: "Q";      exp: 200;
+        level: 20;      hd: 4d8;        letter: 'Q';      exp: 200;
         speed: 1;       ac: 1;          radius: 10;     sleep: 0;
      treasure: none;
       defense: no_sleep, max_hp;
@@ -2198,7 +2198,7 @@ creature "Quylthulg"
 
 creature "Giant Red Bat"
 {
-        level: 20;      hd: 5d8;        letter: "b";      exp: 40;
+        level: 20;      hd: 5d8;        letter: 'b';      exp: 40;
         speed: 2;       ac: 24;         radius: 12;     sleep: 20;
      treasure: none;
       defense: animal, fire, poison, light;
@@ -2213,7 +2213,7 @@ creature "Giant Red Bat"
 
 creature "Giant Black Dragon Fly"
 {
-        level: 20;      hd: 4d8;        letter: "F";      exp: 58;
+        level: 20;      hd: 4d8;        letter: 'F';      exp: 58;
         speed: 1;       ac: 22;         radius: 20;     sleep: 50;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -2226,7 +2226,7 @@ creature "Giant Black Dragon Fly"
 
 creature "Cloud Giant"
 {
-        level: 20;      hd: 24d8;       letter: "P";      exp: 125;
+        level: 20;      hd: 24d8;       letter: 'P';      exp: 125;
         speed: 1;       ac: 44;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60;
       defense: evil, frost, fire, infra;
@@ -2238,7 +2238,7 @@ creature "Cloud Giant"
 
 creature "Black Dragon Bat"
 {
-        level: 21;      hd: 2d8;        letter: "b";      exp: 50;
+        level: 21;      hd: 2d8;        letter: 'b';      exp: 50;
         speed: 3;       ac: 24;         radius: 12;     sleep: 50;
      treasure: none;
       defense: animal, frost, poison, light;
@@ -2252,7 +2252,7 @@ creature "Black Dragon Bat"
 
 creature "Blue Dragon Bat"
 {
-        level: 21;      hd: 3d6;        letter: "b";      exp: 54;
+        level: 21;      hd: 3d6;        letter: 'b';      exp: 54;
         speed: 3;       ac: 26;         radius: 12;     sleep: 50;
      treasure: none;
       defense: animal, frost, poison, infra;
@@ -2265,7 +2265,7 @@ creature "Blue Dragon Bat"
 
 creature "Mummified Orc"
 {
-        level: 21;      hd: 14d8;       letter: "M";      exp: 56;
+        level: 21;      hd: 14d8;       letter: 'M';      exp: 56;
         speed: 1;       ac: 28;         radius: 20;     sleep: 75;
      treasure: carry_obj, carry_gold, has_random_90;
       defense: evil, undead, fire, no_sleep;
@@ -2278,7 +2278,7 @@ creature "Mummified Orc"
 
 creature "Killer Boring Beetle"
 {
-        level: 21;      hd: 18d8;       letter: "K";      exp: 70;
+        level: 21;      hd: 18d8;       letter: 'K';      exp: 70;
         speed: 1;       ac: 48;         radius: 12;     sleep: 30;
      treasure: none;
       defense: animal;
@@ -2290,7 +2290,7 @@ creature "Killer Boring Beetle"
 
 creature "Killer Stag Beetle"
 {
-        level: 22;      hd: 20d8;       letter: "K";      exp: 80;
+        level: 22;      hd: 20d8;       letter: 'K';      exp: 80;
         speed: 1;       ac: 50;         radius: 12;     sleep: 30;
      treasure: none;
       defense: animal;
@@ -2303,7 +2303,7 @@ creature "Killer Stag Beetle"
 
 creature "Black Mold"
 {
-        level: 22;      hd: 15d8;       letter: "m";      exp: 68;
+        level: 22;      hd: 15d8;       letter: 'm';      exp: 68;
         speed: 1;       ac: 18;         radius: 2;      sleep: 50;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -2315,7 +2315,7 @@ creature "Black Mold"
 
 creature "Iron Golem"
 {
-        level: 22;      hd: 80d8;       letter: "g";      exp: 160;
+        level: 22;      hd: 80d8;       letter: 'g';      exp: 160;
         speed: -1;      ac: 99;         radius: 12;     sleep: 10;
      treasure: none;
       defense: acid, no_sleep;
@@ -2328,7 +2328,7 @@ creature "Iron Golem"
 
 creature "Giant Yellow Scorpion"
 {
-        level: 22;      hd: 12d8;       letter: "S";      exp: 60;
+        level: 22;      hd: 12d8;       letter: 'S';      exp: 60;
         speed: 1;       ac: 38;         radius: 12;     sleep: 20;
      treasure: none;
       defense: animal;
@@ -2341,7 +2341,7 @@ creature "Giant Yellow Scorpion"
 
 creature "Green Ooze"
 {
-        level: 22;      hd: 4d8;        letter: "O";      exp: 6;
+        level: 22;      hd: 4d8;        letter: 'O';      exp: 6;
         speed: 0;       ac: 5;          radius: 15;     sleep: 1;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
       defense: frost, fire, no_sleep;
@@ -2353,7 +2353,7 @@ creature "Green Ooze"
 
 creature "Black Ooze"
 {
-        level: 23;      hd: 6d8;        letter: "O";      exp: 7;
+        level: 23;      hd: 6d8;        letter: 'O';      exp: 7;
         speed: -1;      ac: 6;          radius: 10;     sleep: 1;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
       defense: frost, fire, no_sleep;
@@ -2365,7 +2365,7 @@ creature "Black Ooze"
 
 creature "Warrior"
 {
-        level: 23;      hd: 15d8;       letter: "p";      exp: 60;
+        level: 23;      hd: 15d8;       letter: 'p';      exp: 60;
         speed: 1;       ac: 40;         radius: 20;     sleep: 40;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: frost, fire, infra;
@@ -2377,7 +2377,7 @@ creature "Warrior"
 
 creature "Red Dragon Bat"
 {
-        level: 23;      hd: 3d8;        letter: "b";      exp: 60;
+        level: 23;      hd: 3d8;        letter: 'b';      exp: 60;
         speed: 3;       ac: 28;         radius: 12;     sleep: 50;
      treasure: none;
       defense: animal, frost, poison, light;
@@ -2391,7 +2391,7 @@ creature "Red Dragon Bat"
 
 creature "Killer Blue Beetle"
 {
-        level: 23;      hd: 20d8;       letter: "K";      exp: 85;
+        level: 23;      hd: 20d8;       letter: 'K';      exp: 85;
         speed: 1;       ac: 50;         radius: 14;     sleep: 30;
      treasure: none;
       defense: animal;
@@ -2403,7 +2403,7 @@ creature "Killer Blue Beetle"
 
 creature "Giant Silver Ant"
 {
-        level: 23;      hd: 6d8;        letter: "a";      exp: 45;
+        level: 23;      hd: 6d8;        letter: 'a';      exp: 45;
         speed: 1;       ac: 38;         radius: 10;     sleep: 60;
      treasure: none;
       defense: animal;
@@ -2415,7 +2415,7 @@ creature "Giant Silver Ant"
 
 creature "Crimson Mold"
 {
-        level: 23;      hd: 16d8;       letter: "m";      exp: 65;
+        level: 23;      hd: 16d8;       letter: 'm';      exp: 65;
         speed: 1;       ac: 18;         radius: 2;      sleep: 50;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -2428,7 +2428,7 @@ creature "Crimson Mold"
 
 creature "Forest Wight"
 {
-        level: 24;      hd: 12d8;       letter: "W";      exp: 140;
+        level: 24;      hd: 12d8;       letter: 'W';      exp: 140;
         speed: 1;       ac: 30;         radius: 20;     sleep: 30;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, undead, fire, light;
@@ -2443,7 +2443,7 @@ creature "Forest Wight"
 
 creature "Berzerker"
 {
-        level: 24;      hd: 15d8;       letter: "p";      exp: 65;
+        level: 24;      hd: 15d8;       letter: 'p';      exp: 65;
         speed: 1;       ac: 20;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: frost, fire, infra;
@@ -2456,7 +2456,7 @@ creature "Berzerker"
 
 creature "Mummified Human"
 {
-        level: 24;      hd: 17d8;       letter: "M";      exp: 70;
+        level: 24;      hd: 17d8;       letter: 'M';      exp: 70;
         speed: 1;       ac: 34;         radius: 20;     sleep: 60;
      treasure: carry_obj, carry_gold, has_random_90;
       defense: evil, undead, fire, no_sleep;
@@ -2469,7 +2469,7 @@ creature "Mummified Human"
 
 creature "Banshee"
 {
-        level: 24;      hd: 6d8;        letter: "G";      exp: 60;
+        level: 24;      hd: 6d8;        letter: 'G';      exp: 60;
         speed: 2;       ac: 24;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, undead, light, no_sleep;
@@ -2482,7 +2482,7 @@ creature "Banshee"
 
 creature "Giant Troll"
 {
-        level: 25;      hd: 19d8;       letter: "T";      exp: 85;
+        level: 25;      hd: 19d8;       letter: 'T';      exp: 85;
         speed: 1;       ac: 40;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, fire, infra;
@@ -2496,7 +2496,7 @@ creature "Giant Troll"
 
 creature "Giant Brown Tick"
 {
-        level: 25;      hd: 18d8;       letter: "t";      exp: 70;
+        level: 25;      hd: 18d8;       letter: 't';      exp: 70;
         speed: 0;       ac: 50;         radius: 12;     sleep: 20;
      treasure: none;
       defense: animal, fire;
@@ -2509,7 +2509,7 @@ creature "Giant Brown Tick"
 
 creature "Killer Red Beetle"
 {
-        level: 25;      hd: 20d8;       letter: "K";      exp: 85;
+        level: 25;      hd: 20d8;       letter: 'K';      exp: 85;
         speed: 1;       ac: 50;         radius: 14;     sleep: 30;
      treasure: none;
       defense: animal;
@@ -2521,7 +2521,7 @@ creature "Killer Red Beetle"
 
 creature "Wooden Mold"
 {
-        level: 25;      hd: 25d8;       letter: "m";      exp: 100;
+        level: 25;      hd: 25d8;       letter: 'm';      exp: 100;
         speed: 1;       ac: 50;         radius: 2;      sleep: 50;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -2533,7 +2533,7 @@ creature "Wooden Mold"
 
 creature "Giant Blue Dragon Fly"
 {
-        level: 25;      hd: 6d8;        letter: "F";      exp: 75;
+        level: 25;      hd: 6d8;        letter: 'F';      exp: 75;
         speed: 1;       ac: 24;         radius: 20;     sleep: 50;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -2546,7 +2546,7 @@ creature "Giant Blue Dragon Fly"
 
 creature "Giant Grey Ant Lion"
 {
-        level: 26;      hd: 19d8;       letter: "A";      exp: 90;
+        level: 26;      hd: 19d8;       letter: 'A';      exp: 90;
         speed: 1;       ac: 40;         radius: 10;     sleep: 40;
      treasure: none;
       defense: animal, frost, fire;
@@ -2558,7 +2558,7 @@ creature "Giant Grey Ant Lion"
 
 creature "Disenchanter Bat"
 {
-        level: 26;      hd: 4d8;        letter: "b";      exp: 75;
+        level: 26;      hd: 4d8;        letter: 'b';      exp: 75;
         speed: 3;       ac: 24;         radius: 14;     sleep: 1;
      treasure: none;
       defense: animal, fire, poison, light;
@@ -2571,7 +2571,7 @@ creature "Disenchanter Bat"
 
 creature "Giant Fire Tick"
 {
-        level: 26;      hd: 16d8;       letter: "t";      exp: 90;
+        level: 26;      hd: 16d8;       letter: 't';      exp: 90;
         speed: 1;       ac: 54;         radius: 14;     sleep: 20;
      treasure: none;
       defense: animal, frost, infra;
@@ -2583,7 +2583,7 @@ creature "Giant Fire Tick"
 
 creature "White Wraith"
 {
-        level: 26;      hd: 15d8;       letter: "W";      exp: 165;
+        level: 26;      hd: 15d8;       letter: 'W';      exp: 165;
         speed: 1;       ac: 40;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, undead, fire, light;
@@ -2598,7 +2598,7 @@ creature "White Wraith"
 
 creature "Giant Black Scorpion"
 {
-        level: 26;      hd: 13d8;       letter: "S";      exp: 85;
+        level: 26;      hd: 13d8;       letter: 'S';      exp: 85;
         speed: 1;       ac: 50;         radius: 12;     sleep: 20;
      treasure: none;
       defense: animal;
@@ -2611,7 +2611,7 @@ creature "Giant Black Scorpion"
 
 creature "Clear Ooze"
 {
-        level: 26;      hd: 4d8;        letter: "O";      exp: 12;
+        level: 26;      hd: 4d8;        letter: 'O';      exp: 12;
         speed: 1;       ac: 14;         radius: 10;     sleep: 1;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
       defense: frost, fire, acid, no_sleep;
@@ -2623,7 +2623,7 @@ creature "Clear Ooze"
 
 creature "Killer Fire Beetle"
 {
-        level: 27;      hd: 13d8;       letter: "K";      exp: 95;
+        level: 27;      hd: 13d8;       letter: 'K';      exp: 95;
         speed: 1;       ac: 45;         radius: 14;     sleep: 30;
      treasure: none;
       defense: animal, frost, infra;
@@ -2636,7 +2636,7 @@ creature "Killer Fire Beetle"
 
 creature "Vampire"
 {
-        level: 27;      hd: 20d8;       letter: "V";      exp: 175;
+        level: 27;      hd: 20d8;       letter: 'V';      exp: 175;
         speed: 1;       ac: 45;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_1d2_obj;
       defense: evil, undead, fire, light;
@@ -2651,7 +2651,7 @@ creature "Vampire"
 
 creature "Giant Red Dragon Fly"
 {
-        level: 27;      hd: 7d8;        letter: "F";      exp: 75;
+        level: 27;      hd: 7d8;        letter: 'F';      exp: 75;
         speed: 1;       ac: 24;         radius: 20;     sleep: 50;
      treasure: none;
       defense: animal, frost, poison, infra;
@@ -2664,7 +2664,7 @@ creature "Giant Red Dragon Fly"
 
 creature "Shimmering Mold"
 {
-        level: 27;      hd: 32d8;       letter: "m";      exp: 180;
+        level: 27;      hd: 32d8;       letter: 'm';      exp: 180;
         speed: 1;       ac: 24;         radius: 2;      sleep: 50;
      treasure: none;
       defense: fire, acid, no_sleep;
@@ -2676,7 +2676,7 @@ creature "Shimmering Mold"
 
 creature "Black Knight"
 {
-        level: 28;      hd: 25d8;       letter: "p";      exp: 140;
+        level: 28;      hd: 25d8;       letter: 'p';      exp: 140;
         speed: 1;       ac: 60;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: evil, frost, fire, infra;
@@ -2688,7 +2688,7 @@ creature "Black Knight"
 
 creature "Mage"
 {
-        level: 28;      hd: 10d8;       letter: "p";      exp: 150;
+        level: 28;      hd: 10d8;       letter: 'p';      exp: 150;
         speed: 1;       ac: 30;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: frost, fire, infra;
@@ -2701,7 +2701,7 @@ creature "Mage"
 
 creature "Ice Troll"
 {
-        level: 28;      hd: 22d8;       letter: "T";      exp: 160;
+        level: 28;      hd: 22d8;       letter: 'T';      exp: 160;
         speed: 1;       ac: 46;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, fire;
@@ -2715,7 +2715,7 @@ creature "Ice Troll"
 
 creature "Giant Purple Worm"
 {
-        level: 29;      hd: 65d8;       letter: "w";      exp: 400;
+        level: 29;      hd: 65d8;       letter: 'w';      exp: 400;
         speed: 1;       ac: 65;         radius: 14;     sleep: 30;
      treasure: none;
       defense: animal, frost, fire, infra;
@@ -2729,7 +2729,7 @@ creature "Giant Purple Worm"
 
 creature "Young Blue Dragon"
 {
-        level: 29;      hd: 33d8;       letter: "d";      exp: 300;
+        level: 29;      hd: 33d8;       letter: 'd';      exp: 300;
         speed: 1;       ac: 50;         radius: 20;     sleep: 70;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj;
@@ -2745,7 +2745,7 @@ creature "Young Blue Dragon"
 
 creature "Young White Dragon"
 {
-        level: 29;      hd: 32d8;       letter: "d";      exp: 275;
+        level: 29;      hd: 32d8;       letter: 'd';      exp: 275;
         speed: 1;       ac: 50;         radius: 20;     sleep: 70;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj;
@@ -2761,7 +2761,7 @@ creature "Young White Dragon"
 
 creature "Young Green Dragon"
 {
-        level: 29;      hd: 32d8;       letter: "d";      exp: 290;
+        level: 29;      hd: 32d8;       letter: 'd';      exp: 290;
         speed: 1;       ac: 50;         radius: 20;     sleep: 70;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj;
@@ -2777,7 +2777,7 @@ creature "Young Green Dragon"
 
 creature "Giant Fire Bat"
 {
-        level: 29;      hd: 5d8;        letter: "b";      exp: 85;
+        level: 29;      hd: 5d8;        letter: 'b';      exp: 85;
         speed: 2;       ac: 30;         radius: 14;     sleep: 10;
      treasure: none;
       defense: animal, frost, poison, light;
@@ -2792,7 +2792,7 @@ creature "Giant Fire Bat"
 
 creature "Giant Glowing Rat"
 {
-        level: 29;      hd: 3d3;        letter: "r";      exp: 4;
+        level: 29;      hd: 3d3;        letter: 'r';      exp: 4;
         speed: 1;       ac: 24;         radius: 8;      sleep: 20;
      treasure: none;
       defense: animal, frost, fire, poison;
@@ -2805,7 +2805,7 @@ creature "Giant Glowing Rat"
 
 creature "Skeleton Troll"
 {
-        level: 30;      hd: 14d8;       letter: "s";      exp: 225;
+        level: 30;      hd: 14d8;       letter: 's';      exp: 225;
         speed: 1;       ac: 55;         radius: 20;     sleep: 20;
      treasure: none;
       defense: evil, undead, no_sleep, max_hp;
@@ -2819,7 +2819,7 @@ creature "Skeleton Troll"
 
 creature "Giant Lightning Bat"
 {
-        level: 30;      hd: 8d8;        letter: "b";      exp: 80;
+        level: 30;      hd: 8d8;        letter: 'b';      exp: 80;
         speed: 2;       ac: 34;         radius: 15;     sleep: 10;
      treasure: none;
       defense: animal, poison, infra;
@@ -2833,7 +2833,7 @@ creature "Giant Lightning Bat"
 
 creature "Giant Static Ant"
 {
-        level: 30;      hd: 8d8;        letter: "a";      exp: 80;
+        level: 30;      hd: 8d8;        letter: 'a';      exp: 80;
         speed: 1;       ac: 40;         radius: 10;     sleep: 60;
      treasure: none;
       defense: animal;
@@ -2845,7 +2845,7 @@ creature "Giant Static Ant"
 
 creature "Grave Wight"
 {
-        level: 30;      hd: 12d8;       letter: "W";      exp: 325;
+        level: 30;      hd: 12d8;       letter: 'W';      exp: 325;
         speed: 1;       ac: 35;         radius: 20;     sleep: 30;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, undead, fire, light;
@@ -2860,7 +2860,7 @@ creature "Grave Wight"
 
 creature "Killer Slicer Beetle"
 {
-        level: 30;      hd: 22d8;       letter: "K";      exp: 200;
+        level: 30;      hd: 22d8;       letter: 'K';      exp: 200;
         speed: 1;       ac: 55;         radius: 14;     sleep: 30;
      treasure: none;
       defense: animal;
@@ -2872,7 +2872,7 @@ creature "Killer Slicer Beetle"
 
 creature "Giant White Ant Lion"
 {
-        level: 30;      hd: 20d8;       letter: "A";      exp: 175;
+        level: 30;      hd: 20d8;       letter: 'A';      exp: 175;
         speed: 1;       ac: 45;         radius: 12;     sleep: 40;
      treasure: none;
       defense: animal, fire;
@@ -2884,7 +2884,7 @@ creature "Giant White Ant Lion"
 
 creature "Ghost"
 {
-        level: 31;      hd: 13d8;       letter: "G";      exp: 350;
+        level: 31;      hd: 13d8;       letter: 'G';      exp: 350;
         speed: 2;       ac: 30;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_1d2_obj;
       defense: evil, undead, light, no_sleep;
@@ -2899,7 +2899,7 @@ creature "Ghost"
 
 creature "Giant Black Ant Lion"
 {
-        level: 31;      hd: 23d8;       letter: "A";      exp: 170;
+        level: 31;      hd: 23d8;       letter: 'A';      exp: 170;
         speed: 1;       ac: 45;         radius: 14;     sleep: 40;
      treasure: none;
       defense: animal, frost, fire;
@@ -2912,7 +2912,7 @@ creature "Giant Black Ant Lion"
 
 creature "Death Watch Beetle"
 {
-        level: 31;      hd: 25d8;       letter: "K";      exp: 190;
+        level: 31;      hd: 25d8;       letter: 'K';      exp: 190;
         speed: 1;       ac: 60;         radius: 16;     sleep: 30;
      treasure: none;
       defense: animal;
@@ -2925,7 +2925,7 @@ creature "Death Watch Beetle"
 
 creature "Ogre Mage"
 {
-        level: 31;      hd: 14d8;       letter: "o";      exp: 250;
+        level: 31;      hd: 14d8;       letter: 'o';      exp: 250;
         speed: 1;       ac: 42;         radius: 20;     sleep: 30;
      treasure: carry_obj, carry_gold, has_random_90;
       defense: evil, frost, fire, infra;
@@ -2939,7 +2939,7 @@ creature "Ogre Mage"
 
 creature "Two-Headed Troll"
 {
-        level: 32;      hd: 14d8;       letter: "T";      exp: 275;
+        level: 32;      hd: 14d8;       letter: 'T';      exp: 275;
         speed: 1;       ac: 48;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, fire, infra, max_hp;
@@ -2954,7 +2954,7 @@ creature "Two-Headed Troll"
 
 creature "Invisible Stalker"
 {
-        level: 32;      hd: 19d8;       letter: "E";      exp: 200;
+        level: 32;      hd: 19d8;       letter: 'E';      exp: 200;
         speed: 3;       ac: 46;         radius: 20;     sleep: 20;
      treasure: none;
       defense: no_sleep;
@@ -2966,7 +2966,7 @@ creature "Invisible Stalker"
 
 creature "Giant Hunter Ant"
 {
-        level: 32;      hd: 12d8;       letter: "a";      exp: 150;
+        level: 32;      hd: 12d8;       letter: 'a';      exp: 150;
         speed: 1;       ac: 40;         radius: 16;     sleep: 1;
      treasure: none;
       defense: animal;
@@ -2978,7 +2978,7 @@ creature "Giant Hunter Ant"
 
 creature "Ninja"
 {
-        level: 32;      hd: 15d8;       letter: "p";      exp: 300;
+        level: 32;      hd: 15d8;       letter: 'p';      exp: 300;
         speed: 1;       ac: 65;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: evil, frost, fire, infra;
@@ -2992,7 +2992,7 @@ creature "Ninja"
 
 creature "Barrow Wight"
 {
-        level: 33;      hd: 13d8;       letter: "W";      exp: 375;
+        level: 33;      hd: 13d8;       letter: 'W';      exp: 375;
         speed: 1;       ac: 40;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, undead, fire, light;
@@ -3007,7 +3007,7 @@ creature "Barrow Wight"
 
 creature "Skeleton 2-Headed Troll"
 {
-        level: 33;      hd: 20d8;       letter: "s";      exp: 325;
+        level: 33;      hd: 20d8;       letter: 's';      exp: 325;
         speed: 1;       ac: 48;         radius: 20;     sleep: 20;
      treasure: none;
       defense: evil, undead, no_sleep, max_hp;
@@ -3022,7 +3022,7 @@ creature "Skeleton 2-Headed Troll"
 
 creature "Water Elemental"
 {
-        level: 33;      hd: 25d8;       letter: "E";      exp: 325;
+        level: 33;      hd: 25d8;       letter: 'E';      exp: 325;
         speed: 1;       ac: 36;         radius: 12;     sleep: 50;
      treasure: none;
       defense: fire, no_sleep;
@@ -3035,7 +3035,7 @@ creature "Water Elemental"
 
 creature "Fire Elemental"
 {
-        level: 33;      hd: 25d8;       letter: "E";      exp: 350;
+        level: 33;      hd: 25d8;       letter: 'E';      exp: 350;
         speed: 0;       ac: 40;         radius: 16;     sleep: 70;
      treasure: none;
       defense: frost, no_sleep, infra;
@@ -3047,7 +3047,7 @@ creature "Fire Elemental"
 
 creature "Lich"
 {
-        level: 34;      hd: 25d8;       letter: "L";      exp: 750;
+        level: 34;      hd: 25d8;       letter: 'L';      exp: 750;
         speed: 1;       ac: 50;         radius: 20;     sleep: 60;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj;
@@ -3066,7 +3066,7 @@ creature "Lich"
 
 creature "Master Vampire"
 {
-        level: 34;      hd: 23d8;       letter: "V";      exp: 700;
+        level: 34;      hd: 23d8;       letter: 'V';      exp: 700;
         speed: 1;       ac: 55;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_1d2_obj;
       defense: evil, undead, fire, light;
@@ -3081,7 +3081,7 @@ creature "Master Vampire"
 
 creature "Spirit Troll"
 {
-        level: 34;      hd: 15d8;       letter: "G";      exp: 425;
+        level: 34;      hd: 15d8;       letter: 'G';      exp: 425;
         speed: 1;       ac: 40;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_1d2_obj;
       defense: evil, undead, light, no_sleep;
@@ -3097,7 +3097,7 @@ creature "Spirit Troll"
 
 creature "Giant Red Scorpion"
 {
-        level: 34;      hd: 18d8;       letter: "S";      exp: 275;
+        level: 34;      hd: 18d8;       letter: 'S';      exp: 275;
         speed: 2;       ac: 50;         radius: 12;     sleep: 40;
      treasure: none;
       defense: animal;
@@ -3110,7 +3110,7 @@ creature "Giant Red Scorpion"
 
 creature "Earth Elemental"
 {
-        level: 34;      hd: 30d8;       letter: "E";      exp: 375;
+        level: 34;      hd: 30d8;       letter: 'E';      exp: 375;
         speed: 0;       ac: 60;         radius: 10;     sleep: 90;
      treasure: none;
       defense: stone, no_sleep;
@@ -3123,7 +3123,7 @@ creature "Earth Elemental"
 
 creature "Young Black Dragon"
 {
-        level: 35;      hd: 32d8;       letter: "d";      exp: 600;
+        level: 35;      hd: 32d8;       letter: 'd';      exp: 600;
         speed: 1;       ac: 55;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj;
@@ -3139,7 +3139,7 @@ creature "Young Black Dragon"
 
 creature "Young Red Dragon"
 {
-        level: 35;      hd: 36d8;       letter: "d";      exp: 650;
+        level: 35;      hd: 36d8;       letter: 'd';      exp: 650;
         speed: 1;       ac: 60;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj;
@@ -3156,7 +3156,7 @@ creature "Young Red Dragon"
 
 creature "Necromancer"
 {
-        level: 35;      hd: 17d8;       letter: "p";      exp: 600;
+        level: 35;      hd: 17d8;       letter: 'p';      exp: 600;
         speed: 1;       ac: 40;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_1d2_obj;
       defense: frost, fire, infra, max_hp;
@@ -3170,7 +3170,7 @@ creature "Necromancer"
 
 creature "Mummified Troll"
 {
-        level: 35;      hd: 18d8;       letter: "M";      exp: 400;
+        level: 35;      hd: 18d8;       letter: 'M';      exp: 400;
         speed: 1;       ac: 38;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, undead, fire, no_sleep;
@@ -3184,7 +3184,7 @@ creature "Mummified Troll"
 
 creature "Giant Red Ant Lion"
 {
-        level: 35;      hd: 23d8;       letter: "A";      exp: 350;
+        level: 35;      hd: 23d8;       letter: 'A';      exp: 350;
         speed: 1;       ac: 48;         radius: 14;     sleep: 40;
      treasure: none;
       defense: animal, frost, infra;
@@ -3196,7 +3196,7 @@ creature "Giant Red Ant Lion"
 
 creature "Mature White Dragon"
 {
-        level: 35;      hd: 48d8;       letter: "d";      exp: 1000;
+        level: 35;      hd: 48d8;       letter: 'd';      exp: 1000;
         speed: 1;       ac: 65;         radius: 20;     sleep: 70;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_2d2_obj;
@@ -3212,7 +3212,7 @@ creature "Mature White Dragon"
 
 creature "Xorn"
 {
-        level: 36;      hd: 20d8;       letter: "X";      exp: 650;
+        level: 36;      hd: 20d8;       letter: 'X';      exp: 650;
         speed: 1;       ac: 80;         radius: 20;     sleep: 10;
      treasure: none;
       defense: stone, max_hp;
@@ -3226,7 +3226,7 @@ creature "Xorn"
 
 creature "Giant Mottled Ant Lion"
 {
-        level: 36;      hd: 24d8;       letter: "A";      exp: 350;
+        level: 36;      hd: 24d8;       letter: 'A';      exp: 350;
         speed: 2;       ac: 50;         radius: 14;     sleep: 40;
      treasure: none;
       defense: animal, frost, fire;
@@ -3238,7 +3238,7 @@ creature "Giant Mottled Ant Lion"
 
 creature "Grey Wraith"
 {
-        level: 36;      hd: 23d8;       letter: "W";      exp: 700;
+        level: 36;      hd: 23d8;       letter: 'W';      exp: 700;
         speed: 1;       ac: 50;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
       defense: evil, undead, fire, light;
@@ -3253,7 +3253,7 @@ creature "Grey Wraith"
 
 creature "Young Multi-Hued Dragon"
 {
-        level: 36;      hd: 40d8;       letter: "d";      exp: 1250;
+        level: 36;      hd: 40d8;       letter: 'd';      exp: 1250;
         speed: 1;       ac: 55;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_4d2_obj;
@@ -3270,7 +3270,7 @@ creature "Young Multi-Hued Dragon"
 
 creature "Mature Blue Dragon"
 {
-        level: 36;      hd: 48d8;       letter: "d";      exp: 1200;
+        level: 36;      hd: 48d8;       letter: 'd';      exp: 1200;
         speed: 1;       ac: 75;         radius: 20;     sleep: 70;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_2d2_obj;
@@ -3286,7 +3286,7 @@ creature "Mature Blue Dragon"
 
 creature "Mature Green Dragon"
 {
-        level: 36;      hd: 48d8;       letter: "d";      exp: 1100;
+        level: 36;      hd: 48d8;       letter: 'd';      exp: 1100;
         speed: 1;       ac: 70;         radius: 20;     sleep: 70;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_2d2_obj;
@@ -3302,7 +3302,7 @@ creature "Mature Green Dragon"
 
 creature "Iridescent Beetle"
 {
-        level: 37;      hd: 32d8;       letter: "K";      exp: 850;
+        level: 37;      hd: 32d8;       letter: 'K';      exp: 850;
         speed: 1;       ac: 60;         radius: 16;     sleep: 30;
      treasure: none;
       defense: animal;
@@ -3316,7 +3316,7 @@ creature "Iridescent Beetle"
 
 creature "King Vampire"
 {
-        level: 37;      hd: 38d8;       letter: "V";      exp: 1000;
+        level: 37;      hd: 38d8;       letter: 'V';      exp: 1000;
         speed: 1;       ac: 65;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_1d2_obj;
       defense: evil, undead, fire, light;
@@ -3331,7 +3331,7 @@ creature "King Vampire"
 
 creature "King Lich"
 {
-        level: 37;      hd: 52d8;       letter: "L";      exp: 1400;
+        level: 37;      hd: 52d8;       letter: 'L';      exp: 1400;
         speed: 1;       ac: 65;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj;
@@ -3350,7 +3350,7 @@ creature "King Lich"
 
 creature "Mature Red Dragon"
 {
-        level: 37;      hd: 60d8;       letter: "d";      exp: 1400;
+        level: 37;      hd: 60d8;       letter: 'd';      exp: 1400;
         speed: 1;       ac: 80;         radius: 20;     sleep: 30;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_2d2_obj;
@@ -3367,7 +3367,7 @@ creature "Mature Red Dragon"
 
 creature "Mature Black Dragon"
 {
-        level: 37;      hd: 58d8;       letter: "d";      exp: 1350;
+        level: 37;      hd: 58d8;       letter: 'd';      exp: 1350;
         speed: 1;       ac: 55;         radius: 20;     sleep: 30;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_2d2_obj;
@@ -3383,7 +3383,7 @@ creature "Mature Black Dragon"
 
 creature "Mature Multi-Hued Dragon"
 {
-        level: 38;      hd: 80d8;       letter: "d";      exp: 1650;
+        level: 38;      hd: 80d8;       letter: 'd';      exp: 1650;
         speed: 1;       ac: 65;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_2d2_obj, has_4d2_obj;
@@ -3400,7 +3400,7 @@ creature "Mature Multi-Hued Dragon"
 
 creature "Ancient White Dragon"
 {
-        level: 38;      hd: 88d8;       letter: "D";      exp: 1500;
+        level: 38;      hd: 88d8;       letter: 'D';      exp: 1500;
         speed: 2;       ac: 80;         radius: 20;     sleep: 80;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_4d2_obj;
@@ -3416,7 +3416,7 @@ creature "Ancient White Dragon"
 
 creature "Emperor Wight"
 {
-        level: 38;      hd: 48d8;       letter: "W";      exp: 1600;
+        level: 38;      hd: 48d8;       letter: 'W';      exp: 1600;
         speed: 2;       ac: 40;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_90, has_1d2_obj;
       defense: evil, undead, fire, light;
@@ -3431,7 +3431,7 @@ creature "Emperor Wight"
 
 creature "Black Wraith"
 {
-        level: 38;      hd: 50d8;       letter: "W";      exp: 1700;
+        level: 38;      hd: 50d8;       letter: 'W';      exp: 1700;
         speed: 1;       ac: 55;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj;
@@ -3447,7 +3447,7 @@ creature "Black Wraith"
 
 creature "Nether Wraith"
 {
-        level: 39;      hd: 58d8;       letter: "W";      exp: 2100;
+        level: 39;      hd: 58d8;       letter: 'W';      exp: 2100;
         speed: 1;       ac: 55;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj;
@@ -3464,7 +3464,7 @@ creature "Nether Wraith"
 
 creature "Sorcerer"
 {
-        level: 39;      hd: 30d8;       letter: "p";      exp: 2150;
+        level: 39;      hd: 30d8;       letter: 'p';      exp: 2150;
         speed: 2;       ac: 50;         radius: 20;     sleep: 10;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj;
@@ -3480,7 +3480,7 @@ creature "Sorcerer"
 
 creature "Ancient Blue Dragon"
 {
-        level: 39;      hd: 87d8;       letter: "D";      exp: 2500;
+        level: 39;      hd: 87d8;       letter: 'D';      exp: 2500;
         speed: 2;       ac: 90;         radius: 20;     sleep: 80;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_4d2_obj;
@@ -3496,7 +3496,7 @@ creature "Ancient Blue Dragon"
 
 creature "Ancient Green Dragon"
 {
-        level: 39;      hd: 90d8;       letter: "D";      exp: 2400;
+        level: 39;      hd: 90d8;       letter: 'D';      exp: 2400;
         speed: 2;       ac: 85;         radius: 20;     sleep: 80;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_4d2_obj;
@@ -3512,7 +3512,7 @@ creature "Ancient Green Dragon"
 
 creature "Ancient Black Dragon"
 {
-        level: 39;      hd: 90d8;       letter: "D";      exp: 2500;
+        level: 39;      hd: 90d8;       letter: 'D';      exp: 2500;
         speed: 2;       ac: 90;         radius: 20;     sleep: 70;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_4d2_obj;
@@ -3528,7 +3528,7 @@ creature "Ancient Black Dragon"
 
 creature "Crystal Ooze"
 {
-        level: 40;      hd: 12d8;       letter: "O";      exp: 8;
+        level: 40;      hd: 12d8;       letter: 'O';      exp: 8;
         speed: -1;      ac: 30;         radius: 10;     sleep: 1;
      treasure: carry_small_obj, carry_obj, carry_gold, has_random_60;
       defense: fire, acid, no_sleep;
@@ -3541,7 +3541,7 @@ creature "Crystal Ooze"
 
 creature "Disenchanter Worm"
 {
-        level: 40;      hd: 10d8;       letter: "w";      exp: 30;
+        level: 40;      hd: 10d8;       letter: 'w';      exp: 30;
         speed: 0;       ac: 5;          radius: 7;      sleep: 10;
      treasure: none;
       defense: animal, frost, fire, acid;
@@ -3554,7 +3554,7 @@ creature "Disenchanter Worm"
 
 creature "Rotting Quylthulg"
 {
-        level: 40;      hd: 12d8;       letter: "Q";      exp: 1000;
+        level: 40;      hd: 12d8;       letter: 'Q';      exp: 1000;
         speed: 2;       ac: 1;          radius: 20;     sleep: 0;
      treasure: none;
       defense: no_sleep, max_hp;
@@ -3566,7 +3566,7 @@ creature "Rotting Quylthulg"
 
 creature "Ancient Red Dragon"
 {
-        level: 40;      hd: 105d8;      letter: "D";      exp: 2750;
+        level: 40;      hd: 105d8;      letter: 'D';      exp: 2750;
         speed: 2;       ac: 100;        radius: 20;     sleep: 70;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_2d2_obj, has_4d2_obj;
@@ -3584,7 +3584,7 @@ creature "Ancient Red Dragon"
 
 creature "Death Quasit"
 {
-        level: 40;      hd: 55d8;       letter: "q";      exp: 1000;
+        level: 40;      hd: 55d8;       letter: 'q';      exp: 1000;
         speed: 3;       ac: 80;         radius: 20;     sleep: 0;
      treasure: carry_obj, has_1d2_obj;
       defense: evil, no_sleep;
@@ -3599,7 +3599,7 @@ creature "Death Quasit"
 
 creature "Emperor Lich"
 {
-        level: 40;      hd: 38d40;      letter: "L";      exp: 10000;
+        level: 40;      hd: 38d40;      letter: 'L';      exp: 10000;
         speed: 2;       ac: 75;         radius: 20;     sleep: 50;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_2d2_obj;
@@ -3618,7 +3618,7 @@ creature "Emperor Lich"
 
 creature "Ancient Multi-Hued Dragon"
 {
-        level: 40;      hd: 52d40;      letter: "D";      exp: 12000;
+        level: 40;      hd: 52d40;      letter: 'D';      exp: 12000;
         speed: 2;       ac: 100;        radius: 20;     sleep: 70;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj, has_2d2_obj, has_4d2_obj;
@@ -3636,7 +3636,7 @@ creature "Ancient Multi-Hued Dragon"
 
 creature "Evil Iggy"
 {
-        level: 50;      hd: 60d40;      letter: "p";      exp: 18000;
+        level: 50;      hd: 60d40;      letter: 'p';      exp: 18000;
         speed: 2;       ac: 80;         radius: 30;     sleep: 0;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj, has_2d2_obj, has_4d2_obj;
@@ -3652,7 +3652,7 @@ creature "Evil Iggy"
 
 creature "Balrog"
 {
-        level: 100;     hd: 75d40;      letter: "B";      exp: 55000;
+        level: 100;     hd: 75d40;      letter: 'B';      exp: 55000;
         speed: 3;       ac: 125;        radius: 40;     sleep: 0;
      treasure: carry_obj, carry_gold, has_random_60, has_random_90;
      treasure: has_1d2_obj, has_2d2_obj, has_4d2_obj;
