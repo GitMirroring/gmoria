@@ -25,13 +25,6 @@ class not_pickupable
       stackable: never;
 };
 
-class potion : stacks_with_others_of_this_kind
-{
-           kind: POTION;           letter: "!";  weight: 4;
-          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
-};
-
 class edible : stacks_with_others_of_this_kind
 {
          letter: ",";
@@ -53,12 +46,6 @@ class mushroom : edible
 class worthless
 {
               cost: 0;
-};
-
-class slow_poison_potion : potion
-{
-      relsubval: 41;                 cost: 25;       p1: 0;
-  potion_causes: slow_poison;
 };
 
 class waybread : foodstuff
@@ -2338,9 +2325,13 @@ treasure "Detect Invisible" : stacks_with_others_of_this_kind
   potion_causes: see_invisible;
 };
 
-treasure "Slow Poison" : slow_poison_potion
+treasure "Slow Poison" : stacks_with_others_of_this_kind
 {
-          level: 1;     quantity: 1;
+           kind: POTION;           letter: "!";   level: 1;     quantity: 1;
+      relsubval: 41;                 cost: 25;   weight: 4;           p1: 0;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 1|1;
+  potion_causes: slow_poison;
 };
 
 treasure "Neutralize Poison" : stacks_with_others_of_this_kind
@@ -3262,9 +3253,13 @@ treasure "Boldness" : stacks_with_others_of_this_kind
           sold: by_temple, exclusively_in_town;
 };
 
-treasure "Slow Poison" : slow_poison_potion
+treasure "Slow Poison" : stacks_with_others_of_this_kind
 {
-          level: 0;     quantity: 2;
+           kind: POTION;           letter: "!";   level: 0;     quantity: 2;
+      relsubval: 41;                 cost: 25;   weight: 4;           p1: 0;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 1|1;
+  potion_causes: slow_poison;
            sold: by_alchemist, exclusively_in_town;
 };
 
