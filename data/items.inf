@@ -55,12 +55,6 @@ class worthless
               cost: 0;
 };
 
-class boldness_potion : potion
-{
-      relsubval: 36;                 cost: 10;       p1: 0;
-  potion_causes: cure_fear;
-};
-
 class slow_poison_potion : potion
 {
       relsubval: 41;                 cost: 25;       p1: 0;
@@ -2297,9 +2291,13 @@ treasure "Super Heroism" : stacks_with_others_of_this_kind
   potion_causes: super_heroism;
 };
 
-treasure "Boldness" : boldness_potion
+treasure "Boldness" : stacks_with_others_of_this_kind
 {
-          level: 1;     quantity: 1;
+           kind: POTION;           letter: "!";   level: 1;     quantity: 1;
+      relsubval: 36;                 cost: 10;   weight: 4;           p1: 0;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 1|1;
+  potion_causes: cure_fear;
 };
 
 treasure "Restore Life Levels" : stacks_with_others_of_this_kind
@@ -3254,9 +3252,13 @@ treasure "Heroism" : stacks_with_others_of_this_kind
            sold: by_temple, exclusively_in_town;
 };
 
-treasure "Boldness" : boldness_potion
+treasure "Boldness" : stacks_with_others_of_this_kind
 {
-          level: 0;     quantity: 2;
+           kind: POTION;           letter: "!";   level: 0;     quantity: 2;
+      relsubval: 36;                 cost: 10;   weight: 4;           p1: 0;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 1|1;
+  potion_causes: cure_fear;
           sold: by_temple, exclusively_in_town;
 };
 
