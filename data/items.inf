@@ -28,11 +28,6 @@ class worthless
               cost: 0;
 };
 
-class ration_food : foodstuff
-{
-      relsubval: 26;                 cost: 3;    weight: 10;          p1: 5000;
-};
-
 class flask: stacks_with_others_of_this_kind
 {
            kind: FLASK;            letter: "!";
@@ -172,19 +167,28 @@ treasure "Major Cures" : mushroom
   eating_causes: cure_wounds_iv;
 };
 
-treasure "& Ration~ of Food" : ration_food
+treasure "& Ration~ of Food" : stacks_with_others_of_this_kind
 {
-          level: 0;     quantity: 1;
+           kind: FOOD;             letter: ",";   level: 0;     quantity: 1;
+      relsubval: 26;                 cost: 3;    weight: 10;          p1: 5000;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
 };
 
-treasure "& Ration~ of Food" : ration_food
+treasure "& Ration~ of Food" : stacks_with_others_of_this_kind
 {
-          level: 5;     quantity: 1;
+           kind: FOOD;             letter: ",";   level: 5;     quantity: 1;
+      relsubval: 26;                 cost: 3;    weight: 10;          p1: 5000;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
 };
 
-treasure "& Ration~ of Food" : ration_food
+treasure "& Ration~ of Food" : stacks_with_others_of_this_kind
 {
-         level: 10;     quantity: 1;
+           kind: FOOD;             letter: ",";   level: 10;    quantity: 1;
+      relsubval: 26;                 cost: 3;    weight: 10;          p1: 5000;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
 };
 
 treasure "& Slime Mold~" : stacks_with_others_of_this_kind
@@ -3056,10 +3060,12 @@ treasure "& broken stick" : not_stackable
          damage: 1|1;
 };
 
-treasure "& Ration~ of Food" : ration_food
+treasure "& Ration~ of Food" : stacks_with_others_of_this_kind
 {
-           level: 0;    quantity: 5;
-      relsubval: 26;   
+           kind: FOOD;             letter: ",";   level: 0;     quantity: 5;
+      relsubval: 26;                 cost: 3;    weight: 10;          p1: 5000;
+          to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
+         damage: 0|0;
            sold: by_general_store*8;
 };
 
