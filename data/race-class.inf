@@ -1,11 +1,12 @@
-#Copyright (C) 2014, 2015, 2026 Ben Asselstine
-#This file is licensed under the terms of the GNU GPL v3 or later.
+/*  Copyright (C) 2014, 2015, 2026 Ben Asselstine
+ *  This file is licensed under the terms of the GNU GPL v3 or later.
+ */
 
 race "Human"
 {
-                    age: 14|6;             infra_vision: 0;
-            male_height: 72|6;              male_weight: 180|25;
-          female_height: 66|4;            female_weight: 150|20;
+                    age: 14d6;             infra_vision: 0;
+            male_height: 72d6;              male_weight: 180d25;
+          female_height: 66d4;            female_weight: 150d20;
 
              hit_points: 10;          strength_modifier: 0;
               disarming: 0;       intelligence_modifier: 0;
@@ -35,31 +36,31 @@ race "Human"
 
   shopkeep "Erick the Honest" "Human" "General Store"
     {
-            store: "1";        haggle_per: 4;        inflate: 108|67;
+            store: "1";        haggle_per: 4;        inflate: 108d67;
       max_insults: 12;	         max_cost: 250;
     };
 
   shopkeep "Hardblow the Humble" "Human" "Temple"
     {
-            store: "4";        haggle_per: 6;        inflate: 109|66;
+            store: "4";        haggle_per: 6;        inflate: 109d66;
       max_insults: 15;           max_cost: 3500;	
     };
 
   shopkeep "Gunnar the Paladin" "Human" "Temple"
     {
-            store: "4";        haggle_per: 5;        inflate: 110|75;
+            store: "4";        haggle_per: 5;        inflate: 110d75;
       max_insults: 23;           max_cost: 5000;
     };
 
   shopkeep "Darg-Low the Grim" "Human" "Armory"
     {
-            store: "2";        haggle_per: 4;        inflate: 111|79;
+            store: "2";        haggle_per: 4;        inflate: 111d79;
       max_insults: 9;            max_cost: 10000;
     };
 
   shopkeep "Inglorian the Mage" "Human?" "Magic Shop"
     {
-            store: "6";        haggle_per: 7;        inflate: 110|90;
+            store: "6";        haggle_per: 7;        inflate: 110d90;
       max_insults: 10;           max_cost: 32000;
     };
 
@@ -229,9 +230,9 @@ race "Human"
 
 race "Half-Elf"
 {
-                    age: 24|16;            infra_vision: 2;
-            male_height: 66|6;              male_weight: 130|15;
-          female_height: 62|6;            female_weight: 100|10;
+                    age: 24d16;            infra_vision: 2;
+            male_height: 66d6;              male_weight: 130d15;
+          female_height: 62d6;            female_weight: 100d10;
 
              hit_points: 9;           strength_modifier: -1;
               disarming: 2;       intelligence_modifier: 1;
@@ -261,19 +262,19 @@ race "Half-Elf"
 
   shopkeep "Arndal Beast-Slayer" "Half-Elf" "Weaponsmith"
     {
-            store: "3";        haggle_per: 5;        inflate: 110|75;
+            store: "3";        haggle_per: 5;        inflate: 110d75;
       max_insults: 8;            max_cost: 10000;
     };
 
   shopkeep "Mauser the Chemist" "Half-Elf" "Alchemist"
     {
-            store: "5";        haggle_per: 5;        inflate: 111|79;
+            store: "5";        haggle_per: 5;        inflate: 111d79;
       max_insults: 8;            max_cost: 10000;
     };
 
   shopkeep "Delilah the Pure" "Half-Elf" "Temple"
     {
-            store: "4";        haggle_per: 6;        inflate: 107|73;
+            store: "4";        haggle_per: 6;        inflate: 107d73;
       max_insults: 20;           max_cost: 25000;
     };
 
@@ -311,9 +312,9 @@ race "Half-Elf"
 
 race "Elf"
 {
-                    age: 75|75;	           infra_vision: 3;
-            male_height: 60|4;              male_weight: 100|6;
-          female_height: 54|4;            female_weight: 80|6;
+                    age: 75d75;	           infra_vision: 3;
+            male_height: 60d4;              male_weight: 100d6;
+          female_height: 54d4;            female_weight: 80d6;
 
              hit_points: 8;           strength_modifier: -1;
               disarming: 5;       intelligence_modifier: 2;
@@ -343,13 +344,13 @@ race "Elf"
 
   shopkeep "Valeria Starshine" "Elf" "Magic Shop"
     {
-            store: "6";        haggle_per: 5;        inflate: 110|65;
+            store: "6";        haggle_per: 5;        inflate: 110d65;
       max_insults: 11;           max_cost: 32000;
     };
 
   shopkeep "Lyar-el the Comely" "Elf" "General Store"
     {
-            store: "1";        haggle_per: 6;        inflate: 107|58;
+            store: "1";        haggle_per: 6;        inflate: 107d58;
       max_insults: 18;           max_cost: 300;
     };
 
@@ -458,9 +459,9 @@ race "Elf"
 
 race "Halfling"
 {
-                    age: 21|12;            infra_vision: 4;
-            male_height: 36|3;              male_weight: 60|3;
-          female_height: 33|3;            female_weight: 50|3;
+                    age: 21d12;            infra_vision: 4;
+            male_height: 36d3;              male_weight: 60d3;
+          female_height: 33d3;            female_weight: 50d3;
 
              hit_points: 6;           strength_modifier: -2;
               disarming: 15;      intelligence_modifier: 2;
@@ -490,13 +491,13 @@ race "Halfling"
 
   shopkeep "Andy the Friendly" "Halfling" "General Store"
     {
-            store: "1";        haggle_per: 5;        inflate: 108|62;
+            store: "1";        haggle_per: 5;        inflate: 108d62;
       max_insults: 15;           max_cost: 200;
     };
 
   shopkeep "Wizzle the Chaotic" "Halfling" "Alchemist"
     {
-            store: "5";        haggle_per: 6;        inflate: 110|80;
+            store: "5";        haggle_per: 6;        inflate: 110d80;
       max_insults: 8;            max_cost: 10000;
     };
 
@@ -553,9 +554,9 @@ race "Halfling"
 
 race "Gnome"
 {
-                    age: 50|40;            infra_vision: 4;
-            male_height: 42|3;              male_weight: 90|6;
-          female_height: 39|3;            female_weight: 75|3;
+                    age: 50d40;            infra_vision: 4;
+            male_height: 42d3;              male_weight: 90d6;
+          female_height: 39d3;            female_weight: 75d3;
 
              hit_points: 7;           strength_modifier: -1;
               disarming: 10;      intelligence_modifier: 2;
@@ -585,13 +586,13 @@ race "Gnome"
 
   shopkeep "Ga-nat the Greedy" "Gnome" "Alchemist"
     {
-            store: "5";        haggle_per: 4;        inflate: 115|105;
+            store: "5";        haggle_per: 4;        inflate: 115d105;
       max_insults: 9;            max_cost: 12000;
     };
 
   shopkeep "Gopher the Great!" "Gnome" "Magic Shop"
     {
-            store: "6";        haggle_per: 6;      inflate: 113|102;
+            store: "6";        haggle_per: 6;      inflate: 113d102;
       max_insults: 10;           max_cost: 20000;
     };
 
@@ -636,9 +637,9 @@ race "Gnome"
 
 race "Dwarf"
 {
-                    age: 35|15;            infra_vision: 5;
-            male_height: 48|3;              male_weight: 150|10;
-          female_height: 46|3;            female_weight: 120|10;
+                    age: 35d15;            infra_vision: 5;
+            male_height: 48d3;              male_weight: 150d10;
+          female_height: 46d3;            female_weight: 120d10;
 
              hit_points: 9;           strength_modifier: 2;
               disarming: 2;       intelligence_modifier: -3;
@@ -668,13 +669,13 @@ race "Dwarf"
 
   shopkeep "Mauglin the Grumpy" "Dwarf" "Armory"
     {
-            store: "2";        haggle_per: 4;        inflate: 112|88;
+            store: "2";        haggle_per: 4;        inflate: 112d88;
       max_insults: 5;            max_cost: 32000;
     };
 
   shopkeep "Oglign Dragon-Slayer" "Dwarf" "Weaponsmith"
     {
-            store: "3";        haggle_per: 4;        inflate: 112|83;
+            store: "3";        haggle_per: 4;        inflate: 112d83;
       max_insults: 8;            max_cost: 32000;
     };
 
@@ -797,9 +798,9 @@ race "Dwarf"
 
 race "Half-Orc"
 {
-                    age: 11|4;             infra_vision: 3;
-            male_height: 66|1;              male_weight: 150|5;
-          female_height: 62|1;            female_weight: 120|5;
+                    age: 11d4;             infra_vision: 3;
+            male_height: 66d1;              male_weight: 150d5;
+          female_height: 62d1;            female_weight: 120d5;
 
              hit_points: 10;  strength_modifier: 2;
               disarming: -3;  intelligence_modifier: -1;
@@ -829,7 +830,7 @@ race "Half-Orc"
 
   shopkeep "Mauglim the Horrible" "Half-Orc" "Armory"
     {
-            store: "2";        haggle_per: 5;        inflate: 113|87;
+            store: "2";        haggle_per: 5;        inflate: 113d87;
       max_insults: 9;           max_cost: 3000;
     };
 
@@ -858,9 +859,9 @@ race "Half-Orc"
 
 race "Half-Troll"
 {
-                    age: 20|10;            infra_vision: 3;
-            male_height: 96|10;             male_weight: 255|50;
-          female_height: 84|8;            female_weight: 225|40;
+                    age: 20d10;            infra_vision: 3;
+            male_height: 96d10;             male_weight: 255d50;
+          female_height: 84d8;            female_weight: 225d40;
 
              hit_points: 12;          strength_modifier: 4;
               disarming: -5;      intelligence_modifier: -4;
@@ -890,7 +891,7 @@ race "Half-Troll"
 
   shopkeep "Ithyl-Mak the Beastly" "Half-Troll" "Weaponsmith"
     {
-            store: "3";        haggle_per: 6;      inflate: 115|95;
+            store: "3";        haggle_per: 6;      inflate: 115d95;
       max_insults: 8;           max_cost: 3000;
     };
 

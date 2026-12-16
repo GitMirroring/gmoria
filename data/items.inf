@@ -1,5 +1,7 @@
-#Copyright (C) 2014, 2026 Ben Asselstine
-#This file is licensed under the terms of the GNU GPL v3 or later.
+/*  Copyright (C) 2014, 2026 Ben Asselstine
+ *  This file is licensed under the terms of the GNU GPL v3 or later.
+ */
+
 class stacks_with_others_of_this_kind { stackable: with_same_kind; };
 class not_stackable { stackable: never; };
 class stacks_with_others_of_same_p1 { stackable: with_same_p1; };
@@ -11,7 +13,7 @@ treasure "Poison" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 7;     quantity: 1;
          subval: 0;                  cost: 0;    weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: poisoning;
 };
 
@@ -20,7 +22,7 @@ treasure "Blindness" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 9;     quantity: 1;
          subval: 1;                  cost: 0;    weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: blindness;
 };
 
@@ -29,7 +31,7 @@ treasure "Paranoia" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 9;     quantity: 1;
          subval: 2;                  cost: 0;    weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: fear;
 };
 
@@ -38,7 +40,7 @@ treasure "Confusion" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 7;     quantity: 1;
          subval: 3;                  cost: 0;    weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: confusion_i;
 };
 
@@ -47,7 +49,7 @@ treasure "Hallucination" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 13;    quantity: 1;
          subval: 4;                  cost: 0;    weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: confusion_ii;
 };
 
@@ -56,7 +58,7 @@ treasure "Cure Poison" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 8;     quantity: 1;
          subval: 5;                  cost: 60;   weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_poison;
 };
 
@@ -65,7 +67,7 @@ treasure "Cure Blindness" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 10;     quantity: 1;
          subval: 6;                  cost: 50;   weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_blindness;
 };
 
@@ -74,7 +76,7 @@ treasure "Cure Paranoia" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 12;     quantity: 1;
          subval: 7;                  cost: 25;   weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_fear;
 };
 
@@ -83,7 +85,7 @@ treasure "Cure Confusion" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 6;     quantity: 1;
          subval: 8;                  cost: 50;   weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_confusion;
 };
 
@@ -92,7 +94,7 @@ treasure "Weakness" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 7;     quantity: 1;
          subval: 9;                  cost: 0;    weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: lose_strength, cause_wounds;
 };
 
@@ -101,7 +103,7 @@ treasure "Unhealth" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 15;    quantity: 1;
          subval: 10;                 cost: 50;   weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 10|10;
+         damage: 10d10;
   eating_causes: lose_constitution, cause_wounds;
 };
 
@@ -110,7 +112,7 @@ treasure "Restore Constitution" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 20;    quantity: 1;
          subval: 11;                 cost: 350;  weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: restore_constitution;
 };
 
@@ -119,7 +121,7 @@ treasure "First-Aid" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 6;     quantity: 1;
          subval: 12;                 cost: 5;    weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_wounds_i;
 };
 
@@ -128,7 +130,7 @@ treasure "Minor Cures" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 7;     quantity: 1;
          subval: 13;                 cost: 20;   weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_wounds_ii;
 };
 
@@ -137,7 +139,7 @@ treasure "Light Cures" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 10;    quantity: 1;
          subval: 14;                 cost: 30;   weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_wounds_iii;
 };
 
@@ -146,7 +148,7 @@ treasure "Restoration" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 30;    quantity: 1;
          subval: 15;                 cost: 1000; weight: 1;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: restore_strength, restore_constitution, restore_intelligence,
                  restore_wisdom, restore_dexterity, restore_charisma;
 };
@@ -156,7 +158,7 @@ treasure "Poison" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 15;    quantity: 1;
          subval: 16;                 cost: 0;    weight: 1;           p1: 1200;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: poisoning;
 };
 
@@ -165,7 +167,7 @@ treasure "Hallucination" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 18;    quantity: 1;
          subval: 17;                 cost: 0;    weight: 1;           p1: 1200;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: confusion_ii;
 };
 
@@ -174,7 +176,7 @@ treasure "Cure Poison" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 19;    quantity: 1;
          subval: 18;                 cost: 75;   weight: 1;           p1: 1200;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_poison;
 };
 
@@ -183,7 +185,7 @@ treasure "Unhealth" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 28;    quantity: 1;
          subval: 19;                 cost: 75;   weight: 1;           p1: 1200;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 10|12;
+         damage: 10d12;
   eating_causes: lose_constitution, cause_wounds;
 };
 
@@ -192,7 +194,7 @@ treasure "Major Cures" : stacks_with_others_of_this_kind
            kind: MUSHROOM;         letter: ",";   level: 16;    quantity: 1;
          subval: 20;                 cost: 75;   weight: 2;           p1: 1200;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_wounds_iv;
 };
 
@@ -201,7 +203,7 @@ treasure "& Ration~ of Food" : stacks_with_others_of_this_kind
            kind: FOOD;             letter: ",";   level: 0;     quantity: 1;
          subval: 26;                 cost: 3;    weight: 10;          p1: 5000;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "& Ration~ of Food" : stacks_with_others_of_this_kind
@@ -209,7 +211,7 @@ treasure "& Ration~ of Food" : stacks_with_others_of_this_kind
            kind: FOOD;             letter: ",";   level: 5;     quantity: 1;
          subval: 26;                 cost: 3;    weight: 10;          p1: 5000;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "& Ration~ of Food" : stacks_with_others_of_this_kind
@@ -217,7 +219,7 @@ treasure "& Ration~ of Food" : stacks_with_others_of_this_kind
            kind: FOOD;             letter: ",";   level: 10;    quantity: 1;
          subval: 26;                 cost: 3;    weight: 10;          p1: 5000;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "& Slime Mold~" : stacks_with_others_of_this_kind
@@ -225,7 +227,7 @@ treasure "& Slime Mold~" : stacks_with_others_of_this_kind
            kind: FOOD;             letter: ",";   level: 1;     quantity: 1;
          subval: 27;                 cost: 2;    weight: 5;           p1: 3000;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "& Piece~ of Elvish Waybread" : stacks_with_others_of_this_kind
@@ -233,7 +235,7 @@ treasure "& Piece~ of Elvish Waybread" : stacks_with_others_of_this_kind
           kind: FOOD;              letter: ",";   level: 6;     quantity: 1;
          subval: 28;                 cost: 25;   weight: 3;           p1: 7500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_poison, cure_wounds_iv;
 };
 
@@ -242,7 +244,7 @@ treasure "& Piece~ of Elvish Waybread" : stacks_with_others_of_this_kind
           kind: FOOD;              letter: ",";   level: 12;    quantity: 1;
          subval: 28;                 cost: 25;   weight: 3;           p1: 7500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_poison, cure_wounds_iv;
 };
 
@@ -251,7 +253,7 @@ treasure "& Piece~ of Elvish Waybread" : stacks_with_others_of_this_kind
           kind: FOOD;              letter: ",";   level: 20;    quantity: 1;
          subval: 28;                 cost: 25;   weight: 3;           p1: 7500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
   eating_causes: cure_poison, cure_wounds_iv;
 };
 
@@ -260,7 +262,7 @@ treasure "& Dagger (Main Gauche)" : not_stackable
            kind: SWORD;            letter: "|";   level: 2;     quantity: 1;
          subval: 1;                  cost: 25;   weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|5;
+         damage: 1d5;
 };
 
 treasure "& Dagger (Misericorde)" : not_stackable
@@ -268,7 +270,7 @@ treasure "& Dagger (Misericorde)" : not_stackable
            kind: SWORD;            letter: "|";   level: 0;     quantity: 1;
          subval: 2;                  cost: 10;   weight: 15;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
            sold: by_weaponsmith*2;
 };
 
@@ -277,7 +279,7 @@ treasure "& Dagger (Stiletto)" : not_stackable
            kind: SWORD;            letter: "|";   level: 0;     quantity: 1;
          subval: 3;                  cost: 10;   weight: 12;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
            sold: by_weaponsmith*2;
 };
 
@@ -286,7 +288,7 @@ treasure "& Dagger (Bodkin)" : not_stackable
            kind: SWORD;            letter: "|";   level: 1;     quantity: 1;
          subval: 4;                  cost: 10;   weight: 20;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
 };
 
 treasure "& Broken Dagger" : not_stackable
@@ -294,7 +296,7 @@ treasure "& Broken Dagger" : not_stackable
            kind: SWORD;            letter: "|";   level: 0;     quantity: 1;
          subval: 5;                  cost: 0;    weight: 15;          p1: 0;
           to_ac: 0;                to_hit: -2;   to_dam: -2;          ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Backsword" : not_stackable
@@ -302,7 +304,7 @@ treasure "& Backsword" : not_stackable
            kind: SWORD;            letter: "|";   level: 7;     quantity: 1;
          subval: 6;                  cost: 150;  weight: 95;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|9;
+         damage: 1d9;
 };
 
 treasure "& Bastard Sword" : not_stackable
@@ -310,7 +312,7 @@ treasure "& Bastard Sword" : not_stackable
            kind: SWORD;            letter: "|";   level: 14;    quantity: 1;
          subval: 7;                  cost: 350;  weight: 140;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 3|4;
+         damage: 3d4;
            sold: by_weaponsmith;
 };
 
@@ -319,7 +321,7 @@ treasure "& Thrusting Sword (Bilbo)" : not_stackable
            kind: SWORD;            letter: "|";   level: 4;     quantity: 1;
          subval: 8;                  cost: 60;   weight: 80;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|6;
+         damage: 1d6;
 };
 
 treasure "& Thrusting Sword (Baselard)" : not_stackable
@@ -327,7 +329,7 @@ treasure "& Thrusting Sword (Baselard)" : not_stackable
            kind: SWORD;            letter: "|";   level: 5;     quantity: 1;
          subval: 9;                  cost: 80;   weight: 100;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|7;
+         damage: 1d7;
 };
 
 treasure "& Broadsword" : not_stackable
@@ -335,7 +337,7 @@ treasure "& Broadsword" : not_stackable
            kind: SWORD;            letter: "|";   level: 9;     quantity: 1;
          subval: 10;                 cost: 255;  weight: 150;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|5;
+         damage: 2d5;
            sold: by_weaponsmith;
 };
 
@@ -344,7 +346,7 @@ treasure "& Two-Handed Sword (Claymore)" : not_stackable
            kind: SWORD;            letter: "|";   level: 30;    quantity: 1;
          subval: 11;                 cost: 775;  weight: 200;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 3|6;
+         damage: 3d6;
 };
 
 treasure "& Cutlass" : not_stackable
@@ -352,7 +354,7 @@ treasure "& Cutlass" : not_stackable
            kind: SWORD;            letter: "|";   level: 7;     quantity: 1;
          subval: 12;                 cost: 85;   weight: 110;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|7;
+         damage: 1d7;
 };
 
 treasure "& Two-Handed Sword (Espadon)" : not_stackable
@@ -360,7 +362,7 @@ treasure "& Two-Handed Sword (Espadon)" : not_stackable
            kind: SWORD;            letter: "|";   level: 35;    quantity: 1;
          subval: 13;                 cost: 655;  weight: 180;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 3|6;
+         damage: 3d6;
 };
 
 treasure "& Executioner's Sword" : not_stackable
@@ -368,7 +370,7 @@ treasure "& Executioner's Sword" : not_stackable
            kind: SWORD;            letter: "|";   level: 40;    quantity: 1;
          subval: 14;                 cost: 850;  weight: 260;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 4|5;
+         damage: 4d5;
 };
 
 treasure "& Two-Handed Sword (Flamberge)" : not_stackable
@@ -376,7 +378,7 @@ treasure "& Two-Handed Sword (Flamberge)" : not_stackable
            kind: SWORD;            letter: "|";   level: 45;    quantity: 1;
          subval: 15;                 cost: 1000; weight: 240;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 4|5;
+         damage: 4d5;
 };
 
 treasure "& Foil" : not_stackable
@@ -384,7 +386,7 @@ treasure "& Foil" : not_stackable
            kind: SWORD;            letter: "|";   level: 2;     quantity: 1;
          subval: 16;                 cost: 35;   weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|5;
+         damage: 1d5;
 };
 
 treasure "& Katana" : not_stackable
@@ -392,7 +394,7 @@ treasure "& Katana" : not_stackable
            kind: SWORD;            letter: "|";   level: 18;    quantity: 1;
          subval: 17;                 cost: 400;  weight: 120;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 3|4;
+         damage: 3d4;
 };
 
 treasure "& Longsword" : not_stackable
@@ -400,7 +402,7 @@ treasure "& Longsword" : not_stackable
            kind: SWORD;            letter: "|";   level: 12;    quantity: 1;
          subval: 18;                 cost: 200;  weight: 130;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|10;
+         damage: 1d10;
            sold: by_weaponsmith;
 };
 
@@ -409,7 +411,7 @@ treasure "& Two-Handed Sword (No-Dachi)" : not_stackable
            kind: SWORD;            letter: "|";   level: 45;    quantity: 1;
          subval: 19;                 cost: 675;  weight: 200;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 4|4;
+         damage: 4d4;
 };
 
 treasure "& Rapier" : not_stackable
@@ -417,7 +419,7 @@ treasure "& Rapier" : not_stackable
            kind: SWORD;            letter: "|";   level: 4;     quantity: 1;
          subval: 20;                 cost: 42;   weight: 40;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|6;
+         damage: 1d6;
 };
 
 treasure "& Sabre" : not_stackable
@@ -425,7 +427,7 @@ treasure "& Sabre" : not_stackable
            kind: SWORD;            letter: "|";   level: 5;     quantity: 1;
          subval: 21;                 cost: 50;   weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|7;
+         damage: 1d7;
 };
 
 treasure "& Small Sword" : not_stackable
@@ -433,7 +435,7 @@ treasure "& Small Sword" : not_stackable
            kind: SWORD;            letter: "|";   level: 5;     quantity: 1;
          subval: 22;                 cost: 48;   weight: 75;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|6;
+         damage: 1d6;
            sold: by_weaponsmith;
 };
 
@@ -442,7 +444,7 @@ treasure "& Two-Handed Sword (Zweihander)" : not_stackable
            kind: SWORD;            letter: "|";   level: 50;    quantity: 1;
          subval: 23;                 cost: 1500; weight: 280;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 4|6;
+         damage: 4d6;
 };
 
 treasure "& Broken Sword" : not_stackable
@@ -450,7 +452,7 @@ treasure "& Broken Sword" : not_stackable
            kind: SWORD;            letter: "|";   level: 0;     quantity: 1;
          subval: 24;                 cost: 0;    weight: 75;          p1: 0;
           to_ac: 0;                to_hit: -2;   to_dam: -2;          ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Ball and Chain" : not_stackable
@@ -458,7 +460,7 @@ treasure "& Ball and Chain" : not_stackable
            kind: HAFTED;           letter: "\";   level: 20;    quantity: 1;
          subval: 1;                  cost: 200;  weight: 150;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|4;
+         damage: 2d4;
 };
 
 treasure "& Cat-o'-Nine-Tails" : not_stackable
@@ -466,7 +468,7 @@ treasure "& Cat-o'-Nine-Tails" : not_stackable
            kind: HAFTED;           letter: "\";   level: 3;     quantity: 1;
          subval: 2;                  cost: 14;   weight: 40;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
 };
 
 treasure "& Wooden Club" : not_stackable
@@ -474,7 +476,7 @@ treasure "& Wooden Club" : not_stackable
            kind: HAFTED;           letter: "\";   level: 0;     quantity: 1;
          subval: 3;                  cost: 10;   weight: 100;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|3;
+         damage: 1d3;
 };
 
 treasure "& Flail" : not_stackable
@@ -482,7 +484,7 @@ treasure "& Flail" : not_stackable
            kind: HAFTED;           letter: "\";   level: 12;    quantity: 1;
          subval: 4;                  cost: 353;  weight: 150;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
 };
 
 treasure "& Two-Handed Great Flail" : not_stackable
@@ -490,7 +492,7 @@ treasure "& Two-Handed Great Flail" : not_stackable
            kind: HAFTED;           letter: "\";   level: 45;    quantity: 1;
          subval: 5;                  cost: 590;  weight: 280;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 3|6;
+         damage: 3d6;
 };
 
 treasure "& Morningstar" : not_stackable
@@ -498,7 +500,7 @@ treasure "& Morningstar" : not_stackable
            kind: HAFTED;           letter: "\";   level: 10;    quantity: 1;
          subval: 6;                  cost: 396;  weight: 150;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
            sold: by_weaponsmith, by_temple;
 };
 
@@ -507,7 +509,7 @@ treasure "& Mace" : not_stackable
            kind: HAFTED;           letter: "\";   level: 6;     quantity: 1;
          subval: 7;                  cost: 130;  weight: 120;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|4;
+         damage: 2d4;
            sold: by_weaponsmith, by_temple;
 };
 
@@ -516,7 +518,7 @@ treasure "& War Hammer" : not_stackable
            kind: HAFTED;           letter: "\";   level: 5;     quantity: 1;
          subval: 8;                  cost: 225;  weight: 120;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 3|3;
+         damage: 3d3;
            sold: by_weaponsmith, by_temple;
 };
 
@@ -525,7 +527,7 @@ treasure "& Lead-Filled Mace" : not_stackable
            kind: HAFTED;           letter: "\";   level: 15;    quantity: 1;
          subval: 9;                  cost: 502;  weight: 180;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 3|4;
+         damage: 3d4;
 };
 
 treasure "& Awl-Pike" : not_stackable
@@ -533,7 +535,7 @@ treasure "& Awl-Pike" : not_stackable
            kind: POLEARM;          letter: "/";   level: 8;     quantity: 1;
          subval: 1;                  cost: 200;  weight: 160;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|8;
+         damage: 1d8;
 };
 
 treasure "& Beaked Axe" : not_stackable
@@ -541,7 +543,7 @@ treasure "& Beaked Axe" : not_stackable
            kind: POLEARM;          letter: "/";   level: 15;    quantity: 1;
          subval: 2;                  cost: 408;  weight: 180;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
 };
 
 treasure "& Fauchard" : not_stackable
@@ -549,7 +551,7 @@ treasure "& Fauchard" : not_stackable
            kind: POLEARM;          letter: "/";   level: 17;    quantity: 1;
          subval: 3;                  cost: 326;  weight: 170;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|10;
+         damage: 1d10;
 };
 
 treasure "& Glaive" : not_stackable
@@ -557,7 +559,7 @@ treasure "& Glaive" : not_stackable
            kind: POLEARM;          letter: "/";   level: 20;    quantity: 1;
          subval: 4;                  cost: 363;  weight: 190;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
 };
 
 treasure "& Halberd" : not_stackable
@@ -565,7 +567,7 @@ treasure "& Halberd" : not_stackable
            kind: POLEARM;          letter: "/";   level: 22;    quantity: 1;
          subval: 5;                  cost: 430;  weight: 190;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 3|4;
+         damage: 3d4;
            sold: by_weaponsmith;
 };
 
@@ -574,7 +576,7 @@ treasure "& Lucerne Hammer" : not_stackable
            kind: POLEARM;          letter: "/";   level: 11;    quantity: 1;
          subval: 6;                  cost: 376;  weight: 120;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|5;
+         damage: 2d5;
 };
 
 treasure "& Pike" : not_stackable
@@ -582,7 +584,7 @@ treasure "& Pike" : not_stackable
            kind: POLEARM;          letter: "/";   level: 15;    quantity: 1;
          subval: 7;                  cost: 358;  weight: 160;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|5;
+         damage: 2d5;
            sold: by_weaponsmith;
 };
 
@@ -591,7 +593,7 @@ treasure "& Spear" : not_stackable
            kind: POLEARM;          letter: "/";   level: 5;     quantity: 1;
          subval: 8;                  cost: 36;   weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|6;
+         damage: 1d6;
            sold: by_weaponsmith;
 };
 
@@ -600,7 +602,7 @@ treasure "& Lance" : not_stackable
            kind: POLEARM;          letter: "/";   level: 10;    quantity: 1;
          subval: 9;                  cost: 230;  weight: 300;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|8;
+         damage: 2d8;
 };
 
 treasure "& Javelin" : not_stackable
@@ -608,7 +610,7 @@ treasure "& Javelin" : not_stackable
            kind: POLEARM;          letter: "/";   level: 4;     quantity: 1;
          subval: 10;                 cost: 18;   weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
 };
 
 treasure "& Battle Axe (Balestarius)" : not_stackable
@@ -616,7 +618,7 @@ treasure "& Battle Axe (Balestarius)" : not_stackable
            kind: POLEARM;          letter: "/";   level: 30;    quantity: 1;
          subval: 11;                 cost: 500;  weight: 180;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|8;
+         damage: 2d8;
 };
 
 treasure "& Battle Axe (European)" : not_stackable
@@ -624,7 +626,7 @@ treasure "& Battle Axe (European)" : not_stackable
            kind: POLEARM;          letter: "/";   level: 13;    quantity: 1;
          subval: 12;                 cost: 334;  weight: 170;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 3|4;
+         damage: 3d4;
 };
 
 treasure "& Broad Axe" : not_stackable
@@ -632,7 +634,7 @@ treasure "& Broad Axe" : not_stackable
            kind: POLEARM;          letter: "/";   level: 17;    quantity: 1;
          subval: 13;                 cost: 304;  weight: 160;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
            sold: by_weaponsmith;
 };
 
@@ -641,7 +643,7 @@ treasure "& Short Bow" : not_stackable
            kind: BOW;              letter: "}";   level: 3;     quantity: 1;
          subval: 1;                  cost: 50;   weight: 30;          p1: 2;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
            sold: by_weaponsmith;
 };
 
@@ -650,7 +652,7 @@ treasure "& Long Bow" : not_stackable
            kind: BOW;              letter: "}";   level: 10;    quantity: 1;
          subval: 2;                  cost: 120;  weight: 40;          p1: 3;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
            sold: by_weaponsmith;
 };
 
@@ -659,7 +661,7 @@ treasure "& Composite Bow" : not_stackable
            kind: BOW;              letter: "}";   level: 40;    quantity: 1;
          subval: 3;                  cost: 240;  weight: 40;          p1: 4;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "& Light Crossbow" : not_stackable
@@ -667,7 +669,7 @@ treasure "& Light Crossbow" : not_stackable
            kind: BOW;              letter: "}";   level: 15;    quantity: 1;
          subval: 10;                 cost: 140;  weight: 110;         p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
            sold: by_weaponsmith;
 };
 
@@ -676,7 +678,7 @@ treasure "& Heavy Crossbow" : not_stackable
            kind: BOW;              letter: "}";   level: 30;    quantity: 1;
          subval: 11;                 cost: 300;  weight: 200;         p1: 6;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Sling" : not_stackable
@@ -684,7 +686,7 @@ treasure "& Sling" : not_stackable
            kind: BOW;              letter: "}";   level: 1;     quantity: 1;
          subval: 20;                 cost: 5;    weight: 5;           p1: 1;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
            sold: by_weaponsmith;
 };
 
@@ -693,7 +695,7 @@ treasure "& Arrow~" : stacks_with_others_of_same_p1
            kind: ARROW;            letter: "{";   level: 2;     quantity: 1;
          subval: 0;                  cost: 1;    weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
            sold: by_weaponsmith*3;
 };
 
@@ -702,7 +704,7 @@ treasure "& Bolt~" : stacks_with_others_of_same_p1
            kind: BOLT;             letter: "{";   level: 2;     quantity: 1;
          subval: 0;                  cost: 2;    weight: 3;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|5;
+         damage: 1d5;
            sold: by_weaponsmith;
 };
 
@@ -711,7 +713,7 @@ treasure "& Rounded Pebble~" : stacks_with_others_of_same_p1
            kind: SLING_AMMO;       letter: "{";   level: 0;     quantity: 1;
          subval: 0;                  cost: 1;    weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
       stackable: with_same_p1;
 };
 
@@ -720,7 +722,7 @@ treasure "& Iron Shot~" : stacks_with_others_of_same_p1
            kind: SLING_AMMO;       letter: "{";   level: 3;     quantity: 1;
          subval: 1;                  cost: 2;    weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|3;
+         damage: 1d3;
            sold: by_weaponsmith*3;
       stackable: with_same_p1;
 };
@@ -730,7 +732,7 @@ treasure "& Iron Spike~" : stacks_with_others_of_same_p1
            kind: SPIKE;            letter: "~";   level: 1;     quantity: 1;
          subval: 0;                  cost: 1;    weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
            sold: by_general_store*2;
       stackable: with_same_p1;
 };
@@ -740,7 +742,7 @@ treasure "& Brass Lantern~" : not_stackable
            kind: LIGHT;            letter: "~";   level: 1;     quantity: 1;
          subval: 1;                  cost: 35;   weight: 50;          p1: 7500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Wooden Torch~" : stacks_with_others_of_same_p1
@@ -748,7 +750,7 @@ treasure "& Wooden Torch~" : stacks_with_others_of_same_p1
            kind: LIGHT;            letter: "~";   level: 1;     quantity: 1;
          subval: 0;                  cost: 2;    weight: 30;          p1: 4000;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
       stackable: with_same_p1;
 };
 
@@ -757,7 +759,7 @@ treasure "& Orcish Pick" : not_stackable
            kind: DIGGING;          letter: "\";   level: 20;    quantity: 1;
          subval: 2;                  cost: 500;  weight: 180;         p1: 2;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|3;
+         damage: 1d3;
         special: tunnel;
 };
 
@@ -766,7 +768,7 @@ treasure "& Dwarven Pick" : not_stackable
            kind: DIGGING;          letter: "\";   level: 50;    quantity: 1;
          subval: 3;                  cost: 1200; weight: 200;         p1: 3;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
         special: tunnel;
 };
 
@@ -775,7 +777,7 @@ treasure "& Gnomish Shovel" : not_stackable
            kind: DIGGING;          letter: "\";   level: 20;    quantity: 1;
          subval: 5;                  cost: 100;  weight: 50;          p1: 1;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
         special: tunnel;
 };
 
@@ -784,7 +786,7 @@ treasure "& Dwarven Shovel" : not_stackable
            kind: DIGGING;          letter: "\";   level: 40;    quantity: 1;
          subval: 6;                  cost: 250;  weight: 120;         p1: 2;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|3;
+         damage: 1d3;
         special: tunnel;
 };
 
@@ -793,7 +795,7 @@ treasure "& Pair of Soft Leather Shoes" : not_stackable
            kind: BOOTS;            letter: "]";   level: 1;     quantity: 1;
          subval: 1;                  cost: 4;    weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 1;
-         damage: 0|0;
+         damage: none;
            sold: by_armoury;
 };
 
@@ -802,7 +804,7 @@ treasure "& Pair of Soft Leather Boots" : not_stackable
            kind: BOOTS;            letter: "]";   level: 4;     quantity: 1;
          subval: 3;                  cost: 7;    weight: 20;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 2;
-         damage: 1|1;
+         damage: 1d1;
            sold: by_armoury;
 };
 
@@ -811,7 +813,7 @@ treasure "& Pair of Hard Leather Boots" : not_stackable
            kind: BOOTS;            letter: "]";   level: 6;     quantity: 1;
          subval: 4;                  cost: 12;   weight: 40;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 3;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Soft Leather Cap" : not_stackable
@@ -819,7 +821,7 @@ treasure "& Soft Leather Cap" : not_stackable
            kind: HELM;             letter: "]";   level: 2;     quantity: 1;
          subval: 1;                  cost: 4;    weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 1;
-         damage: 0|0;
+         damage: none;
            sold: by_armoury;
 };
 
@@ -828,7 +830,7 @@ treasure "& Hard Leather Cap" : not_stackable
            kind: HELM;             letter: "]";   level: 4;     quantity: 1;
          subval: 2;                  cost: 12;   weight: 15;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 2;
-         damage: 0|0;
+         damage: none;
            sold: by_armoury*2;
 };
 
@@ -837,7 +839,7 @@ treasure "& Metal Cap" : not_stackable
            kind: HELM;             letter: "]";   level: 7;     quantity: 1;
          subval: 3;                  cost: 30;   weight: 20;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 3;
-         damage: 1|1;
+         damage: 1d1;
            sold: by_armoury*2;
 };
 
@@ -846,7 +848,7 @@ treasure "& Iron Helm" : not_stackable
            kind: HELM;             letter: "]";   level: 20;    quantity: 1;
          subval: 4;                  cost: 75;   weight: 75;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 5;
-         damage: 1|3;
+         damage: 1d3;
 };
 
 treasure "& Steel Helm" : not_stackable
@@ -854,7 +856,7 @@ treasure "& Steel Helm" : not_stackable
            kind: HELM;             letter: "]";   level: 40;    quantity: 1;
          subval: 5;                  cost: 200;  weight: 60;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 6;
-         damage: 1|3;
+         damage: 1d3;
 };
 
 treasure "& Silver Crown" : not_stackable
@@ -862,7 +864,7 @@ treasure "& Silver Crown" : not_stackable
            kind: HELM;             letter: "]";   level: 44;    quantity: 1;
          subval: 6;                  cost: 500;  weight: 20;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Golden Crown" : not_stackable
@@ -870,7 +872,7 @@ treasure "& Golden Crown" : not_stackable
            kind: HELM;             letter: "]";   level: 47;    quantity: 1;
          subval: 7;                  cost: 1000; weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
 };
 
 treasure "& Jewel-Encrusted Crown" : not_stackable
@@ -878,7 +880,7 @@ treasure "& Jewel-Encrusted Crown" : not_stackable
            kind: HELM;             letter: "]";   level: 50;    quantity: 1;
          subval: 8;                  cost: 2000; weight: 40;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|3;
+         damage: 1d3;
 };
 
 treasure "& Robe" : not_stackable
@@ -886,7 +888,7 @@ treasure "& Robe" : not_stackable
            kind: SOFT_ARMOR;       letter: "(";   level: 1;     quantity: 1;
          subval: 1;                  cost: 4;    weight: 20;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 2;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "Soft Leather Armor" : not_stackable
@@ -894,7 +896,7 @@ treasure "Soft Leather Armor" : not_stackable
            kind: SOFT_ARMOR;       letter: "(";   level: 2;     quantity: 1;
          subval: 2;                  cost: 18;   weight: 80;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 4;
-         damage: 0|0;
+         damage: none;
            sold: by_armoury*2;
 };
 
@@ -903,7 +905,7 @@ treasure "Soft Studded Leather" : not_stackable
            kind: SOFT_ARMOR;       letter: "(";   level: 3;     quantity: 1;
          subval: 3;                  cost: 35;   weight: 90;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 5;
-         damage: 1|1;
+         damage: 1d1;
            sold: by_armoury*2;
 };
 
@@ -912,7 +914,7 @@ treasure "Hard Leather Armor" : not_stackable
            kind: SOFT_ARMOR;       letter: "(";   level: 5;     quantity: 1;
          subval: 4;                  cost: 55;   weight: 100;         p1: 0;
           to_ac: 0;                to_hit: -1;   to_dam: 0;           ac: 6;
-         damage: 1|1;
+         damage: 1d1;
            sold: by_armoury;
 };
 
@@ -921,7 +923,7 @@ treasure "Hard Studded Leather" : not_stackable
            kind: SOFT_ARMOR;       letter: "(";   level: 7;     quantity: 1;
          subval: 5;                  cost: 100;  weight: 110;         p1: 0;
           to_ac: 0;                to_hit: -1;   to_dam: 0;           ac: 7;
-         damage: 1|2;
+         damage: 1d2;
            sold: by_armoury;
 };
 
@@ -930,7 +932,7 @@ treasure "Woven Cord Armor" : not_stackable
            kind: SOFT_ARMOR;       letter: "(";   level: 7;     quantity: 1;
          subval: 6;                  cost: 45;   weight: 150;         p1: 0;
           to_ac: 0;                to_hit: -1;   to_dam: 0;           ac: 6;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "Soft Leather Ring Mail" : not_stackable
@@ -938,7 +940,7 @@ treasure "Soft Leather Ring Mail" : not_stackable
            kind: SOFT_ARMOR;       letter: "(";   level: 10;    quantity: 1;
          subval: 7;                  cost: 160;  weight: 130;         p1: 0;
           to_ac: 0;                to_hit: -1;   to_dam: 0;           ac: 6;
-         damage: 1|2;
+         damage: 1d2;
 };
 
 treasure "Hard Leather Ring Mail" : not_stackable
@@ -946,7 +948,7 @@ treasure "Hard Leather Ring Mail" : not_stackable
            kind: SOFT_ARMOR;       letter: "(";   level: 12;    quantity: 1;
          subval: 8;                  cost: 230;  weight: 150;         p1: 0;
           to_ac: 0;                to_hit: -2;   to_dam: 0;           ac: 8;
-         damage: 1|3;
+         damage: 1d3;
            sold: by_armoury;
 };
 
@@ -955,7 +957,7 @@ treasure "Leather Scale Mail" : not_stackable
            kind: SOFT_ARMOR;       letter: "(";   level: 14;    quantity: 1;
          subval: 9;                  cost: 330;  weight: 140;         p1: 0;
           to_ac: 0;                to_hit: -1;   to_dam: 0;           ac: 11;
-         damage: 1|1;
+         damage: 1d1;
            sold: by_armoury;
 };
 
@@ -964,7 +966,7 @@ treasure "Metal Scale Mail" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 24;    quantity: 1;
          subval: 1;                  cost: 430;  weight: 250;         p1: 0;
           to_ac: 0;                to_hit: -2;   to_dam: 0;           ac: 13;
-         damage: 1|4;
+         damage: 1d4;
            sold: by_armoury;
 };
 
@@ -973,7 +975,7 @@ treasure "Chain Mail" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 26;    quantity: 1;
          subval: 2;                  cost: 530;  weight: 220;         p1: 0;
           to_ac: 0;                to_hit: -2;   to_dam: 0;           ac: 14;
-         damage: 1|4;
+         damage: 1d4;
            sold: by_armoury;
 };
 
@@ -982,7 +984,7 @@ treasure "Rusty Chain Mail" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 26;    quantity: 1;
          subval: 3;                  cost: 0;    weight: 220;         p1: 0;
           to_ac: -8;               to_hit: -5;   to_dam: 0;           ac: 14;
-         damage: 1|4;
+         damage: 1d4;
 };
 
 treasure "Double Chain Mail" : not_stackable
@@ -990,7 +992,7 @@ treasure "Double Chain Mail" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 28;    quantity: 1;
          subval: 4;                  cost: 630;  weight: 260;         p1: 0;
           to_ac: 0;                to_hit: -2;   to_dam: 0;           ac: 15;
-         damage: 1|4;
+         damage: 1d4;
            sold: by_armoury;
 };
 
@@ -999,7 +1001,7 @@ treasure "Augmented Chain Mail" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 30;    quantity: 1;
          subval: 5;                  cost: 675;  weight: 270;         p1: 0;
           to_ac: 0;                to_hit: -2;   to_dam: 0;           ac: 16;
-         damage: 1|4;
+         damage: 1d4;
 };
 
 treasure "Bar Chain Mail" : not_stackable
@@ -1007,7 +1009,7 @@ treasure "Bar Chain Mail" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 34;    quantity: 1;
          subval: 6;                  cost: 720;  weight: 280;         p1: 0;
           to_ac: 0;                to_hit: -2;   to_dam: 0;           ac: 18;
-         damage: 1|4;
+         damage: 1d4;
            sold: by_armoury;
 };
 
@@ -1016,7 +1018,7 @@ treasure "Metal Brigandine Armor" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 36;    quantity: 1;
          subval: 7;                  cost: 775;  weight: 290;         p1: 0;
           to_ac: 0;                to_hit: -3;   to_dam: 0;           ac: 19;
-         damage: 1|4;
+         damage: 1d4;
 };
 
 treasure "Laminated Armor" : not_stackable
@@ -1024,7 +1026,7 @@ treasure "Laminated Armor" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 38;    quantity: 1;
          subval: 8;                  cost: 825;  weight: 300;         p1: 0;
           to_ac: 0;                to_hit: -3;   to_dam: 0;           ac: 20;
-         damage: 1|4;
+         damage: 1d4;
 };
 
 treasure "Partial Plate Armor" : not_stackable
@@ -1032,7 +1034,7 @@ treasure "Partial Plate Armor" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 42;    quantity: 1;
          subval: 9;                  cost: 900;  weight: 320;         p1: 0;
           to_ac: 0;                to_hit: -3;   to_dam: 0;           ac: 22;
-         damage: 1|6;
+         damage: 1d6;
 };
 
 treasure "Metal Lamellar Armor" : not_stackable
@@ -1040,7 +1042,7 @@ treasure "Metal Lamellar Armor" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 44;    quantity: 1;
          subval: 10;                 cost: 950;  weight: 340;         p1: 0;
           to_ac: 0;                to_hit: -3;   to_dam: 0;           ac: 23;
-         damage: 1|6;
+         damage: 1d6;
 };
 
 treasure "Full Plate Armor" : not_stackable
@@ -1048,7 +1050,7 @@ treasure "Full Plate Armor" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 48;    quantity: 1;
          subval: 11;                 cost: 1050; weight: 380;         p1: 0;
           to_ac: 0;                to_hit: -3;   to_dam: 0;           ac: 25;
-         damage: 2|4;
+         damage: 2d4;
 };
 
 treasure "Ribbed Plate Armor" : not_stackable
@@ -1056,7 +1058,7 @@ treasure "Ribbed Plate Armor" : not_stackable
            kind: HARD_ARMOR;       letter: "[";   level: 50;    quantity: 1;
          subval: 12;                 cost: 1200; weight: 380;         p1: 0;
           to_ac: 0;                to_hit: -3;   to_dam: 0;           ac: 28;
-         damage: 2|4;
+         damage: 2d4;
 };
 
 treasure "& Cloak" : not_stackable
@@ -1064,7 +1066,7 @@ treasure "& Cloak" : not_stackable
            kind: CLOAK;            letter: "(";   level: 1;     quantity: 1;
          subval: 1;                  cost: 3;    weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 1;
-         damage: 0|0;
+         damage: none;
            sold: by_general_store;
 };
 
@@ -1073,7 +1075,7 @@ treasure "& Set of Leather Gloves" : not_stackable
            kind: GLOVES;           letter: "]";   level: 1;     quantity: 1;
          subval: 1;                  cost: 3;    weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 1;
-         damage: 0|0;
+         damage: none;
            sold: by_armoury*2;
 };
 
@@ -1082,7 +1084,7 @@ treasure "& Set of Gauntlets" : not_stackable
            kind: GLOVES;           letter: "]";   level: 12;    quantity: 1;
          subval: 2;                  cost: 35;   weight: 25;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 2;
-         damage: 1|1;
+         damage: 1d1;
            sold: by_armoury*2;
 };
 
@@ -1091,7 +1093,7 @@ treasure "& Small Leather Shield" : not_stackable
            kind: SHIELD;           letter: ")";   level: 3;     quantity: 1;
          subval: 1;                  cost: 30;   weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 2;
-         damage: 1|1;
+         damage: 1d1;
            sold: by_armoury;
 };
 
@@ -1100,7 +1102,7 @@ treasure "& Medium Leather Shield" : not_stackable
            kind: SHIELD;           letter: ")";   level: 8;     quantity: 1;
          subval: 2;                  cost: 60;   weight: 75;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 3;
-         damage: 1|2;
+         damage: 1d2;
            sold: by_armoury;
 };
 
@@ -1109,7 +1111,7 @@ treasure "& Large Leather Shield" : not_stackable
            kind: SHIELD;           letter: ")";   level: 15;    quantity: 1;
          subval: 3;                  cost: 120;  weight: 100;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 4;
-         damage: 1|2;
+         damage: 1d2;
 };
 
 treasure "& Small Metal Shield" : not_stackable
@@ -1117,7 +1119,7 @@ treasure "& Small Metal Shield" : not_stackable
            kind: SHIELD;           letter: ")";   level: 10;    quantity: 1;
          subval: 4;                  cost: 50;   weight: 65;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 3;
-         damage: 1|2;
+         damage: 1d2;
            sold: by_armoury;
 };
 
@@ -1126,7 +1128,7 @@ treasure "& Medium Metal Shield" : not_stackable
            kind: SHIELD;           letter: ")";   level: 20;    quantity: 1;
          subval: 5;                  cost: 125;  weight: 90;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 4;
-         damage: 1|3;
+         damage: 1d3;
 };
 
 treasure "& Large Metal Shield" : not_stackable
@@ -1134,7 +1136,7 @@ treasure "& Large Metal Shield" : not_stackable
            kind: SHIELD;           letter: ")";   level: 30;    quantity: 1;
          subval: 6;                  cost: 200;  weight: 120;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 5;
-         damage: 1|3;
+         damage: 1d3;
 };
 
 treasure "Strength" : not_stackable
@@ -1142,7 +1144,7 @@ treasure "Strength" : not_stackable
            kind: RING;             letter: "=";   level: 30;    quantity: 1;
          subval: 0;                  cost: 400;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: strength;
 };
 
@@ -1151,7 +1153,7 @@ treasure "Dexterity" : not_stackable
            kind: RING;             letter: "=";   level: 30;    quantity: 1;
          subval: 1;                  cost: 400;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: dexterity;
 };
 
@@ -1160,7 +1162,7 @@ treasure "Constitution" : not_stackable
            kind: RING;             letter: "=";   level: 30;    quantity: 1;
          subval: 2;                  cost: 400;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: constitution;
 };
 
@@ -1169,7 +1171,7 @@ treasure "Intelligence" : not_stackable
            kind: RING;             letter: "=";   level: 30;    quantity: 1;
          subval: 3;                  cost: 400;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: intelligence;
 };
 
@@ -1178,7 +1180,7 @@ treasure "Speed" : not_stackable
            kind: RING;             letter: "=";   level: 50;    quantity: 1;
          subval: 4;                  cost: 3000; weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: speed;
 };
 
@@ -1187,7 +1189,7 @@ treasure "Searching" : not_stackable
            kind: RING;             letter: "=";   level: 7;     quantity: 1;
          subval: 5;                  cost: 250;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: search;
 };
 
@@ -1196,7 +1198,7 @@ treasure "Teleportation" : not_stackable
            kind: RING;             letter: "=";   level: 7;     quantity: 1;
          subval: 6;                  cost: 0;    weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: teleport, cursed;
 };
 
@@ -1205,7 +1207,7 @@ treasure "Slow Digestion" : not_stackable
            kind: RING;             letter: "=";   level: 7;     quantity: 1;
          subval: 7;                  cost: 200;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: slow_digestion;
 };
 
@@ -1214,7 +1216,7 @@ treasure "Resist Fire" : not_stackable
            kind: RING;             letter: "=";   level: 14;    quantity: 1;
          subval: 8;                  cost: 250;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: resist_fire;
            sold: by_magic_shop;
 };
@@ -1224,7 +1226,7 @@ treasure "Resist Cold" : not_stackable
            kind: RING;             letter: "=";   level: 14;    quantity: 1;
          subval: 9;                  cost: 250;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: resist_cold;
            sold: by_magic_shop;
 };
@@ -1234,7 +1236,7 @@ treasure "Feather Falling" : not_stackable
            kind: RING;             letter: "=";   level: 7;     quantity: 1;
          subval: 10;                 cost: 200;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: free_falling;
            sold: by_magic_shop;
 };
@@ -1244,7 +1246,7 @@ treasure "Adornment" : not_stackable
            kind: RING;             letter: "=";   level: 7;     quantity: 1;
          subval: 11;                 cost: 20;   weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "& Arrow~" : stacks_with_others_of_same_p1
@@ -1252,7 +1254,7 @@ treasure "& Arrow~" : stacks_with_others_of_same_p1
            kind: ARROW;            letter: "{";   level: 15;    quantity: 1;
          subval: 0;                  cost: 1;    weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
       stackable: with_same_p1;
 };
 
@@ -1261,7 +1263,7 @@ treasure "Weakness" : not_stackable
            kind: RING;             letter: "=";   level: 7;     quantity: 1;
          subval: 13;                 cost: 0;    weight: 2;           p1: -5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: strength, cursed;
 };
 
@@ -1270,7 +1272,7 @@ treasure "Lordly Protection (FIRE)" : not_stackable
            kind: RING;             letter: "=";   level: 50;    quantity: 1;
          subval: 14;                 cost: 1200; weight: 2;           p1: 0;
           to_ac: 5;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: resist_fire;
 };
 
@@ -1279,7 +1281,7 @@ treasure "Lordly Protection (ACID)" : not_stackable
            kind: RING;             letter: "=";   level: 50;    quantity: 1;
          subval: 15;                 cost: 1200; weight: 2;           p1: 0;
           to_ac: 5;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: resist_acid;
 };
 
@@ -1288,7 +1290,7 @@ treasure "Lordly Protection (COLD)" : not_stackable
            kind: RING;             letter: "=";   level: 50;    quantity: 1;
          subval: 16;                 cost: 1200; weight: 2;           p1: 0;
           to_ac: 5;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: resist_cold;
 };
 
@@ -1297,7 +1299,7 @@ treasure "WOE" : not_stackable
            kind: RING;             letter: "=";   level: 50;    quantity: 1;
          subval: 17;                 cost: 0;    weight: 2;           p1: -5;
           to_ac: -3;               to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: wisdom, search, aggravate, teleport;
         special: cursed;
 };
@@ -1307,7 +1309,7 @@ treasure "Stupidity" : not_stackable
            kind: RING;             letter: "=";   level: 7;     quantity: 1;
          subval: 18;                 cost: 0;    weight: 2;           p1: -5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: intelligence, cursed;
 };
 
@@ -1316,7 +1318,7 @@ treasure "Increase Damage" : not_stackable
            kind: RING;             letter: "=";   level: 20;    quantity: 1;
          subval: 19;                 cost: 100;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "Increase To-Hit" : not_stackable
@@ -1324,7 +1326,7 @@ treasure "Increase To-Hit" : not_stackable
            kind: RING;             letter: "=";   level: 20;    quantity: 1;
          subval: 20;                 cost: 100;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "Protection" : not_stackable
@@ -1332,7 +1334,7 @@ treasure "Protection" : not_stackable
            kind: RING;             letter: "=";   level: 7;     quantity: 1;
          subval: 21;                 cost: 100;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
            sold: by_magic_shop;
 };
 
@@ -1341,7 +1343,7 @@ treasure "Aggravate Monster" : not_stackable
            kind: RING;             letter: "=";   level: 7;     quantity: 1;
          subval: 22;                 cost: 0;    weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: aggravate, cursed;
 };
 
@@ -1350,7 +1352,7 @@ treasure "See Invisible" : not_stackable
            kind: RING;             letter: "=";   level: 40;    quantity: 1;
          subval: 23;                 cost: 500;  weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: see_invisible;
 };
 
@@ -1359,7 +1361,7 @@ treasure "Sustain Strength" : not_stackable
            kind: RING;             letter: "=";   level: 44;    quantity: 1;
          subval: 24;                 cost: 750;  weight: 2;           p1: 1;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: sustain_stat;
 };
 
@@ -1368,7 +1370,7 @@ treasure "Sustain Intelligence" : not_stackable
            kind: RING;             letter: "=";   level: 44;    quantity: 1;
          subval: 25;                 cost: 600;  weight: 2;           p1: 2;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: sustain_stat;
 };
 
@@ -1377,7 +1379,7 @@ treasure "Sustain Wisdom" : not_stackable
            kind: RING;             letter: "=";   level: 44;    quantity: 1;
          subval: 26;                 cost: 600;  weight: 2;           p1: 3;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: sustain_stat;
 };
 
@@ -1386,7 +1388,7 @@ treasure "Sustain Constitution" : not_stackable
            kind: RING;             letter: "=";   level: 44;    quantity: 1;
          subval: 27;                 cost: 750;  weight: 2;           p1: 4;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: sustain_stat;
 };
 
@@ -1395,7 +1397,7 @@ treasure "Sustain Dexterity" : not_stackable
            kind: RING;             letter: "=";   level: 44;    quantity: 1;
          subval: 28;                 cost: 750;  weight: 2;           p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: sustain_stat;
 };
 
@@ -1404,7 +1406,7 @@ treasure "Sustain Charisma" : not_stackable
            kind: RING;             letter: "=";   level: 44;    quantity: 1;
          subval: 29;                 cost: 500;  weight: 2;           p1: 6;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: sustain_stat;
 };
 
@@ -1413,7 +1415,7 @@ treasure "Slaying" : not_stackable
            kind: RING;             letter: "=";   level: 50;    quantity: 1;
          subval: 30;                 cost: 1000; weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "Wisdom" : not_stackable
@@ -1421,7 +1423,7 @@ treasure "Wisdom" : not_stackable
            kind: AMULET;           letter: 34;  level: 20;      quantity: 1;
          subval: 0;                  cost: 300;  weight: 3;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: wisdom;
 };
 
@@ -1430,7 +1432,7 @@ treasure "Charisma" : not_stackable
            kind: AMULET;           letter: 34;  level: 20;      quantity: 1;
          subval: 1;                  cost: 250;  weight: 3;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: charisma;
            sold: by_magic_shop;
 };
@@ -1440,7 +1442,7 @@ treasure "Searching" : not_stackable
            kind: AMULET;           letter: 34;  level: 14;      quantity: 1;
          subval: 2;                  cost: 250;  weight: 3;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: search;
 };
 
@@ -1449,7 +1451,7 @@ treasure "Teleportation" : not_stackable
            kind: AMULET;           letter: 34;  level: 14;      quantity: 1;
          subval: 3;                  cost: 0;    weight: 3;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: teleport, cursed;
 };
 
@@ -1458,7 +1460,7 @@ treasure "Slow Digestion" : not_stackable
            kind: AMULET;           letter: 34;  level: 14;      quantity: 1;
          subval: 4;                  cost: 200;  weight: 3;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: slow_digestion;
            sold: by_magic_shop;
 };
@@ -1468,7 +1470,7 @@ treasure "Resist Acid" : not_stackable
            kind: AMULET;           letter: 34;  level: 24;      quantity: 1;
          subval: 5;                  cost: 250;  weight: 3;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: resist_acid;
            sold: by_magic_shop;
 };
@@ -1478,7 +1480,7 @@ treasure "Adornment" : not_stackable
            kind: AMULET;           letter: 34;  level: 16;      quantity: 1;
          subval: 6;                  cost: 20;   weight: 3;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "& Bolt~" : stacks_with_others_of_same_p1
@@ -1486,7 +1488,7 @@ treasure "& Bolt~" : stacks_with_others_of_same_p1
            kind: BOLT;             letter: "{";   level: 25;    quantity: 1;
          subval: 0;                  cost: 2;    weight: 3;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|5;
+         damage: 1d5;
       stackable: with_same_p1;
 };
 
@@ -1495,7 +1497,7 @@ treasure "the Magi" : not_stackable
            kind: AMULET;           letter: 34;  level: 50;      quantity: 1;
          subval: 8;                  cost: 5000; weight: 3;           p1: 0;
           to_ac: 3;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: search, free_action, see_invisible;
 };
 
@@ -1504,7 +1506,7 @@ treasure "DOOM" : not_stackable
            kind: AMULET;           letter: 34;  level: 50;      quantity: 1;
          subval: 9;                  cost: 0;    weight: 3;           p1: -5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
         special: strength, intelligence, wisdom, dexterity;
         special: constitution, charisma, search, cursed;
 };
@@ -1514,7 +1516,7 @@ treasure "Enchant Weapon To-Hit" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 12;    quantity: 1;
          subval: 0;                  cost: 125;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: increase_tohit;
            sold: by_alchemist;
 };
@@ -1524,7 +1526,7 @@ treasure "Enchant Weapon To-Dam" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 12;    quantity: 1;
          subval: 1;                  cost: 125;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: increase_todam;
            sold: by_alchemist;
 };
@@ -1534,7 +1536,7 @@ treasure "Enchant Armor" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 12;    quantity: 1;
          subval: 2;                  cost: 125;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: enchant_armor_i;
            sold: by_alchemist;
 };
@@ -1544,7 +1546,7 @@ treasure "Identify" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 1;     quantity: 1;
          subval: 3;                  cost: 50;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: identify;
 };
 
@@ -1553,7 +1555,7 @@ treasure "Identify" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 5;     quantity: 1;
          subval: 3;                  cost: 50;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: identify;
 };
 
@@ -1562,7 +1564,7 @@ treasure "Identify" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 10;    quantity: 1;
          subval: 3;                  cost: 50;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: identify;
 };
 
@@ -1571,7 +1573,7 @@ treasure "Identify" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 30;    quantity: 1;
          subval: 3;                  cost: 50;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: identify;
 };
 
@@ -1580,7 +1582,7 @@ treasure "Remove Curse" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 7;     quantity: 1;
          subval: 4;                  cost: 100;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: remove_curse;
            sold: by_temple*2;
 };
@@ -1590,7 +1592,7 @@ treasure "Light" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 1;
          subval: 5;                  cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: light;
 };
 
@@ -1599,7 +1601,7 @@ treasure "Light" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 3;     quantity: 1;
          subval: 5;                  cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: light;
 };
 
@@ -1608,7 +1610,7 @@ treasure "Light" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 7;     quantity: 1;
          subval: 5;                  cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: light;
 };
 
@@ -1617,7 +1619,7 @@ treasure "Summon Monster" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 1;     quantity: 1;
          subval: 6;                  cost: 0;    weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: summon_monster;
 };
 
@@ -1626,7 +1628,7 @@ treasure "Phase Door" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 1;     quantity: 1;
          subval: 7;                  cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: phase_door;
 };
 
@@ -1635,7 +1637,7 @@ treasure "Teleport" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 10;    quantity: 1;
          subval: 8;                  cost: 40;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: teleport;
 };
 
@@ -1644,7 +1646,7 @@ treasure "Teleport Level" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 20;    quantity: 1;
          subval: 9;                  cost: 50;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: teleport_level;
 };
 
@@ -1653,7 +1655,7 @@ treasure "Monster Confusion" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 5;     quantity: 1;
          subval: 10;                 cost: 30;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: confuse_monster;
 };
 
@@ -1662,7 +1664,7 @@ treasure "Magic Mapping" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 5;     quantity: 1;
          subval: 11;                 cost: 40;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: magic_mapping;
 };
 
@@ -1671,7 +1673,7 @@ treasure "Sleep Monster" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 5;     quantity: 1;
          subval: 12;                 cost: 35;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: sleep_monsters_i;
 };
 
@@ -1680,7 +1682,7 @@ treasure "Rune of Protection" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 50;    quantity: 1;
          subval: 13;                 cost: 500;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: warding_glyph;
 };
 
@@ -1689,7 +1691,7 @@ treasure "Treasure Detection" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 1;
          subval: 14;                 cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_treasure;
 };
 
@@ -1698,7 +1700,7 @@ treasure "Object Detection" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 1;
          subval: 15;                 cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_objects;
 };
 
@@ -1707,7 +1709,7 @@ treasure "Trap Detection" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 5;     quantity: 1;
          subval: 16;                 cost: 35;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_traps;
 };
 
@@ -1716,7 +1718,7 @@ treasure "Trap Detection" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 8;     quantity: 1;
          subval: 16;                 cost: 35;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_traps;
 };
 
@@ -1725,7 +1727,7 @@ treasure "Trap Detection" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 12;    quantity: 1;
          subval: 16;                 cost: 35;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_traps;
 };
 
@@ -1734,7 +1736,7 @@ treasure "Door/Stair Location" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 5;     quantity: 1;
          subval: 17;                 cost: 35;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_secret_doors;
 };
 
@@ -1743,7 +1745,7 @@ treasure "Door/Stair Location" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 10;    quantity: 1;
          subval: 17;                 cost: 35;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_secret_doors;
 };
 
@@ -1752,7 +1754,7 @@ treasure "Door/Stair Location" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 15;    quantity: 1;
          subval: 17;                 cost: 35;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_secret_doors;
 };
 
@@ -1761,7 +1763,7 @@ treasure "Mass Genocide" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 50;    quantity: 1;
          subval: 18;                 cost: 1000; weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: mass_genocide;
 };
 
@@ -1770,7 +1772,7 @@ treasure "Detect Invisible" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 1;     quantity: 1;
          subval: 19;                 cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_invisble;
 };
 
@@ -1779,7 +1781,7 @@ treasure "Aggravate Monster" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 5;     quantity: 1;
          subval: 20;                 cost: 0;    weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: aggravate_monster;
 };
 
@@ -1788,7 +1790,7 @@ treasure "Trap Creation" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 12;    quantity: 1;
          subval: 21;                 cost: 0;    weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: create_trap;
 };
 
@@ -1797,7 +1799,7 @@ treasure "Trap/Door Destruction" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 12;    quantity: 1;
          subval: 22;                 cost: 50;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: trap_or_door_destruction;
 };
 
@@ -1806,7 +1808,7 @@ treasure "Door Creation" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 12;    quantity: 1;
          subval: 23;                 cost: 100;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: create_door;
 };
 
@@ -1815,7 +1817,7 @@ treasure "Recharging" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 40;    quantity: 1;
          subval: 24;                 cost: 200;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: recharge;
            sold: by_alchemist;
 };
@@ -1825,7 +1827,7 @@ treasure "Genocide" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 35;    quantity: 1;
          subval: 25;                 cost: 750;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: genocide;
 };
 
@@ -1834,7 +1836,7 @@ treasure "Darkness" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 1;     quantity: 1;
          subval: 26;                 cost: 0;    weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: darkness;
 };
 
@@ -1843,7 +1845,7 @@ treasure "Protection from Evil" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 30;    quantity: 1;
          subval: 27;                 cost: 100;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: protection_from_evil;
 };
 
@@ -1852,7 +1854,7 @@ treasure "Create Food" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 5;     quantity: 1;
          subval: 28;                 cost: 10;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: create_food;
 };
 
@@ -1861,7 +1863,7 @@ treasure "Dispel Undead" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 40;    quantity: 1;
          subval: 29;                 cost: 200;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: dispel_undead;
 };
 
@@ -1870,7 +1872,7 @@ treasure "*Enchant Weapon*" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 50;    quantity: 1;
          subval: 30;                 cost: 500;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: enchant_weapon;
 };
 
@@ -1879,7 +1881,7 @@ treasure "Curse Weapon" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 50;    quantity: 1;
          subval: 31;                 cost: 0;    weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: curse_weapon;
 };
 
@@ -1888,7 +1890,7 @@ treasure "*Enchant Armor*" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 50;    quantity: 1;
          subval: 32;                 cost: 500;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: enchant_armor_ii;
 };
 
@@ -1897,7 +1899,7 @@ treasure "Curse Armor" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 50;    quantity: 1;
          subval: 33;                 cost: 0;    weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: curse_armor;
 };
 
@@ -1906,7 +1908,7 @@ treasure "Summon Undead" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 15;    quantity: 1;
          subval: 34;                 cost: 0;    weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: summon_undead;
 };
 
@@ -1915,7 +1917,7 @@ treasure "Blessing" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 1;     quantity: 1;
          subval: 35;                 cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: bless_i;
 };
 
@@ -1924,7 +1926,7 @@ treasure "Holy Chant" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 12;    quantity: 1;
          subval: 36;                 cost: 40;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: bless_ii;
 };
 
@@ -1933,7 +1935,7 @@ treasure "Holy Prayer" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 24;    quantity: 1;
          subval: 37;                 cost: 80;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: bless_iii;
 };
 
@@ -1942,7 +1944,7 @@ treasure "Word-of-Recall" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 5;     quantity: 1;
          subval: 38;                 cost: 150;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: recall;
 };
 
@@ -1951,7 +1953,7 @@ treasure "*Destruction*" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 40;    quantity: 1;
          subval: 39;                 cost: 750;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: earthquake;
 };
 
@@ -1960,7 +1962,7 @@ treasure "Slime Mold Juice" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 1;
          subval: 0;                  cost: 2;    weight: 4;           p1: 400;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: cure_blindness, cure_confusion;
 };
 
@@ -1969,7 +1971,7 @@ treasure "Apple Juice" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 1;
          subval: 1;                  cost: 1;    weight: 4;           p1: 250;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "Water" : stacks_with_others_of_this_kind
@@ -1977,7 +1979,7 @@ treasure "Water" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 1;
          subval: 2;                  cost: 0;    weight: 4;           p1: 200;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "Strength" : stacks_with_others_of_this_kind
@@ -1985,7 +1987,7 @@ treasure "Strength" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 25;    quantity: 1;
          subval: 3;                  cost: 300;  weight: 4;           p1: 50;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: gain_strength;
 };
 
@@ -1994,7 +1996,7 @@ treasure "Weakness" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 3;     quantity: 1;
          subval: 4;                  cost: 0;    weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: lose_strength;
 };
 
@@ -2003,7 +2005,7 @@ treasure "Restore Strength" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 40;    quantity: 1;
          subval: 5;                  cost: 300;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: restore_strength;
            sold: by_alchemist;
 };
@@ -2013,7 +2015,7 @@ treasure "Intelligence" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 25;    quantity: 1;
          subval: 6;                  cost: 300;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: gain_intelligence;
 };
 
@@ -2022,7 +2024,7 @@ treasure "Lose Intelligence" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 25;    quantity: 1;
          subval: 7;                  cost: 0;    weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: lose_intelligence;
 };
 
@@ -2031,7 +2033,7 @@ treasure "Restore Intelligence" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 40;    quantity: 1;
          subval: 8;                  cost: 300;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: restore_intelligence;
            sold: by_alchemist;
 };
@@ -2041,7 +2043,7 @@ treasure "Wisdom" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 25;    quantity: 1;
          subval: 9;                  cost: 300;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: gain_wisdom;
 };
 
@@ -2050,7 +2052,7 @@ treasure "Lose Wisdom" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 25;    quantity: 1;
          subval: 10;                 cost: 0;    weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: lose_wisdom;
 };
 
@@ -2059,7 +2061,7 @@ treasure "Restore Wisdom" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 40;    quantity: 1;
          subval: 11;                 cost: 300;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: restore_wisdom;
            sold: by_temple;
 };
@@ -2069,7 +2071,7 @@ treasure "Charisma" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 25;    quantity: 1;
          subval: 12;                 cost: 300;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: gain_charisma;
 };
 
@@ -2078,7 +2080,7 @@ treasure "Ugliness" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 25;    quantity: 1;
          subval: 13;                 cost: 0;    weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: lose_charisma;
 };
 
@@ -2087,7 +2089,7 @@ treasure "Restore Charisma" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 40;    quantity: 1;
          subval: 14;                 cost: 300;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: restore_charisma;
            sold: by_alchemist;
 };
@@ -2097,7 +2099,7 @@ treasure "Cure Light Wounds" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 1;
          subval: 15;                 cost: 15;   weight: 4;           p1: 50;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: cure_wounds_i, cure_blindness;
            sold: by_temple*3;
 };
@@ -2107,7 +2109,7 @@ treasure "Cure Light Wounds" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 1;     quantity: 1;
          subval: 15;                 cost: 15;   weight: 4;           p1: 50;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: cure_wounds_i, cure_blindness;
 };
 
@@ -2116,7 +2118,7 @@ treasure "Cure Light Wounds" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 2;     quantity: 1;
          subval: 15;                 cost: 15;   weight: 4;           p1: 50;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: cure_wounds_i, cure_blindness;
 };
 
@@ -2125,7 +2127,7 @@ treasure "Cure Serious Wounds" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 3;     quantity: 1;
          subval: 16;                 cost: 40;   weight: 4;           p1: 100;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: cure_wounds_ii, cure_blindness, cure_confusion;
            sold: by_temple*3;
 };
@@ -2135,7 +2137,7 @@ treasure "Cure Critical Wounds" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 5;     quantity: 1;
          subval: 17;                 cost: 100;  weight: 4;           p1: 100;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: cure_wounds_iii, cure_blindness, cure_confusion;
   potion_causes: cure_poison;
            sold: by_temple*2;
@@ -2146,7 +2148,7 @@ treasure "Healing" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 12;    quantity: 1;
          subval: 18;                 cost: 200;  weight: 4;           p1: 200;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: healing, cure_blindness, cure_confusion;
   potion_causes: cure_poison;
 };
@@ -2156,7 +2158,7 @@ treasure "Constitution" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 25;    quantity: 1;
          subval: 19;                 cost: 300;  weight: 4;           p1: 50;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: gain_constitution;
 };
 
@@ -2165,7 +2167,7 @@ treasure "Gain Experience" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 50;    quantity: 1;
          subval: 20;                 cost: 2500; weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: gain_experience;
 };
 
@@ -2174,7 +2176,7 @@ treasure "Sleep" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 1;
          subval: 21;                 cost: 0;    weight: 4;           p1: 100;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: sleep;
 };
 
@@ -2183,7 +2185,7 @@ treasure "Blindness" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 1;
          subval: 22;                 cost: 0;    weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: blindness;
 };
 
@@ -2192,7 +2194,7 @@ treasure "Confusion" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 1;
          subval: 23;                 cost: 0;    weight: 4;           p1: 50;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: confusion;
 };
 
@@ -2201,7 +2203,7 @@ treasure "Poison" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 3;     quantity: 1;
          subval: 24;                 cost: 0;    weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: poisoning;
 };
 
@@ -2210,7 +2212,7 @@ treasure "Haste Self" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 1;     quantity: 1;
          subval: 25;                 cost: 75;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: speed;
 };
 
@@ -2219,7 +2221,7 @@ treasure "Slowness" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 1;     quantity: 1;
          subval: 26;                 cost: 0;    weight: 4;           p1: 50;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: slowness;
 };
 
@@ -2228,7 +2230,7 @@ treasure "Dexterity" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 25;    quantity: 1;
          subval: 27;                 cost: 300;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: gain_dexterity;
 };
 
@@ -2237,7 +2239,7 @@ treasure "Restore Dexterity" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 40;    quantity: 1;
          subval: 28;                 cost: 300;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: restore_dexterity;
            sold: by_alchemist;
 };
@@ -2247,7 +2249,7 @@ treasure "Restore Constitution" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 40;    quantity: 1;
          subval: 29;                 cost: 300;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: restore_constitution, cure_confusion, cure_poison;
            sold: by_alchemist;
 };
@@ -2257,7 +2259,7 @@ treasure "Lose Experience" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 10;    quantity: 1;
          subval: 31;                 cost: 0;    weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: lose_experience;
 };
 
@@ -2266,7 +2268,7 @@ treasure "Salt Water" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 1;
          subval: 32;                 cost: 0;    weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: throw_up;
 };
 
@@ -2275,7 +2277,7 @@ treasure "Invulnerability" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 40;    quantity: 1;
          subval: 33;                 cost: 1000; weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: invulnerability;
 };
 
@@ -2284,7 +2286,7 @@ treasure "Heroism" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 1;     quantity: 1;
          subval: 34;                 cost: 35;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: heroism;
 };
 
@@ -2293,7 +2295,7 @@ treasure "Super Heroism" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 3;     quantity: 1;
          subval: 35;                 cost: 100;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: super_heroism;
 };
 
@@ -2302,7 +2304,7 @@ treasure "Boldness" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 1;     quantity: 1;
          subval: 36;                 cost: 10;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: cure_fear;
 };
 
@@ -2311,7 +2313,7 @@ treasure "Restore Life Levels" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 40;    quantity: 1;
          subval: 37;                 cost: 400;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: restore_life_levels;
            sold: by_temple;
 };
@@ -2321,7 +2323,7 @@ treasure "Resist Heat" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 1;     quantity: 1;
          subval: 38;                 cost: 30;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: resist_heat;
            sold: by_temple;
 };
@@ -2331,7 +2333,7 @@ treasure "Resist Cold" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 1;     quantity: 1;
          subval: 39;                 cost: 30;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: resist_cold;
 };
 
@@ -2340,7 +2342,7 @@ treasure "Detect Invisible" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 3;     quantity: 1;
          subval: 40;                 cost: 50;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: see_invisible;
 };
 
@@ -2349,7 +2351,7 @@ treasure "Slow Poison" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 1;     quantity: 1;
          subval: 41;                 cost: 25;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: slow_poison;
 };
 
@@ -2358,7 +2360,7 @@ treasure "Neutralize Poison" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 5;     quantity: 1;
          subval: 42;                 cost: 75;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: cure_poison;
            sold: by_temple;
 };
@@ -2368,7 +2370,7 @@ treasure "Restore Mana" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 25;    quantity: 1;
          subval: 43;                 cost: 350;  weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: restore_mana;
 };
 
@@ -2377,7 +2379,7 @@ treasure "Infra-Vision" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 3;     quantity: 1;
          subval: 44;         cost: 20;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: infravision;
 };
 
@@ -2386,7 +2388,7 @@ treasure "& Flask~ of Oil" : stacks_with_others_of_this_kind
            kind: FLASK;            letter: "!";   level: 1;     quantity: 1;
          subval: 0;                  cost: 3;    weight: 10;          p1: 7500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
         special: ego_flame_tongue;
 };
 
@@ -2395,7 +2397,7 @@ treasure "Light" : not_stackable
            kind: WAND;             letter: "-";   level: 2;     quantity: 1;
          subval: 0;                  cost: 200;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: light_line;
            sold: by_magic_shop*2;
 };
@@ -2405,7 +2407,7 @@ treasure "Lightning Bolts" : not_stackable
            kind: WAND;             letter: "-";   level: 15;    quantity: 1;
          subval: 1;                  cost: 600;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: lightning_bolt;
            sold: by_magic_shop;
 };
@@ -2415,7 +2417,7 @@ treasure "Frost Bolts" : not_stackable
            kind: WAND;             letter: "-";   level: 20;    quantity: 1;
          subval: 2;                  cost: 800;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: frost_bolt;
 };
 
@@ -2424,7 +2426,7 @@ treasure "Fire Bolts" : not_stackable
            kind: WAND;             letter: "-";   level: 30;    quantity: 1;
          subval: 3;                  cost: 1000; weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: fire_bolt;
 };
 
@@ -2433,7 +2435,7 @@ treasure "Stone-to-Mud" : not_stackable
            kind: WAND;             letter: "-";   level: 12;    quantity: 1;
          subval: 4;                  cost: 300;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: stone_to_mud;
 };
 
@@ -2442,7 +2444,7 @@ treasure "Polymorph" : not_stackable
            kind: WAND;             letter: "-";   level: 20;    quantity: 1;
          subval: 5;                  cost: 400;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: polymorph_monster;
 };
 
@@ -2451,7 +2453,7 @@ treasure "Heal Monster" : not_stackable
            kind: WAND;             letter: "-";   level: 2;     quantity: 1;
          subval: 6;                  cost: 0;    weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: heal_monster;
 };
 
@@ -2460,7 +2462,7 @@ treasure "Haste Monster" : not_stackable
            kind: WAND;             letter: "-";   level: 2;     quantity: 1;
          subval: 7;                  cost: 0;    weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: haste_monster;
 };
 
@@ -2469,7 +2471,7 @@ treasure "Slow Monster" : not_stackable
            kind: WAND;             letter: "-";   level: 2;     quantity: 1;
          subval: 8;                  cost: 500;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: slow_monster;
 };
 
@@ -2478,7 +2480,7 @@ treasure "Confuse Monster" : not_stackable
            kind: WAND;             letter: "-";   level: 2;     quantity: 1;
          subval: 9;                  cost: 400;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: confuse_monster;
 };
 
@@ -2487,7 +2489,7 @@ treasure "Sleep Monster" : not_stackable
            kind: WAND;             letter: "-";   level: 7;     quantity: 1;
          subval: 10;                 cost: 500;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: sleep_monster;
 };
 
@@ -2496,7 +2498,7 @@ treasure "Drain Life" : not_stackable
            kind: WAND;             letter: "-";   level: 50;    quantity: 1;
          subval: 11;                 cost: 1200; weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: drain_life;
 };
 
@@ -2505,7 +2507,7 @@ treasure "Trap/Door Destruction" : not_stackable
            kind: WAND;             letter: "-";   level: 12;    quantity: 1;
          subval: 12;                 cost: 500;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: destroy_traps_and_doors;
 };
 
@@ -2514,7 +2516,7 @@ treasure "Magic Missile" : not_stackable
            kind: WAND;             letter: "-";   level: 2;     quantity: 1;
          subval: 13;                 cost: 200;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: magic_missile;
            sold: by_magic_shop*2;
 };
@@ -2524,7 +2526,7 @@ treasure "Wall Building" : not_stackable
            kind: WAND;             letter: "-";   level: 25;    quantity: 1;
          subval: 14;                 cost: 400;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: build_wall;
 };
 
@@ -2533,7 +2535,7 @@ treasure "Clone Monster" : not_stackable
            kind: WAND;             letter: "-";   level: 15;    quantity: 1;
          subval: 15;                 cost: 0;    weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: clone_monster;
 };
 
@@ -2542,7 +2544,7 @@ treasure "Teleport Away" : not_stackable
            kind: WAND;             letter: "-";   level: 20;    quantity: 1;
          subval: 16;                 cost: 350;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: teleport_monster;
 };
 
@@ -2551,7 +2553,7 @@ treasure "Disarming" : not_stackable
            kind: WAND;             letter: "-";   level: 20;    quantity: 1;
          subval: 17;                 cost: 500;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: disarm_all;
            sold: by_magic_shop;
 };
@@ -2561,7 +2563,7 @@ treasure "Lightning Balls" : not_stackable
            kind: WAND;             letter: "-";   level: 35;    quantity: 1;
          subval: 18;                 cost: 1200; weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: lightning_ball;
            sold: by_magic_shop;
 };
@@ -2571,7 +2573,7 @@ treasure "Cold Balls" : not_stackable
            kind: WAND;             letter: "-";   level: 40;    quantity: 1;
          subval: 19;                 cost: 1500; weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: cold_ball;
 };
 
@@ -2580,7 +2582,7 @@ treasure "Fire Balls" : not_stackable
            kind: WAND;             letter: "-";   level: 50;    quantity: 1;
          subval: 20;                 cost: 1800; weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: fire_ball;
 };
 
@@ -2589,7 +2591,7 @@ treasure "Stinking Cloud" : not_stackable
            kind: WAND;             letter: "-";   level: 5;     quantity: 1;
          subval: 21;                 cost: 400;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: poison_gas;
            sold: by_magic_shop;
 };
@@ -2599,7 +2601,7 @@ treasure "Acid Balls" : not_stackable
            kind: WAND;             letter: "-";   level: 48;    quantity: 1;
          subval: 22;                 cost: 1650; weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: acid_ball;
 };
 
@@ -2608,7 +2610,7 @@ treasure "Wonder" : not_stackable
            kind: WAND;             letter: "-";   level: 2;     quantity: 1;
          subval: 23;                 cost: 250;  weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
      wand_casts: wonder;
            sold: by_magic_shop;
 };
@@ -2618,7 +2620,7 @@ treasure "Light" : not_stackable
            kind: STAFF;            letter: "_";   level: 5;     quantity: 1;
          subval: 0;                  cost: 250;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: light;
            sold: by_magic_shop;
 };
@@ -2628,7 +2630,7 @@ treasure "Door/Stair Location" : not_stackable
            kind: STAFF;            letter: "_";   level: 10;    quantity: 1;
          subval: 1;                  cost: 350;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: detect_secret_doors;
            sold: by_magic_shop;
 };
@@ -2638,7 +2640,7 @@ treasure "Trap Location" : not_stackable
            kind: STAFF;            letter: "_";   level: 10;    quantity: 1;
          subval: 2;                  cost: 350;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: detect_traps;
            sold: by_magic_shop;
 };
@@ -2648,7 +2650,7 @@ treasure "Treasure Location" : not_stackable
            kind: STAFF;            letter: "_";   level: 5;     quantity: 1;
          subval: 3;                  cost: 200;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: detect_treasures;
 };
 
@@ -2657,7 +2659,7 @@ treasure "Object Location" : not_stackable
            kind: STAFF;            letter: "_";   level: 5;     quantity: 1;
          subval: 4;                  cost: 200;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: detect_objects;
 };
 
@@ -2666,7 +2668,7 @@ treasure "Teleportation" : not_stackable
            kind: STAFF;            letter: "_";   level: 20;    quantity: 1;
          subval: 5;                  cost: 800;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: teleport;
 };
 
@@ -2675,7 +2677,7 @@ treasure "Earthquakes" : not_stackable
            kind: STAFF;            letter: "_";   level: 40;    quantity: 1;
          subval: 6;                  cost: 350;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: earthquake;
 };
 
@@ -2684,7 +2686,7 @@ treasure "Summoning" : not_stackable
            kind: STAFF;            letter: "_";   level: 10;    quantity: 1;
          subval: 7;                  cost: 0;    weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: summon_monster;
 };
 
@@ -2693,7 +2695,7 @@ treasure "Summoning" : not_stackable
            kind: STAFF;            letter: "_";   level: 50;    quantity: 1;
          subval: 7;                  cost: 0;    weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: summon_monster;
 };
 
@@ -2702,7 +2704,7 @@ treasure "*Destruction*" : not_stackable
            kind: STAFF;            letter: "_";   level: 50;    quantity: 1;
          subval: 8;                  cost: 2500; weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: earthquake_ii;
 };
 
@@ -2711,7 +2713,7 @@ treasure "Starlight" : not_stackable
            kind: STAFF;            letter: "_";   level: 20;    quantity: 1;
          subval: 9;                  cost: 400;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: starlight;
 };
 
@@ -2720,7 +2722,7 @@ treasure "Haste Monsters" : not_stackable
            kind: STAFF;            letter: "_";   level: 10;    quantity: 1;
          subval: 10;                 cost: 0;    weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: speed_monsters;
 };
 
@@ -2729,7 +2731,7 @@ treasure "Slow Monsters" : not_stackable
            kind: STAFF;            letter: "_";   level: 10;    quantity: 1;
          subval: 11;                 cost: 800;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: slow_monsters;
 };
 
@@ -2738,7 +2740,7 @@ treasure "Sleep Monsters" : not_stackable
            kind: STAFF;            letter: "_";   level: 10;    quantity: 1;
          subval: 12;                 cost: 700;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: sleep_monsters_ii;
 };
 
@@ -2747,7 +2749,7 @@ treasure "Cure Light Wounds" : not_stackable
            kind: STAFF;            letter: "_";   level: 5;     quantity: 1;
          subval: 13;                 cost: 200;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: cure_wounds_i;
 };
 
@@ -2756,7 +2758,7 @@ treasure "Detect Invisible" : not_stackable
            kind: STAFF;            letter: "_";   level: 5;     quantity: 1;
          subval: 14;                 cost: 200;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: detect_invisible;
            sold: by_magic_shop;
 };
@@ -2766,7 +2768,7 @@ treasure "Speed" : not_stackable
            kind: STAFF;            letter: "_";   level: 40;    quantity: 1;
          subval: 15;                 cost: 1000; weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: speed;
 };
 
@@ -2775,7 +2777,7 @@ treasure "Slowness" : not_stackable
            kind: STAFF;            letter: "_";   level: 40;    quantity: 1;
          subval: 16;                 cost: 0;    weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: slowness;
 };
 
@@ -2784,7 +2786,7 @@ treasure "Mass Polymorph" : not_stackable
            kind: STAFF;            letter: "_";   level: 46;    quantity: 1;
          subval: 17;                 cost: 750;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: mass_polymorph;
 };
 
@@ -2793,7 +2795,7 @@ treasure "Remove Curse" : not_stackable
            kind: STAFF;            letter: "_";   level: 47;    quantity: 1;
          subval: 18;                 cost: 500;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: remove_curse;
 };
 
@@ -2802,7 +2804,7 @@ treasure "Detect Evil" : not_stackable
            kind: STAFF;            letter: "_";   level: 20;    quantity: 1;
          subval: 19;                 cost: 350;  weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: detect_evil;
 };
 
@@ -2811,7 +2813,7 @@ treasure "Curing" : not_stackable
            kind: STAFF;            letter: "_";   level: 25;    quantity: 1;
          subval: 20;                 cost: 1000; weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: curing;
 };
 
@@ -2820,7 +2822,7 @@ treasure "Dispel Evil" : not_stackable
            kind: STAFF;            letter: "_";   level: 49;    quantity: 1;
          subval: 21;                 cost: 1200; weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: dispel_undead;
 };
 
@@ -2829,7 +2831,7 @@ treasure "Darkness" : not_stackable
            kind: STAFF;            letter: "_";   level: 50;    quantity: 1;
          subval: 22;                 cost: 0;    weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: darkness;
 };
 
@@ -2838,7 +2840,7 @@ treasure "Darkness" : not_stackable
            kind: STAFF;            letter: "_";   level: 5;     quantity: 1;
          subval: 22;                 cost: 0;    weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
     staff_casts: darkness;
 };
 
@@ -2847,7 +2849,7 @@ treasure "[Beginners-Magick]" : stacks_with_others_of_this_kind
            kind: MAGIC_BOOK;       letter: "?";   level: 40;    quantity: 1;
          subval: 0;                  cost: 25;   weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
           spell: magic_missile, detect_monsters, phase_door;
           spell: light_area, cure_light_wounds, find_hidden_traps_and_doors;
           spell: stinking_cloud;
@@ -2859,7 +2861,7 @@ treasure "[Magick I]" : stacks_with_others_of_this_kind
            kind: MAGIC_BOOK;       letter: "?";   level: 40;    quantity: 1;
          subval: 1;                  cost: 100;  weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
           spell: confusion, lightning_bolt, trap_and_door_destruction;
           spell: sleep_i, cure_poison, teleport_self;
           spell: remove_curse, frost_bolt, turn_stone_to_mud;
@@ -2871,7 +2873,7 @@ treasure "[Magick II]" : stacks_with_others_of_this_kind
            kind: MAGIC_BOOK;       letter: "?";   level: 40;    quantity: 1;
          subval: 2;                  cost: 400;  weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
           spell: create_food, recharge_item_i, sleep_ii;
           spell: polymorph_other, identify, sleep_iii;
           spell: fire_bolt, slow_monster;
@@ -2883,7 +2885,7 @@ treasure "[The Mages' Guide to Power]" : stacks_with_others_of_this_kind
            kind: MAGIC_BOOK;       letter: "?";   level: 40;    quantity: 1;
          subval: 3;                  cost: 800;  weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
           spell: frost_ball, recharge_item_ii, teleport_other;
           spell: haste_self, fire_ball, resist_poison_gas, word_of_destruction;
           spell: genocide;
@@ -2895,7 +2897,7 @@ treasure "[Beginners Handbook]" : stacks_with_others_of_this_kind
            kind: PRAYER_BOOK;      letter: "?";   level: 40;    quantity: 1;
          subval: 0;                  cost: 25;   weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
          prayer: detect_evil, cure_light_wounds, bless;
          prayer: remove_fear, call_light, find_traps;
          prayer: detect_doors_and_stairs, slow_poison;
@@ -2907,7 +2909,7 @@ treasure "[Words of Wisdom]" : stacks_with_others_of_this_kind
            kind: PRAYER_BOOK;      letter: "?";   level: 40;    quantity: 1;
          subval: 1;                  cost: 100;  weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
          prayer: blind_creature, portal, cure_medium_wounds;
          prayer: chant, sanctuary, create_food;
          prayer: remove_curse, resist_heat_and_cold;
@@ -2919,7 +2921,7 @@ treasure "[Chants and Blessings]" : stacks_with_others_of_this_kind
            kind: PRAYER_BOOK;      letter: "?";   level: 40;    quantity: 1;
          subval: 2;                  cost: 400;  weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
          prayer: neutralize_poison, orb_of_draining, cure_serious_wounds;
          prayer: sense_invisible, protection_from_evil, earthquake;
          prayer: sense_surroundings, cure_critical_wounds, turn_undead;
@@ -2931,7 +2933,7 @@ treasure "[Exorcisms and Dispellings]" : stacks_with_others_of_this_kind
            kind: PRAYER_BOOK;      letter: "?";   level: 40;    quantity: 1;
          subval: 3;                  cost: 800;  weight: 30;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
          prayer: pray_prayer, dispel_undead, heal;
          prayer: dispel_evil, resist_poison_gas, glyph_of_warding, holy_word;
            sold: by_temple;
@@ -2942,7 +2944,7 @@ treasure "& Small Wooden Chest" : not_stackable
            kind: CHEST;            letter: "&";   level: 7;     quantity: 1;
          subval: 1;                  cost: 20;   weight: 250;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|3;
+         damage: 2d3;
        contains: carry_small_obj, carry_obj, carry_gold;
        contains: has_1d2_obj;
 };
@@ -2952,7 +2954,7 @@ treasure "& Large Wooden Chest" : not_stackable
            kind: CHEST;            letter: "&";   level: 15;    quantity: 1;
          subval: 4;                  cost: 60;   weight: 500;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|5;
+         damage: 2d5;
        contains: carry_small_obj, carry_obj, carry_gold;
        contains: has_random_60, has_1d2_obj;
 };
@@ -2962,7 +2964,7 @@ treasure "& Small Iron Chest" : not_stackable
            kind: CHEST;            letter: "&";   level: 25;    quantity: 1;
          subval: 7;                  cost: 100;  weight: 500;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|4;
+         damage: 2d4;
        contains: carry_small_obj, carry_obj, carry_gold;
        contains: has_random_60, has_1d2_obj;
 };
@@ -2972,7 +2974,7 @@ treasure "& Large Iron Chest" : not_stackable
            kind: CHEST;            letter: "&";   level: 35;    quantity: 1;
          subval: 10;                 cost: 150;  weight: 1000;        p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
        contains: carry_small_obj, carry_obj, carry_gold;
        contains: has_2d2_obj;
 };
@@ -2982,7 +2984,7 @@ treasure "& Small Steel Chest" : not_stackable
            kind: CHEST;            letter: "&";   level: 45;    quantity: 1;
          subval: 13;                 cost: 200;  weight: 500;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|4;
+         damage: 2d4;
        contains: carry_small_obj, carry_obj, carry_gold;
        contains: has_random_90, has_1d2_obj;
 };
@@ -2992,7 +2994,7 @@ treasure "& Large Steel Chest" : not_stackable
            kind: CHEST;            letter: "&";   level: 50;    quantity: 1;
          subval: 16;                 cost: 250;  weight: 1000;        p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
        contains: carry_small_obj, carry_obj, carry_gold;
        contains: has_1d2_obj, has_2d2_obj;
 };
@@ -3002,7 +3004,7 @@ treasure "& Rat Skeleton" : not_stackable
            kind: MISC;             letter: "s";   level: 1;     quantity: 1;
          subval: 1;                  cost: 0;    weight: 10;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Giant Centipede Skeleton" : not_stackable
@@ -3010,7 +3012,7 @@ treasure "& Giant Centipede Skeleton" : not_stackable
            kind: MISC;             letter: "s";   level: 1;     quantity: 1;
          subval: 2;                  cost: 0;    weight: 25;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "some Filthy Rags" : not_stackable
@@ -3018,7 +3020,7 @@ treasure "some Filthy Rags" : not_stackable
            kind: SOFT_ARMOR;       letter: "~";   level: 0;     quantity: 1;
          subval: 63;                 cost: 0;    weight: 20;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 1;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "& empty bottle" : not_stackable
@@ -3026,7 +3028,7 @@ treasure "& empty bottle" : not_stackable
            kind: MISC;             letter: "!";   level: 0;     quantity: 1;
          subval: 4;                  cost: 0;    weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "some shards of pottery" : not_stackable
@@ -3034,7 +3036,7 @@ treasure "some shards of pottery" : not_stackable
            kind: MISC;             letter: "~";   level: 0;     quantity: 1;
          subval: 5;                  cost: 0;    weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Human Skeleton" : not_stackable
@@ -3042,7 +3044,7 @@ treasure "& Human Skeleton" : not_stackable
            kind: MISC;             letter: "s";   level: 1;     quantity: 1;
          subval: 7;                  cost: 0;    weight: 60;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Dwarf Skeleton" : not_stackable
@@ -3050,7 +3052,7 @@ treasure "& Dwarf Skeleton" : not_stackable
            kind: MISC;             letter: "s";   level: 1;     quantity: 1;
          subval: 8;                  cost: 0;    weight: 50;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Elf Skeleton" : not_stackable
@@ -3058,7 +3060,7 @@ treasure "& Elf Skeleton" : not_stackable
            kind: MISC;             letter: "s";   level: 1;     quantity: 1;
          subval: 9;                  cost: 0;    weight: 40;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Gnome Skeleton" : not_stackable
@@ -3066,7 +3068,7 @@ treasure "& Gnome Skeleton" : not_stackable
            kind: MISC;             letter: "s";   level: 1;     quantity: 1;
          subval: 10;                 cost: 0;    weight: 25;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& broken set of teeth" : not_stackable
@@ -3074,7 +3076,7 @@ treasure "& broken set of teeth" : not_stackable
            kind: MISC;             letter: "s";   level: 0;     quantity: 1;
          subval: 11;                 cost: 0;    weight: 3;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& large broken bone" : not_stackable
@@ -3082,7 +3084,7 @@ treasure "& large broken bone" : not_stackable
            kind: MISC;             letter: "s";   level: 0;     quantity: 1;
          subval: 12;                 cost: 0;    weight: 2;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& broken stick" : not_stackable
@@ -3090,7 +3092,7 @@ treasure "& broken stick" : not_stackable
            kind: MISC;             letter: "~";   level: 0;     quantity: 1;
          subval: 13;                 cost: 0;    weight: 3;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& Ration~ of Food" : stacks_with_others_of_this_kind
@@ -3098,7 +3100,7 @@ treasure "& Ration~ of Food" : stacks_with_others_of_this_kind
            kind: FOOD;             letter: ",";   level: 0;     quantity: 5;
          subval: 26;                 cost: 3;    weight: 10;          p1: 5000;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
            sold: by_general_store*8;
 };
 
@@ -3107,7 +3109,7 @@ treasure "& Hard Biscuit~" : stacks_with_others_of_this_kind
            kind: FOOD;             letter: ",";   level: 0;     quantity: 5;
          subval: 29;                 cost: 1;    weight: 2;           p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
            sold: by_general_store*3, exclusively_in_town;
 };
 
@@ -3116,7 +3118,7 @@ treasure "& Strip~ of Beef Jerky" : stacks_with_others_of_this_kind
            kind: FOOD;             letter: ",";   level: 0;     quantity: 5;
          subval: 30;                 cost: 2;    weight: 4;           p1: 1750;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
            sold: by_general_store*2, exclusively_in_town;
 };
 
@@ -3125,7 +3127,7 @@ treasure "& Pint~ of Fine Ale" : stacks_with_others_of_this_kind
            kind: FOOD;             letter: ",";   level: 0;     quantity: 3;
          subval: 31;                 cost: 1;    weight: 10;          p1: 500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
            sold: by_general_store, exclusively_in_town;
 };
 
@@ -3134,7 +3136,7 @@ treasure "& Pint~ of Fine Wine" : stacks_with_others_of_this_kind
            kind: FOOD;             letter: ",";   level: 0;     quantity: 1;
          subval: 32;                 cost: 2;    weight: 10;          p1: 400;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
            sold: by_general_store, exclusively_in_town;
 };
 
@@ -3143,7 +3145,7 @@ treasure "& Pick" : not_stackable
            kind: DIGGING;          letter: "\";   level: 0;     quantity: 1;
          subval: 1;                  cost: 50;   weight: 150;         p1: 1;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|3;
+         damage: 1d3;
         special: tunnel;
            sold: by_general_store, exclusively_in_town;
 };
@@ -3153,7 +3155,7 @@ treasure "& Shovel" : not_stackable
            kind: DIGGING;          letter: "\";   level: 0;     quantity: 1;
          subval: 4;                  cost: 15;   weight: 60;          p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|2;
+         damage: 1d2;
         special: tunnel;
            sold: by_general_store, exclusively_in_town;
 };
@@ -3163,7 +3165,7 @@ treasure "Identify" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 2;
          subval: 3;                  cost: 50;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: identify;
            sold: by_alchemist*2, exclusively_in_town;
 };
@@ -3173,7 +3175,7 @@ treasure "Light" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 3;
          subval: 5;                  cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: light;
            sold: by_alchemist*2, exclusively_in_town;
 };
@@ -3183,7 +3185,7 @@ treasure "Phase Door" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 2;
          subval: 7;                  cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: phase_door;
            sold: by_alchemist*2, exclusively_in_town;
 };
@@ -3193,7 +3195,7 @@ treasure "Magic Mapping" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 2;
          subval: 11;                 cost: 40;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: magic_mapping;
            sold: by_alchemist*2, exclusively_in_town;
 };
@@ -3203,7 +3205,7 @@ treasure "Treasure Detection" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 2;
          subval: 14;                 cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_treasure;
            sold: by_alchemist*2, exclusively_in_town;
 };
@@ -3213,7 +3215,7 @@ treasure "Object Detection" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 2;
          subval: 15;                 cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_objects;
            sold: by_alchemist*2, exclusively_in_town;
 };
@@ -3223,7 +3225,7 @@ treasure "Detect Invisible" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 2;
          subval: 19;                 cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: detect_invisble;
            sold: by_alchemist, exclusively_in_town;
 };
@@ -3233,7 +3235,7 @@ treasure "Blessing" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 2;
          subval: 35;                 cost: 15;   weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: bless_i;
            sold: by_temple, exclusively_in_town;
 };
@@ -3243,7 +3245,7 @@ treasure "Word-of-Recall" : stacks_with_others_of_this_kind
            kind: SCROLL;           letter: "?";   level: 0;     quantity: 3;
          subval: 38;                 cost: 150;  weight: 5;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
    scroll_casts: recall;
            sold: by_temple, by_alchemist*3, exclusively_in_town;
 };
@@ -3253,7 +3255,7 @@ treasure "Cure Light Wounds" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 2;
          subval: 15;                 cost: 15;   weight: 4;           p1: 50;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: cure_wounds_i, cure_blindness;
            sold: exclusively_in_town;
 };
@@ -3263,7 +3265,7 @@ treasure "Heroism" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 2;
          subval: 34;                 cost: 35;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: heroism;
            sold: by_temple, exclusively_in_town;
 };
@@ -3273,7 +3275,7 @@ treasure "Boldness" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 2;
          subval: 36;                 cost: 10;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: cure_fear;
           sold: by_temple, exclusively_in_town;
 };
@@ -3283,7 +3285,7 @@ treasure "Slow Poison" : stacks_with_others_of_this_kind
            kind: POTION;           letter: "!";   level: 0;     quantity: 2;
          subval: 41;                 cost: 25;   weight: 4;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
   potion_causes: slow_poison;
            sold: by_alchemist, exclusively_in_town;
 };
@@ -3293,7 +3295,7 @@ treasure "& Brass Lantern~" : not_stackable
            kind: LIGHT;            letter: "~";   level: 1;     quantity: 1;
          subval: 0;                  cost: 35;   weight: 50;          p1: 7500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
            sold: by_general_store, exclusively_in_town;
 };
 
@@ -3302,7 +3304,7 @@ treasure "& Wooden Torch~" : stacks_with_same_p1_and_kind
            kind: LIGHT;            letter: "~";   level: 1;     quantity: 5;
          subval: 0;                  cost: 2;    weight: 30;          p1: 4000;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
            sold: by_general_store*3, exclusively_in_town;
 };
 
@@ -3311,7 +3313,7 @@ treasure "& Flask~ of Oil" : stacks_with_others_of_this_kind
            kind: FLASK;            letter: "!";   level: 1;     quantity: 5;
          subval: 0;                  cost: 3;    weight: 10;          p1: 7500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
         special: ego_flame_tongue;
            sold: by_general_store*2, exclusively_in_town;
 };
@@ -3321,7 +3323,7 @@ treasure "& open door" : not_pickupable
            kind: OPEN_DOOR;        letter: "'";   level: 0;     quantity: 1;
          subval: 1;                  cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& closed door" : not_pickupable
@@ -3329,7 +3331,7 @@ treasure "& closed door" : not_pickupable
            kind: CLOSED_DOOR;      letter: "+";   level: 0;     quantity: 1;
          subval: 19;                 cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "& secret door" : not_pickupable
@@ -3337,7 +3339,7 @@ treasure "& secret door" : not_pickupable
            kind: SECRET_DOOR;      letter: 35;    level: 0;     quantity: 1;
          subval: 19;                 cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "an up staircase" : not_pickupable
@@ -3345,7 +3347,7 @@ treasure "an up staircase" : not_pickupable
            kind: UP_STAIR;         letter: "<";   level: 0;     quantity: 1;
          subval: 1;                  cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "a down staircase" : not_pickupable
@@ -3353,7 +3355,7 @@ treasure "a down staircase" : not_pickupable
            kind: DOWN_STAIR;       letter: ">";   level: 0;     quantity: 1;
          subval: 1;                  cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 };
 
 treasure "General Store" : stacks_with_others_of_this_kind
@@ -3361,7 +3363,7 @@ treasure "General Store" : stacks_with_others_of_this_kind
            kind: STORE_DOOR;       letter: "1";   level: 0;     quantity: 1;
          subval: 37;                 cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "Armory" : stacks_with_others_of_this_kind
@@ -3369,7 +3371,7 @@ treasure "Armory" : stacks_with_others_of_this_kind
            kind: STORE_DOOR;       letter: "2";   level: 0;     quantity: 1;
          subval: 38;                 cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "Weapon Smiths" : stacks_with_others_of_this_kind
@@ -3377,7 +3379,7 @@ treasure "Weapon Smiths" : stacks_with_others_of_this_kind
            kind: STORE_DOOR;       letter: "3";   level: 0;     quantity: 1;
          subval: 39;                 cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "Temple" : stacks_with_others_of_this_kind
@@ -3385,7 +3387,7 @@ treasure "Temple" : stacks_with_others_of_this_kind
            kind: STORE_DOOR;       letter: "4";   level: 0;     quantity: 1;
          subval: 40;                 cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "Alchemy Shop" : stacks_with_others_of_this_kind
@@ -3393,7 +3395,7 @@ treasure "Alchemy Shop" : stacks_with_others_of_this_kind
            kind: STORE_DOOR;       letter: "5";   level: 0;     quantity: 1;
          subval: 41;                 cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "Magic Shop" : stacks_with_others_of_this_kind
@@ -3401,7 +3403,7 @@ treasure "Magic Shop" : stacks_with_others_of_this_kind
            kind: STORE_DOOR;       letter: "6";   level: 0;     quantity: 1;
          subval: 42;                 cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "an open pit" : not_pickupable
@@ -3409,7 +3411,7 @@ treasure "an open pit" : not_pickupable
            kind: VIS_TRAP;         letter: " ";   level: 50;    quantity: 1;
          subval: 1;                  cost: 0;    weight: 0;           p1: 1;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
 };
 
 treasure "an arrow trap" : not_pickupable
@@ -3417,7 +3419,7 @@ treasure "an arrow trap" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 90;    quantity: 1;
          subval: 2;                  cost: 0;    weight: 0;           p1: 3;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|8;
+         damage: 1d8;
 };
 
 treasure "a covered pit" : not_pickupable
@@ -3425,7 +3427,7 @@ treasure "a covered pit" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 60;    quantity: 1;
          subval: 3;                  cost: 0;    weight: 0;           p1: 2;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
 };
 
 treasure "a trap door" : not_pickupable
@@ -3433,7 +3435,7 @@ treasure "a trap door" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 75;    quantity: 1;
          subval: 4;                  cost: 0;    weight: 0;           p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|8;
+         damage: 2d8;
 };
 
 treasure "a gas trap" : not_pickupable
@@ -3441,7 +3443,7 @@ treasure "a gas trap" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 95;    quantity: 1;
          subval: 5;                  cost: 0;    weight: 0;           p1: 3;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
 };
 
 treasure "a loose rock" : not_pickupable
@@ -3449,7 +3451,7 @@ treasure "a loose rock" : not_pickupable
            kind: INVIS_TRAP;       letter: ";";   level: 10;    quantity: 1;
          subval: 6;                  cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "a dart trap" : not_pickupable
@@ -3457,7 +3459,7 @@ treasure "a dart trap" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 110;   quantity: 1;
          subval: 7;                  cost: 0;    weight: 0;           p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
 };
 
 treasure "a strange rune" : not_pickupable
@@ -3465,7 +3467,7 @@ treasure "a strange rune" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 90;    quantity: 1;
          subval: 8;                  cost: 0;    weight: 0;           p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "some loose rock" : not_pickupable
@@ -3473,7 +3475,7 @@ treasure "some loose rock" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 90;    quantity: 1;
          subval: 9;                  cost: 0;    weight: 0;           p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
 };
 
 treasure "a gas trap" : not_pickupable
@@ -3481,7 +3483,7 @@ treasure "a gas trap" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 105;   quantity: 1;
          subval: 10;                 cost: 0;    weight: 0;           p1: 10;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
 };
 
 treasure "a strange rune" : not_pickupable
@@ -3489,7 +3491,7 @@ treasure "a strange rune" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 90;    quantity: 1;
          subval: 11;                 cost: 0;    weight: 0;           p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "a blackened spot" : not_pickupable
@@ -3497,7 +3499,7 @@ treasure "a blackened spot" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 110;   quantity: 1;
          subval: 12;                 cost: 0;    weight: 0;           p1: 10;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 4|6;
+         damage: 4d6;
 };
 
 treasure "some corroded rock" : not_pickupable
@@ -3505,7 +3507,7 @@ treasure "some corroded rock" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 110;   quantity: 1;
          subval: 13;                 cost: 0;    weight: 0;           p1: 10;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 4|6;
+         damage: 4d6;
 };
 
 treasure "a gas trap" : not_pickupable
@@ -3513,7 +3515,7 @@ treasure "a gas trap" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 105;   quantity: 1;
          subval: 14;                 cost: 0;    weight: 0;           p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 2|6;
+         damage: 2d6;
 };
 
 treasure "a gas trap" : not_pickupable
@@ -3521,7 +3523,7 @@ treasure "a gas trap" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 110;   quantity: 1;
          subval: 15;                 cost: 0;    weight: 0;           p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|4;
+         damage: 1d4;
 };
 
 treasure "a gas trap" : not_pickupable
@@ -3529,7 +3531,7 @@ treasure "a gas trap" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 105;   quantity: 1;
          subval: 16;                 cost: 0;    weight: 0;           p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|8;
+         damage: 1d8;
 };
 
 treasure "a dart trap" : not_pickupable
@@ -3537,7 +3539,7 @@ treasure "a dart trap" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 110;   quantity: 1;
          subval: 17;                 cost: 0;    weight: 0;           p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|8;
+         damage: 1d8;
 };
 
 treasure "a dart trap" : not_pickupable
@@ -3545,7 +3547,7 @@ treasure "a dart trap" : not_pickupable
            kind: INVIS_TRAP;       letter: "^";   level: 110;   quantity: 1;
          subval: 18;                 cost: 0;    weight: 0;           p1: 5;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|8;
+         damage: 1d8;
 };
 
 treasure "some rubble" : not_pickupable
@@ -3553,7 +3555,7 @@ treasure "some rubble" : not_pickupable
            kind: RUBBLE;           letter: ":";   level: 0;     quantity: 1;
          subval: 1;                  cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "& Pint~ of Fine Grade Mush" : stacks_with_others_of_this_kind
@@ -3561,7 +3563,7 @@ treasure "& Pint~ of Fine Grade Mush" : stacks_with_others_of_this_kind
            kind: FOOD;             letter: ",";   level: 1;     quantity: 1;
          subval: 127;                cost: 1;    weight: 1;           p1: 1500;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 1|1;
+         damage: 1d1;
 unique_function: created_by_spell;
 };
 
@@ -3570,7 +3572,7 @@ treasure "a strange rune" : stacks_with_others_of_this_kind
            kind: VIS_TRAP;         letter: "^";   level: 10;    quantity: 1;
          subval: 35;                 cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 unique_function: scare_monster;
 };
 
@@ -3579,7 +3581,7 @@ treasure "copper" : not_stackable
            kind: GOLD;             letter: "$";   level: 1;     quantity: 1;
          subval: 1;                  cost: 3;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "copper" : not_stackable
@@ -3587,7 +3589,7 @@ treasure "copper" : not_stackable
            kind: GOLD;             letter: "$";   level: 1;     quantity: 1;
          subval: 2;                  cost: 4;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "copper" : not_stackable
@@ -3595,7 +3597,7 @@ treasure "copper" : not_stackable
            kind: GOLD;             letter: "$";   level: 1;     quantity: 1;
          subval: 3;                  cost: 5;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "silver" : not_stackable
@@ -3603,7 +3605,7 @@ treasure "silver" : not_stackable
            kind: GOLD;             letter: "$";   level: 1;     quantity: 1;
          subval: 4;                  cost: 6;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "silver" : not_stackable
@@ -3611,7 +3613,7 @@ treasure "silver" : not_stackable
            kind: GOLD;             letter: "$";   level: 1;     quantity: 1;
          subval: 5;                  cost: 7;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "silver" : not_stackable
@@ -3619,7 +3621,7 @@ treasure "silver" : not_stackable
            kind: GOLD;             letter: "$";   level: 1;     quantity: 1;
          subval: 6;                  cost: 8;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "garnets" : not_stackable
@@ -3627,7 +3629,7 @@ treasure "garnets" : not_stackable
            kind: GOLD;             letter: "*";   level: 1;     quantity: 1;
          subval: 7;                  cost: 9;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "garnets" : not_stackable
@@ -3635,7 +3637,7 @@ treasure "garnets" : not_stackable
            kind: GOLD;             letter: "*";   level: 1;     quantity: 1;
          subval: 8;                  cost: 10;   weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "gold" : not_stackable
@@ -3643,7 +3645,7 @@ treasure "gold" : not_stackable
            kind: GOLD;             letter: "$";   level: 1;     quantity: 1;
          subval: 9;                  cost: 12;   weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "gold" : not_stackable
@@ -3651,7 +3653,7 @@ treasure "gold" : not_stackable
            kind: GOLD;             letter: "$";   level: 1;     quantity: 1;
          subval: 10;                 cost: 14;   weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "gold" : not_stackable
@@ -3659,7 +3661,7 @@ treasure "gold" : not_stackable
            kind: GOLD;             letter: "$";   level: 1;     quantity: 1;
          subval: 11;                 cost: 16;   weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "opals" : not_stackable
@@ -3667,7 +3669,7 @@ treasure "opals" : not_stackable
            kind: GOLD;             letter: "*";   level: 1;     quantity: 1;
          subval: 12;                 cost: 18;   weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "sapphires" : not_stackable
@@ -3675,7 +3677,7 @@ treasure "sapphires" : not_stackable
            kind: GOLD;             letter: "*";   level: 1;     quantity: 1;
          subval: 13;                 cost: 20;   weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "gold" : not_stackable
@@ -3683,7 +3685,7 @@ treasure "gold" : not_stackable
            kind: GOLD;             letter: "$";   level: 1;     quantity: 1;
          subval: 14;                 cost: 24;   weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "rubies" : not_stackable
@@ -3691,7 +3693,7 @@ treasure "rubies" : not_stackable
            kind: GOLD;             letter: "*";   level: 1;     quantity: 1;
          subval: 15;                 cost: 28;   weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "diamonds" : not_stackable
@@ -3699,7 +3701,7 @@ treasure "diamonds" : not_stackable
            kind: GOLD;             letter: "*";   level: 1;     quantity: 1;
          subval: 16;                 cost: 32;   weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "emeralds" : not_stackable
@@ -3707,7 +3709,7 @@ treasure "emeralds" : not_stackable
            kind: GOLD;             letter: "*";   level: 1;     quantity: 1;
          subval: 17;                 cost: 40;   weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "mithril" : not_stackable
@@ -3715,7 +3717,7 @@ treasure "mithril" : not_stackable
            kind: GOLD;             letter: "$";   level: 1;     quantity: 1;
          subval: 18;                 cost: 80;   weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 };
 
 treasure "nothing" : stacks_with_others_of_this_kind
@@ -3723,7 +3725,7 @@ treasure "nothing" : stacks_with_others_of_this_kind
            kind: NOTHING;          letter: " ";   level: 0;     quantity: 0;
          subval: 0;                  cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 unique_function: inventory_object;
 };
 
@@ -3732,7 +3734,7 @@ treasure "& ruined chest" : not_stackable
            kind: CHEST;            letter: "&";   level: 0;     quantity: 1;
          subval: 0;                  cost: 0;    weight: 250;         p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 unique_function: chest_ruined;
 };
 
@@ -3741,7 +3743,7 @@ treasure "" : not_stackable
            kind: NOTHING;          letter: " ";   level: 0;     quantity: 0;
          subval: 0;                  cost: 0;    weight: 0;           p1: 0;
           to_ac: 0;                to_hit: 0;    to_dam: 0;           ac: 0;
-         damage: 0|0;
+         damage: none;
 unique_function: wizard_object;
 };
 

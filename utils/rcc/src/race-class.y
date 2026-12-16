@@ -352,6 +352,7 @@ void PutSpellName(char *s1, char *s2, int consistency_check);
 void PutPrayerName(char *s1, char *s2, int consistency_check);
 void CheckBackground (int chart, int next);
 void PutClass (char *s, class_template_t *tmpl_P, int consistency_check);
+int is_all_digits(const char *str);
 
 %}
 
@@ -368,6 +369,10 @@ void PutClass (char *s, class_template_t *tmpl_P, int consistency_check);
 	int ival;
 	double dval;
 	char sval[MAX_TOK_LEN];
+	struct {
+		int count;
+		int sides;
+	} dice;
 	}
 
 /*
@@ -384,7 +389,7 @@ void PutClass (char *s, class_template_t *tmpl_P, int consistency_check);
 %token ROLL SOCIAL_CLASS_BONUS ADJUST_PER_ONE_THIRD_LEVEL MALE_TITLES 
 %token FEMALE_TITLES SPELLS SPELL LEVEL MANA FAIL EXP PRAYERS PRAYER 
 %token ADJUST_BASE_TO_HIT ADJUST_BASE_TO_HIT_WITH_BOWS ADJUST_USE_DEVICE 
-%token ADJUST_DISARMING ADJUST_SAVING_THROW SPELL_NAMES PRAYER_NAMES
+%token ADJUST_DISARMING ADJUST_SAVING_THROW SPELL_NAMES PRAYER_NAMES NONE
 
 %{
 static symInit_t 
@@ -446,6 +451,7 @@ keywordInit[] =
     { "adjust_saving_throw", ADJUST_SAVING_THROW},
     { "spell_names", SPELL_NAMES},
     { "prayer_names", PRAYER_NAMES},
+    { "none", NONE},
     { NULL, 0 }
 };
 %}
@@ -458,6 +464,7 @@ keywordInit[] =
 %token <ival> INT_LIT		/* integer literal			    */
 %token <sval> STRING_LIT	/* string literal			    */
 %token <ival> BOOL_LIT		/* boolean literal			    */
+%type <dice> HITDICE_LIT        /* 1d1, 2d3 etc                             */
 
 /*
  * ASCII chars are their own tokens
@@ -478,22 +485,6 @@ race_and_class	:	race_def ';' race_and_class
 		|	exp_levels_def ';' race_and_class
                 |       spell_names_def ';' race_and_class
                 |       prayer_names_def ';' race_and_class
-		|	comment_def  race_and_class
-		|	/* empty */
-		;
-
-comment_def 	: 	'#' comments 
-			{/*don't do anything*/;}
-		;
-
-comments	: 	comment more_comments
-		;
-
-comment		: 	IDENTIFIER  
-			{/* don't do anything with it*/;}
-		;
-
-more_comments	:  	comment more_comments
 		|	/* empty */
 		;
 
@@ -519,6 +510,102 @@ class_def	:	CLASS STRING_LIT '{' class_attributes '}'
 				}
 		;
 
+HITDICE_LIT     :       IDENTIFIER
+                        {
+                          const char *s = $<sval>1;
+                          const char *d = strchr (s, 'd');
+                          char *end = NULL;
+                          int count = 0;
+                          int sides = 0;
+
+                          if (!d)
+                            d = strchr (s, 'D');
+                          if (!d || d == s || d[1] == '\0')
+                            {
+                              yyerror ("invalid hitdice (expected e.g. 108d67)");
+                              YYERROR;
+                            }
+
+                          for (const char *p = s; p < d; p++)
+                            {
+                              if (!isdigit ((unsigned char) *p))
+                                {
+                                  yyerror ("invalid dice count");
+                                  YYERROR;
+                                }
+                              count = count * 10 + (*p - '0');
+                            }
+
+                          if (!is_all_digits (d + 1))
+                            {
+                              yyerror ("invalid dice sides");
+                              YYERROR;
+                            }
+
+                          sides = (int) strtol (d + 1, &end, 10);
+                          if (count < 0 || *end != '\0' || sides < 0)
+                            {
+                              yyerror ("invalid dice sides");
+                              YYERROR;
+                            }
+
+                          $$.count = count;
+                          $$.sides = sides;
+                        }
+                |       INT_LIT IDENTIFIER
+                        {
+                          int count = $<ival>1;
+                          const char *s = $<sval>2;
+                          char *end = NULL;
+                          int sides = 0;
+
+                          if (count < 0 ||
+                              (s[0] != 'd' && s[0] != 'D') ||
+                              s[1] == '\0')
+                            {
+                              yyerror ("invalid hitdice (expected e.g. 1d6)");
+                              YYERROR;
+                            }
+
+                          if (!is_all_digits (s + 1))
+                            {
+                              yyerror ("invalid dice sides");
+                              YYERROR;
+                            }
+
+                          sides = (int) strtol (s + 1, &end, 10);
+                          if (*end != '\0' || sides < 0)
+                            {
+                              yyerror ("invalid number of sides in hitdice");
+                              YYERROR;
+                            }
+
+                          $$.count = count;
+                          $$.sides = sides;
+                        }
+                |       INT_LIT IDENTIFIER INT_LIT
+                        {
+                          int count = $<ival>1;
+                          int sides = $<ival>3;
+
+                          if (count < 0 || sides < 0 ||
+                              (strcmp ($<sval>2, "d") != 0 &&
+                               strcmp ($<sval>2, "D") != 0))
+                            {
+                              yyerror ("invalid hitdice (expected e.g. 1d6)");
+                              YYERROR;
+                            }
+
+                          $$.count = count;
+                          $$.sides = sides;
+                        }
+                |       NONE
+                        {
+                          $$.count = 0;
+                          $$.sides = 0;
+                        }
+                ;
+
 race_attributes :	race_attribute ';' race_attributes
                 |	classes_def ';' race_attributes
                 |	price_race_adj ';' race_attributes
@@ -527,28 +614,28 @@ race_attributes :	race_attribute ';' race_attributes
 		|	/* empty */
 		;
 
-race_attribute  :	AGE ':' INT_LIT '|' INT_LIT
-				{ tmpRace.val.r.b_age = $<ival>3;
-                                  tmpRace.val.r.m_age = $<ival>5;
+race_attribute  :	AGE ':' HITDICE_LIT
+				{ tmpRace.val.r.b_age = $3.count;
+                                  tmpRace.val.r.m_age = $3.sides;
 				  tmpRace.def.age = TRUE; }
 		|	INFRA_VISION ':' INT_LIT 
 				{ tmpRace.val.r.infra = $<ival>3;
 				  tmpRace.def.infra_vision = TRUE; }
-		|	MALE_HEIGHT ':' INT_LIT '|' INT_LIT
-				{ tmpRace.val.r.m_b_ht = $<ival>3;
-				  tmpRace.val.r.m_m_ht = $<ival>5;
+		|	MALE_HEIGHT ':' HITDICE_LIT
+				{ tmpRace.val.r.m_b_ht = $3.count;
+				  tmpRace.val.r.m_m_ht = $3.sides;
 				  tmpRace.def.male_height = TRUE; }
-		|	MALE_WEIGHT ':' INT_LIT '|' INT_LIT
-				{ tmpRace.val.r.m_b_wt = $<ival>3;
-				  tmpRace.val.r.m_m_wt = $<ival>5;
+		|	MALE_WEIGHT ':' HITDICE_LIT
+				{ tmpRace.val.r.m_b_wt = $3.count;
+				  tmpRace.val.r.m_m_wt = $3.sides;
 				  tmpRace.def.male_weight = TRUE; }
-		|	FEMALE_HEIGHT ':' INT_LIT '|' INT_LIT
-				{ tmpRace.val.r.f_b_ht = $<ival>3;
-				  tmpRace.val.r.f_m_ht = $<ival>5;
+		|	FEMALE_HEIGHT ':' HITDICE_LIT
+				{ tmpRace.val.r.f_b_ht = $3.count;
+				  tmpRace.val.r.f_m_ht = $3.sides;
 				  tmpRace.def.female_height = TRUE; }
-		|	FEMALE_WEIGHT ':' INT_LIT '|' INT_LIT
-				{ tmpRace.val.r.f_b_wt = $<ival>3;
-				  tmpRace.val.r.f_m_wt = $<ival>5;
+		|	FEMALE_WEIGHT ':' HITDICE_LIT
+				{ tmpRace.val.r.f_b_wt = $3.count;
+				  tmpRace.val.r.f_m_wt = $3.sides;
 				  tmpRace.def.female_weight = TRUE; }
 		|	HIT_POINTS ':' INT_LIT
 				{ tmpRace.val.r.bhitdie = $<ival>3;
@@ -699,11 +786,11 @@ shopkeep_attr   :       STORE ':' STRING_LIT
                 |       HAGGLE_PER ':' INT_LIT
                                 {tmpShopkeep.def.haggle_per = TRUE;
                                  tmpShopkeep.val.haggle_per = $<ival>3;}
-                |       INFLATE ':' INT_LIT '|' INT_LIT
+                |       INFLATE ':' HITDICE_LIT
                                 {tmpShopkeep.def.inflate = TRUE;
-                                 tmpShopkeep.val.min_inflate = $<ival>3;
+                                 tmpShopkeep.val.min_inflate = $3.count;
                                  tmpShopkeep.val.max_inflate = 
-                                   tmpShopkeep.val.min_inflate + $<ival>5;}
+                                   tmpShopkeep.val.min_inflate + $3.sides;}
                 |       MAX_INSULTS ':' INT_LIT
                                 {tmpShopkeep.def.max_insults = TRUE;
                                  tmpShopkeep.val.insult_max = $<ival>3;}
@@ -2670,6 +2757,19 @@ void WriteNames()
   fprintf (arguments.rcc.outfile,
     "  }\n");
   fprintf (arguments.rcc.outfile,"};\n\n");
+}
+
+int is_all_digits(const char *str)
+{
+    while (*str)
+    {
+        if (!isdigit((unsigned char)*str))
+            return 0;
+
+        str++;
+    }
+
+    return 1;
 }
 
 int

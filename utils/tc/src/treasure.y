@@ -584,6 +584,7 @@ extern void AddAdjective (char *s);
 extern void PutSyllables ();
 void AddUniqueFunction (char *s);
 int MergeClassTemplate (char *s, template_t *t1);
+int is_all_digits(const char *str);
 
 
 %}
@@ -601,6 +602,10 @@ int MergeClassTemplate (char *s, template_t *t1);
 	int ival;
 	double dval;
 	char sval[MAX_TOK_LEN];
+	struct {
+		int count;
+		int sides;
+	} dice;
 	}
 
 /*
@@ -658,6 +663,7 @@ keywordInit[] =
 %token <ival> INT_LIT		/* integer literal			    */
 %token <sval> STRING_LIT	/* string literal			    */
 %token <ival> BOOL_LIT		/* boolean literal			    */
+%type <dice> HITDICE_LIT        /* 1d1, 2d3 etc                             */
 
 /*
  * ASCII chars are their own tokens
@@ -677,24 +683,104 @@ treasures	:	class_def ';' treasures
 		|	treasure_def ';' treasures
 		|	unidentified_def ';' treasures
 		|	syllables_def ';' treasures
-		|	comment_def  treasures
 		|	/* empty */
 		;
 
-comment_def 	: 	'#' comments 
-			{/*don't do anything*/;}
-		;
+HITDICE_LIT     :       IDENTIFIER
+                        {
+                          const char *s = $<sval>1;
+                          const char *d = strchr (s, 'd');
+                          char *end = NULL;
+                          int count = 0;
+                          int sides = 0;
 
-comments	: 	comment more_comments
-		;
+                          if (!d)
+                            d = strchr (s, 'D');
+                          if (!d || d == s || d[1] == '\0')
+                            {
+                              yyerror ("invalid hitdice (expected e.g. 108d67)");
+                              YYERROR;
+                            }
 
-comment		: 	IDENTIFIER  
-			{/* don't do anything with it*/;}
-		;
+                          for (const char *p = s; p < d; p++)
+                            {
+                              if (!isdigit ((unsigned char) *p))
+                                {
+                                  yyerror ("invalid dice count");
+                                  YYERROR;
+                                }
+                              count = count * 10 + (*p - '0');
+                            }
 
-more_comments	:  	comment more_comments
-		|	/* empty */
-		;
+                          if (!is_all_digits (d + 1))
+                            {
+                              yyerror ("invalid dice sides");
+                              YYERROR;
+                            }
+
+                          sides = (int) strtol (d + 1, &end, 10);
+                          if (count < 0 || *end != '\0' || sides < 0)
+                            {
+                              yyerror ("invalid dice sides");
+                              YYERROR;
+                            }
+
+                          $$.count = count;
+                          $$.sides = sides;
+                        }
+                |       INT_LIT IDENTIFIER
+                        {
+                          int count = $<ival>1;
+                          const char *s = $<sval>2;
+                          char *end = NULL;
+                          int sides = 0;
+
+                          if (count < 0 ||
+                              (s[0] != 'd' && s[0] != 'D') ||
+                              s[1] == '\0')
+                            {
+                              yyerror ("invalid hitdice (expected e.g. 1d6)");
+                              YYERROR;
+                            }
+
+                          if (!is_all_digits (s + 1))
+                            {
+                              yyerror ("invalid dice sides");
+                              YYERROR;
+                            }
+
+                          sides = (int) strtol (s + 1, &end, 10);
+                          if (*end != '\0' || sides < 0)
+                            {
+                              yyerror ("invalid number of sides in hitdice");
+                              YYERROR;
+                            }
+
+                          $$.count = count;
+                          $$.sides = sides;
+                        }
+                |       INT_LIT IDENTIFIER INT_LIT
+                        {
+                          int count = $<ival>1;
+                          int sides = $<ival>3;
+
+                          if (count < 0 || sides < 0 ||
+                              (strcmp ($<sval>2, "d") != 0 &&
+                               strcmp ($<sval>2, "D") != 0))
+                            {
+                              yyerror ("invalid hitdice (expected e.g. 1d6)");
+                              YYERROR;
+                            }
+
+                          $$.count = count;
+                          $$.sides = sides;
+                        }
+                |       NONE
+                        {
+                          $$.count = 0;
+                          $$.sides = 0;
+                        }
+                ;
 
 syllables_def   :	SYLLABLES '{' adjectives '}'
 				{ PutSyllables (); }
@@ -757,9 +843,9 @@ features	:	feature ';' features
 feature		:	LEVEL ':' INT_LIT
 				{ tmpTemplate.val.level = $<ival>3;
 				  tmpTemplate.def.level = TRUE; }
-		|	DAMAGE ':' INT_LIT '|' INT_LIT
-				{ tmpTemplate.val.damage[0] = $<ival>3;
-				  tmpTemplate.val.damage[1] = $<ival>5;
+		|	DAMAGE ':' HITDICE_LIT
+				{ tmpTemplate.val.damage[0] = $3.count;
+				  tmpTemplate.val.damage[1] = $3.sides;
 				  tmpTemplate.def.damage = TRUE; }
 		|	COST ':' INT_LIT
 				{ tmpTemplate.val.cost = $<ival>3;
@@ -3547,6 +3633,19 @@ void CheckForRequiredTreasures()
 
   free (argz);
   return;
+}
+
+int is_all_digits(const char *str)
+{
+    while (*str)
+    {
+        if (!isdigit((unsigned char)*str))
+            return 0;
+
+        str++;
+    }
+
+    return 1;
 }
 
 int
