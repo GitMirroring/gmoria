@@ -292,6 +292,11 @@ int MergeClassTemplate (char *s, template_t *t1);
 int FindAttackCount (int8u *damage);
 int is_all_digits(const char *str);
 
+/* Count every error so mc_main can refuse to write output.  These sit at the
+ * very end of the prologue so that they come after all the headers. */
+static int num_errors;
+#define yyerror(s) (yyerror ((s)), num_errors++)
+#define ErrMsg(s) (ErrMsg ((s)), num_errors++)
 
 %}
 
@@ -499,9 +504,6 @@ parent_class	:	IDENTIFIER
 				{ MergeClassTemplate ($<sval>1, &tmpTemplate);
 				  creatureAttacks = 
 				    FindAttackCount (tmpTemplate.val.damage); }
-		|	/* empty */
-				{ tmpTemplate = blankTemplate;
-				  creatureAttacks = 0; }
 		;
 
 
@@ -561,15 +563,15 @@ feature		:	LEVEL ':' INT_LIT
 		|	SPELL ':' spells
 		|	SPELL INT_LIT '/' INT_LIT ':' spells
 				{ 
-                                  int i = $<ival>3;
-                                  int j = $<ival>5;
+                                  int i = $<ival>2;
+                                  int j = $<ival>4;
 				  AddFreq (i, j, "spell");
 				}
   		|	BREATH ':' breaths
 		|	BREATH INT_LIT '/' INT_LIT ':' breaths
 				{ 
-                                  int i = $<ival>3;
-                                  int j = $<ival>5;
+                                  int i = $<ival>2;
+                                  int j = $<ival>4;
 				  AddFreq (i, j, "breath");
 				}
 		|	RESIST ':' resists
@@ -1360,7 +1362,7 @@ AddFreq (int i, int chance, char *kind)
       sprintf (s1, "Setting new %s frequency causes previous spells or breaths to happen at this new rate which probably isn't want you want.", kind);
       ErrMsg (s1);
     }
-  else if (i != 1 || (chance < 0 || chance > 15))
+  else if (i != 1 || (chance < 1 || chance > 15))
     {
       sprintf (s1, "%s frequency must be between 1/1 and 1/15.", kind);
       ErrMsg (s1);
@@ -1411,6 +1413,27 @@ InitTables ()
   return;
 }
 
+/* A C character literal for C: escapes ' and \ and non-printing bytes. */
+static const char *
+c_char_literal (int c)
+{
+  static char buf[8];
+  unsigned char u = (unsigned char) c;
+  switch (u)
+    {
+    case '\'':  return "'\\''";
+    case '\\':  return "'\\\\'";
+    case '\n':  return "'\\n'";
+    case '\t':  return "'\\t'";
+    default:
+      if (u >= 0x20 && u < 0x7f)
+        sprintf (buf, "'%c'", u);
+      else
+        sprintf (buf, "'\\%03o'", u);
+      return buf;
+    }
+}
+
 void 
 WriteCreature (template_t *tmpl_P)
 {
@@ -1423,9 +1446,9 @@ WriteCreature (template_t *tmpl_P)
 	   (unsigned int) tmpl_P->val.spells, tmpl_P->val.cdefense, 
 	   tmpl_P->val.mexp, tmpl_P->val.sleep);
   fprintf (arguments.mc.outfile, 
-	   " %2d, %3d, %2d, '%c', {%3d,%2d}, {%3d,%3d,%3d,%3d}, %3d},\n",
+	   " %2d, %3d, %2d, %s, {%3d,%2d}, {%3d,%3d,%3d,%3d}, %3d},\n",
 	   tmpl_P->val.aaf, tmpl_P->val.ac, tmpl_P->val.speed,
-	   tmpl_P->val.cchar,
+	   c_char_literal (tmpl_P->val.cchar),
 	   tmpl_P->val.hd[0], tmpl_P->val.hd[1],
 	   tmpl_P->val.damage[0], tmpl_P->val.damage[1],
 	   tmpl_P->val.damage[2], tmpl_P->val.damage[3],
@@ -1643,7 +1666,7 @@ MergeClassTemplate (char *s, template_t *t1)
     }
   if (t2.def.special == TRUE)
     {
-      t1->val.cmove |= (t2.val.cmove & CM_SPECIAL & CM_WIN);
+      t1->val.cmove |= (t2.val.cmove & (CM_SPECIAL | CM_WIN));
       t1->def.special = TRUE;
     }
   if (t2.def.treasure == TRUE)
@@ -1653,12 +1676,16 @@ MergeClassTemplate (char *s, template_t *t1)
     }
   if (t2.def.spell == TRUE)
     {
-      t1->val.spells = (t2.val.spells & CS_SPELLS & CS_FREQ);
+      t1->val.spells |= (t2.val.spells & CS_SPELLS);
+      if (t2.val.spells & CS_FREQ) /* a later parent's frequency wins */
+        t1->val.spells = (t1->val.spells & ~CS_FREQ) | (t2.val.spells & CS_FREQ);
       t1->def.spell = TRUE;
     }
   if (t2.def.breath == TRUE)
     {
-      t1->val.spells |= (t2.val.spells & CS_BREATHE & CS_FREQ);
+      t1->val.spells |= (t2.val.spells & CS_BREATHE);
+      if (t2.val.spells & CS_FREQ)
+        t1->val.spells = (t1->val.spells & ~CS_FREQ) | (t2.val.spells & CS_FREQ);
       t1->def.breath = TRUE;
     }
   if (t2.def.resist == TRUE)
@@ -1715,6 +1742,7 @@ MergeClassTemplate (char *s, template_t *t1)
       t2attackcount = FindAttackCount (t2.val.damage);
       for (i = 0; i < t2attackcount; i++)
 	{
+	  found = 0;
 	  /* do i have this one already? */
 	  for (j = 0; j < creatureAttacks; j++)
 	    {
@@ -1781,7 +1809,7 @@ GetClassTemplate (char *s)
 void 
 NotDefined(char *name, char *s)
 {
-  fprintf (arguments.mc.outfile, 
+  fprintf (stderr,
 	   "Warning: %s not defined for \"%s\", line %d\n",
 	   s, name, lineNo);
   return;
@@ -2019,7 +2047,7 @@ mc_main (char *inputFilename)
 	}
     }
 
-  if (yyparse ()) 
+  if (yyparse () || num_errors)
     {
       fprintf (stderr, "Errors prevent continuation.\n");
       return -2;

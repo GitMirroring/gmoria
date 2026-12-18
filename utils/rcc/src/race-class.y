@@ -454,6 +454,12 @@ keywordInit[] =
     { "none", NONE},
     { NULL, 0 }
 };
+/* Count every error so rcc_main can refuse to write output.  These sit at the
+ * very end of the prologue so that they come after all the headers. */
+static int num_errors;
+#define yyerror(s) (yyerror ((s)), num_errors++)
+#define ErrMsgLineNo(m, l) (ErrMsgLineNo ((m), (l)), num_errors++)
+
 %}
 /*
  * Entities
@@ -776,12 +782,13 @@ more_shop_attrs :       shopkeep_attr ';' more_shop_attrs
 shopkeep_attr   :       STORE ':' CHAR_LIT
                                 {
                                  char c = (char) $<ival>3;
-                                 if (arguments.rcc.consistency_check)
-                                   {
-                                     int num = c - '1';
-                                     if (num < 0 || num > MAX_STORES)
-                                       yyerror ("invalid store");
-                                   }
+                                 /* always checked: a bad store number would index past the end of the
+                                  * shopkeeper tables */
+                                 {
+                                   int num = c - '1';
+                                   if (num < 0 || num >= MAX_STORES)
+                                     yyerror ("invalid store");
+                                 }
                                  tmpShopkeep.def.store = TRUE;
                                  tmpShopkeep.val.pstore = c - '1';}
                 |       HAGGLE_PER ':' INT_LIT
@@ -1134,7 +1141,7 @@ more_spell_names:       spell_name more_spell_names
                 ;
 
 spell_name      :       IDENTIFIER ':' STRING_LIT ';'
-                         { PutSpellName ($<sval>2, $<sval>3,
+                         { PutSpellName ($<sval>1, $<sval>3,
                                          arguments.rcc.consistency_check);
                          }
                 ;
@@ -1150,7 +1157,7 @@ more_prayer_names:       prayer_name more_prayer_names
                 ;
 
 prayer_name      :       IDENTIFIER ':' STRING_LIT ';'
-                         { PutPrayerName ($<sval>2, $<sval>3,
+                         { PutPrayerName ($<sval>1, $<sval>3,
                                          arguments.rcc.consistency_check);
                          }
                 ;
@@ -1308,12 +1315,17 @@ PutRace (char *s, race_template_t *tmpl_P, int consistency_check)
   if (consistency_check)
     ;//ConsistencyCheckRace (&tmpl_P->val, &tmpl_P->state);
 
-  if (St_DefSym (raceT_P, s, GEN_TYPE_TMPL, gval) == ST_SYM_FOUND) 
-    {
-      fprintf (arguments.rcc.outfile, "Warning: redefining \"%s\", line %d\n", 
-               tmpl_P->val.r.trace, lineNo);
-    }
-
+  {
+    generic_t old;
+    int old_type;
+    if (St_GetSym (raceT_P, s, &old_type, &old) == ST_SYM_FOUND)
+      {
+        yyerror (xasprintf ("redefinition of race `%s'", s));
+        free (gval.v);
+        return;
+      }
+  }
+  St_DefSym (raceT_P, s, GEN_TYPE_TMPL, gval);
   return;
 }
 
@@ -1559,7 +1571,7 @@ void CheckBackground (int chart, int next)
       num_rolls++;
     }
   qsort (rolls, num_rolls, sizeof (int), compare_ints);
-  for (i = 0; i < num_rolls; i++)
+  for (i = 1; i < num_rolls; i++)
     {
       if (rolls[i] == rolls[i-1])
         {
@@ -1657,12 +1669,17 @@ PutClass (char *s, class_template_t *tmpl_P, int consistency_check)
   if (!tmpl_P->def.adjust_saving_throw)
     NotDefined (tmpl_P->val.c.title, "ADJUST_SAVING_THROW");
 
-  if (St_DefSym (classT_P, s, GEN_TYPE_TMPL, gval) == ST_SYM_FOUND) 
-    {
-      fprintf (arguments.rcc.outfile, "Warning: redefining \"%s\", line %d\n", 
-               tmpl_P->val.c.title, lineNo);
-    }
-
+  {
+    generic_t old;
+    int old_type;
+    if (St_GetSym (classT_P, s, &old_type, &old) == ST_SYM_FOUND)
+      {
+        yyerror (xasprintf ("redefinition of class `%s'", s));
+        free (gval.v);
+        return;
+      }
+  }
+  St_DefSym (classT_P, s, GEN_TYPE_TMPL, gval);
   return;
 }
 
@@ -1854,7 +1871,14 @@ void CheckRaces()
       r = (race_template_t *) gval.v;
       CheckRace(r);
       num_backgrounds += r->val.num_backgrounds;
-      starting_chart[race_count] = r->val.backgrounds[0].chart;
+      if (r->val.num_backgrounds)
+        starting_chart[race_count] = r->val.backgrounds[0].chart;
+      else
+        {
+          starting_chart[race_count] = -1;
+          ErrMsgLineNo (xasprintf ("race `%s' has no backgrounds",
+                                   r->val.r.trace), -1);
+        }
       race_count++;
     }
 
@@ -1880,6 +1904,8 @@ void CheckRaces()
         {
           int depth = 0;
           int chart = starting_chart[i];
+          if (chart < 0)
+            continue;
           if (check_background_chart(chart, backgrounds, num_backgrounds, &depth))
             ErrMsgLineNo (xasprintf ("background %d isn't complete, or loops infinitely", chart), -1);
         }
@@ -1938,7 +1964,9 @@ void CheckRaces()
         continue;
       r = (race_template_t *) gval.v;
       for (i = 0; i < r->val.num_shopkeeps; i++)
-        shopkeeps[r->val.shopkeeps[i].pstore]++;
+        if (r->val.shopkeeps[i].pstore >= 0 &&
+            r->val.shopkeeps[i].pstore < MAX_STORES)
+          shopkeeps[r->val.shopkeeps[i].pstore]++;
     }
   int j;
   for (j = 0; j < MAX_STORES; j++)
@@ -1968,9 +1996,17 @@ void CheckClass(class_template_t *c)
   if (num_experience_levels != 
       argz_count (c->val.male_titles_argz, c->val.male_titles_len))
     {
-      ErrMsgLineNo(xasprintf("%d titles given for `%s' but need %d",
+      ErrMsgLineNo(xasprintf("%zu male titles given for `%s' but need %d",
                              argz_count(c->val.male_titles_argz, 
                                         c->val.male_titles_len),
+                             c->val.c.title, max_levels), -1);
+    }
+  if (num_experience_levels !=
+      argz_count (c->val.female_titles_argz, c->val.female_titles_len))
+    {
+      ErrMsgLineNo(xasprintf("%zu female titles given for `%s' but need %d",
+                             argz_count(c->val.female_titles_argz,
+                                        c->val.female_titles_len),
                              c->val.c.title, max_levels), -1);
     }
 
@@ -2465,6 +2501,11 @@ void FillClassFlagsInRaces()
 {
   //here we take the list of named allowable classes for each race,
   //and we fill in the bitwise field "race_type.rtclass"
+  if (St_TableSize (classT_P) > 32)
+    {
+      yyerror ("too many classes: the race class mask holds at most 32");
+      return;
+    }
   char *argz = NULL;
   size_t argz_len = 0;
   char *entry = NULL;
@@ -2484,8 +2525,7 @@ void FillClassFlagsInRaces()
           class_template_t *c = get_class(cl);
           if (!c)
             continue;
-          int mask = (int) pow (2, c->idx);
-          r->val.r.rtclass |= mask;
+          r->val.r.rtclass |= 1u << c->idx;
         }
     }
 }
@@ -2797,7 +2837,7 @@ rcc_main (char *inputFilename)
 	}
     }
 
-  if (yyparse ()) 
+  if (yyparse () || num_errors)
     {
       fprintf (stderr, "Errors prevent continuation.\n");
       return -2;
@@ -2809,6 +2849,11 @@ rcc_main (char *inputFilename)
       CheckRaces();
       CheckClasses();
       CheckNames();
+    }
+  if (num_errors)
+    {
+      fprintf (stderr, "Errors prevent continuation.\n");
+      return -2;
     }
   WriteGenerationNotice();
   if (arguments.rcc.only_generate_constants)

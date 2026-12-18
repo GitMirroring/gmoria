@@ -586,6 +586,11 @@ void AddUniqueFunction (char *s);
 int MergeClassTemplate (char *s, template_t *t1);
 int is_all_digits(const char *str);
 
+/* Count every error so tc_main can refuse to write output.  These sit at the
+ * very end of the prologue so that they come after all the headers. */
+static int num_errors;
+#define yyerror(s) (yyerror ((s)), num_errors++)
+#define ErrMsg(s) (ErrMsg ((s)), num_errors++)
 
 %}
 
@@ -814,8 +819,6 @@ parent_classes	:	':' parent_class more_classes
 
 parent_class	:	IDENTIFIER
 				{ MergeClassTemplate ($<sval>1, &tmpTemplate); }
-		|	/* empty */
-				{ tmpTemplate = blankTemplate; }
 		;
 
 
@@ -1134,7 +1137,7 @@ lookup_flag (char *kind, char *f)
 }
 
 void
-AddUniqueFunction (char *s)
+AddUniqueFunction_now (char *s)
 {
   char s1[256];
   int type;
@@ -1209,6 +1212,9 @@ PutSyllables ()
     free (syllables_argz);
   syllables_argz = argz_copy (adjective_argz, adjective_argz_len);
   syllables_argz_len = adjective_argz_len;
+  free (adjective_argz);
+  adjective_argz = NULL;
+  adjective_argz_len = 0;
 }
 
 void
@@ -1332,6 +1338,155 @@ AddAdjective (char *s)
   return;
 }
 
+/* Features that check the kind of the treasure (kind:, i.e. its tval) used to
+ * report an error when they were written before "kind:".  They are now queued
+ * until the kind is known, and replayed in order when "kind:" arrives, or at
+ * the end of the definition if there is none (the default kind is then used,
+ * exactly as before). */
+void AddUniqueFunction_now (char *s);
+void AddContainsFlag_now (char *s);
+void NegContainsFlag_now (char *s);
+void AddSpell_now (char *s);
+void NegSpell_now (char *s);
+void AddPrayer_now (char *s);
+void NegPrayer_now (char *s);
+void AddEatingFlag_now (char *s);
+void NegEatingFlag_now (char *s);
+void AddPotionFlag_now (char *s);
+void NegPotionFlag_now (char *s);
+void AddScrollFlag_now (char *s);
+void NegScrollFlag_now (char *s);
+void AddStaffFlag_now (char *s);
+void NegStaffFlag_now (char *s);
+void AddWandFlag_now (char *s);
+void NegWandFlag_now (char *s);
+
+typedef struct
+{
+  void (*fn) (char *);
+  char *arg;
+} pending_feature_t;
+static pending_feature_t *pending_features = NULL;
+static int num_pending_features = 0;
+
+static void
+feature_needing_kind (void (*fn) (char *), char *s)
+{
+  if (tmpTemplate.def.tval == TRUE)
+    {
+      fn (s);
+      return;
+    }
+  pending_features = realloc (pending_features,
+                              (num_pending_features + 1) *
+                              sizeof (pending_feature_t));
+  pending_features[num_pending_features].fn = fn;
+  pending_features[num_pending_features].arg = strdup (s);
+  num_pending_features++;
+}
+
+static void
+flush_pending_features (void)
+{
+  pending_feature_t *p = pending_features;
+  int n = num_pending_features;
+  int i;
+  /* detach the queue first, so nothing gets queued again while we replay */
+  pending_features = NULL;
+  num_pending_features = 0;
+  for (i = 0; i < n; i++)
+    {
+      p[i].fn (p[i].arg);
+      free (p[i].arg);
+    }
+  free (p);
+}
+
+void AddUniqueFunction (char *s)
+{
+  feature_needing_kind (AddUniqueFunction_now, s);
+}
+
+void AddContainsFlag (char *s)
+{
+  feature_needing_kind (AddContainsFlag_now, s);
+}
+
+void NegContainsFlag (char *s)
+{
+  feature_needing_kind (NegContainsFlag_now, s);
+}
+
+void AddSpell (char *s)
+{
+  feature_needing_kind (AddSpell_now, s);
+}
+
+void NegSpell (char *s)
+{
+  feature_needing_kind (NegSpell_now, s);
+}
+
+void AddPrayer (char *s)
+{
+  feature_needing_kind (AddPrayer_now, s);
+}
+
+void NegPrayer (char *s)
+{
+  feature_needing_kind (NegPrayer_now, s);
+}
+
+void AddEatingFlag (char *s)
+{
+  feature_needing_kind (AddEatingFlag_now, s);
+}
+
+void NegEatingFlag (char *s)
+{
+  feature_needing_kind (NegEatingFlag_now, s);
+}
+
+void AddPotionFlag (char *s)
+{
+  feature_needing_kind (AddPotionFlag_now, s);
+}
+
+void NegPotionFlag (char *s)
+{
+  feature_needing_kind (NegPotionFlag_now, s);
+}
+
+void AddScrollFlag (char *s)
+{
+  feature_needing_kind (AddScrollFlag_now, s);
+}
+
+void NegScrollFlag (char *s)
+{
+  feature_needing_kind (NegScrollFlag_now, s);
+}
+
+void AddStaffFlag (char *s)
+{
+  feature_needing_kind (AddStaffFlag_now, s);
+}
+
+void NegStaffFlag (char *s)
+{
+  feature_needing_kind (NegStaffFlag_now, s);
+}
+
+void AddWandFlag (char *s)
+{
+  feature_needing_kind (AddWandFlag_now, s);
+}
+
+void NegWandFlag (char *s)
+{
+  feature_needing_kind (NegWandFlag_now, s);
+}
+
 void
 AddTVal (char *s)
 {
@@ -1353,12 +1508,13 @@ AddTVal (char *s)
           tmpTemplate.state.mushroom_flag = 1;
           tmpTemplate.def.mushroom_flag = TRUE;
         }
+      flush_pending_features ();
     }
   return;
 }
 
 void 
-AddContainsFlag (char *s)
+AddContainsFlag_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1385,7 +1541,7 @@ AddContainsFlag (char *s)
 
 
 void 
-NegContainsFlag (char *s)
+NegContainsFlag_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1521,7 +1677,7 @@ NegStackableFlag (char *s)
   return;
 }
 
-void AddSpell(char *s)
+void AddSpell_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1547,7 +1703,7 @@ void AddSpell(char *s)
   return;
 }
 void
-NegSpell (char *s)
+NegSpell_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1567,13 +1723,14 @@ NegSpell (char *s)
   else
     {
       tmpTemplate.val.flags &= ~(1 << gval.i);
+      tmpTemplate.val.spells[gval.i] = 0;
       tmpTemplate.def.special = TRUE;
     }
   return;
 }
 
 
-void AddPrayer (char *s)
+void AddPrayer_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1599,7 +1756,7 @@ void AddPrayer (char *s)
 }
 
 void
-NegPrayer (char *s)
+NegPrayer_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1619,12 +1776,13 @@ NegPrayer (char *s)
   else
     {
       tmpTemplate.val.flags &= ~(1 << gval.i);
+      tmpTemplate.val.spells[gval.i] = 0;
       tmpTemplate.def.special = TRUE;
     }
   return;
 }
 
-void AddEatingFlag (char *s)
+void AddEatingFlag_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1650,7 +1808,7 @@ void AddEatingFlag (char *s)
 }
 
 void
-NegEatingFlag (char *s)
+NegEatingFlag_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1676,77 +1834,86 @@ NegEatingFlag (char *s)
   return;
 }
 
-void AddPotionFlag (char *s)
+/* Potion effects live in two bit sets: table 1 goes with TV_POTION1 and
+ * table 2 with TV_POTION2.  A potion can only use one of them. */
+static int
+potion_effect (char *s, generic_t *gval, int *tval)
+{
+  int type;
+  if (St_GetSym (potion1causesT_P, s, &type, gval) == ST_SYM_FOUND)
+    {
+      *tval = TV_POTION1;
+      return 1;
+    }
+  if (St_GetSym (potion2causesT_P, s, &type, gval) == ST_SYM_FOUND)
+    {
+      *tval = TV_POTION2;
+      return 1;
+    }
+  return 0;
+}
+
+void AddPotionFlag_now (char *s)
 {
   generic_t gval;
-  int type;
+  int tval;
   char s1[256];
-  if (tmpTemplate.val.tval != TV_POTION1)
+
+  if (tmpTemplate.val.tval != TV_POTION1 &&
+      tmpTemplate.val.tval != TV_POTION2)
     {
       sprintf (s1, "This kind of object cannot have potion effects "
                    "because it's not of type POTION");
       ErrMsg (s1);
       return;
     }
-  if (St_GetSym (potion1causesT_P, s, &type, &gval) != ST_SYM_FOUND)
+  if (!potion_effect (s, &gval, &tval))
     {
-      if (St_GetSym (potion2causesT_P, s, &type, &gval) != ST_SYM_FOUND)
-        {
-          sprintf (s1, "unknown potion effect '%s'", s);
-          ErrMsg (s1);
-        }
-      else
-       {
-          tmpTemplate.val.flags |= (1 << gval.i);
-          tmpTemplate.def.special = TRUE;
-          tmpTemplate.val.tval = TV_POTION2;
-       }
+      sprintf (s1, "unknown potion effect '%s'", s);
+      ErrMsg (s1);
+      return;
     }
-  else
+  if (tval != tmpTemplate.val.tval && tmpTemplate.val.flags != 0)
     {
-      tmpTemplate.val.flags |= (1 << gval.i);
-      tmpTemplate.def.special = TRUE;
-      tmpTemplate.val.tval = TV_POTION1;
+      sprintf (s1, "potion effect '%s' cannot be combined with the effects "
+                   "already given", s);
+      ErrMsg (s1);
+      return;
     }
+  tmpTemplate.val.flags |= (1 << gval.i);
+  tmpTemplate.def.special = TRUE;
+  tmpTemplate.val.tval = tval;
   return;
 }
 
 void
-NegPotionFlag (char *s)
+NegPotionFlag_now (char *s)
 {
   generic_t gval;
-  int type;
+  int tval;
   char s1[256];
 
-  if (tmpTemplate.val.tval != TV_POTION1)
+  if (tmpTemplate.val.tval != TV_POTION1 &&
+      tmpTemplate.val.tval != TV_POTION2)
     {
       sprintf (s1, "This kind of object cannot have potion effects "
                    "because it's not of type POTION.");
       ErrMsg (s1);
       return;
     }
-  if (St_GetSym (potion1causesT_P, s, &type, &gval) != ST_SYM_FOUND)
+  if (!potion_effect (s, &gval, &tval))
     {
-      if (St_GetSym (potion2causesT_P, s, &type, &gval) != ST_SYM_FOUND)
-        {
-          sprintf (s1, "unknown potion effect '%s'", s);
-          ErrMsg (s1);
-        }
-      else
-       {
-          tmpTemplate.val.flags &= ~(1 << gval.i);
-          tmpTemplate.def.special = TRUE;
-       }
+      sprintf (s1, "unknown potion effect '%s'", s);
+      ErrMsg (s1);
+      return;
     }
-  else
-    {
-      tmpTemplate.val.flags &= ~(1 << gval.i);
-      tmpTemplate.def.special = TRUE;
-    }
+  /* the bit only means this effect when the tables match */
+  if (tval == tmpTemplate.val.tval)
+    tmpTemplate.val.flags &= ~(1 << gval.i);
+  tmpTemplate.def.special = TRUE;
   return;
 }
-
-void AddScrollFlag (char *s)
+void AddScrollFlag_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1773,7 +1940,7 @@ void AddScrollFlag (char *s)
 }
 
 void
-NegScrollFlag (char *s)
+NegScrollFlag_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1793,13 +1960,16 @@ NegScrollFlag (char *s)
     }
   else
     {
-      tmpTemplate.val.effect_idx = 0;
+      /* only remove the effect we were asked to remove; any other
+       * effect, including a later-given one, must stay */
+      if (tmpTemplate.val.effect_idx == gval.i)
+        tmpTemplate.val.effect_idx = 0;
       tmpTemplate.def.special = TRUE;
     }
   return;
 }
 
-void AddStaffFlag (char *s)
+void AddStaffFlag_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1825,7 +1995,7 @@ void AddStaffFlag (char *s)
 }
 
 void
-NegStaffFlag (char *s)
+NegStaffFlag_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1845,13 +2015,16 @@ NegStaffFlag (char *s)
     }
   else
     {
-      tmpTemplate.val.effect_idx = 0;
+      /* only remove the effect we were asked to remove; any other
+       * effect, including a later-given one, must stay */
+      if (tmpTemplate.val.effect_idx == gval.i)
+        tmpTemplate.val.effect_idx = 0;
       tmpTemplate.def.special = TRUE;
     }
   return;
 }
 
-void AddWandFlag (char *s)
+void AddWandFlag_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1877,7 +2050,7 @@ void AddWandFlag (char *s)
 }
 
 void
-NegWandFlag (char *s)
+NegWandFlag_now (char *s)
 {
   generic_t gval;
   int type;
@@ -1897,7 +2070,10 @@ NegWandFlag (char *s)
     }
   else
     {
-      tmpTemplate.val.effect_idx = 0;
+      /* only remove the effect we were asked to remove; any other
+       * effect, including a later-given one, must stay */
+      if (tmpTemplate.val.effect_idx == gval.i)
+        tmpTemplate.val.effect_idx = 0;
       tmpTemplate.def.special = TRUE;
     }
   return;
@@ -2080,6 +2256,31 @@ SortUniqueFunctionTreasure (int uniqfunc)
   free (argz);
 }
 
+/* A treasure with no sort rule for its (store, tval) never reaches the sorted
+ * table, and so is silently missing from the output. */
+void
+WarnAboutDroppedTreasures ()
+{
+  char *argz = NULL;
+  size_t argz_len = 0;
+  char *entry = NULL;
+  int type;
+  generic_t gval;
+  St_SArgzTable (treasureT_P, &argz, &argz_len);
+  while ((entry = argz_next (argz, argz_len, entry)))
+    {
+      generic_t sgval;
+      if (St_GetSym (sortedtreasureT_P, entry, &type, &sgval) == ST_SYM_FOUND)
+        continue;
+      if (St_GetSym (treasureT_P, entry, &type, &gval) != ST_SYM_FOUND)
+        continue;
+      fprintf (stderr, "Warning: treasure \"%s\" is not written out: "
+               "no sort rule for its kind / store combination\n",
+               ((template_t *) gval.v)->val.name);
+    }
+  free (argz);
+}
+
 /* Go to great lengths to order the object_list array in the same fashion
  * as the existing treasures.c file. */
 void
@@ -2188,6 +2389,7 @@ oldWriteTreasures ()
 void 
 PutClassTemplate (char *s, template_t *tmpl_P)
 {
+  flush_pending_features ();
   generic_t gval;
   char s1[256];
 
@@ -2213,6 +2415,9 @@ MergeClassTemplate (char *s, template_t *t1)
   if (t2.def.special == TRUE)
     {
       t1->val.flags |= (t2.val.flags);
+      for (int i = 0; i < MAX_SPELLS; i++)
+        if (t2.val.spells[i])
+          t1->val.spells[i] = t2.val.spells[i];
       t1->val.effect_idx = t2.val.effect_idx;
       t1->def.special = TRUE;
     }
@@ -2352,6 +2557,7 @@ NotDefined(char *name, char *s)
 void 
 PutTreasure (char *s, template_t *tmpl_P, int consistency_check)
 {
+  flush_pending_features ();
   generic_t gval;
 
   gval.v = malloc (sizeof(template_t));
@@ -2746,7 +2952,7 @@ void
 WriteConstants (int never_min, int never_max, int single_min, int single_max,
 		int group_min, int group_max)
 {
-  int scare_monster;
+  int scare_monster = 0;
   int val;
   fprintf (arguments.tc.outfile,
 	   "\n#define MAX_OBJECTS\t\t%d\n", St_TableSize (sortedtreasureT_P));
@@ -2810,11 +3016,17 @@ WriteConstants (int never_min, int never_max, int single_min, int single_max,
       max_subval = get_highest_subval_of_obj_with_tval (TV_POTION2);
       if (max_subval > max)
 	max = max_subval;
-      int min_subval = get_lowest_subval_of_obj_with_tval (TV_POTION1);
-      int min = min_subval;
-      min_subval = get_lowest_subval_of_obj_with_tval (TV_POTION2);
-      if (min_subval > max)
-	min = max_subval;
+      int min = -1;
+      int potion_tvals[2] = { TV_POTION1, TV_POTION2 };
+      for (int pi = 0; pi < 2; pi++)
+        if (count_obj_with_tval (potion_tvals[pi]))
+          {
+            int lowest = get_lowest_subval_of_obj_with_tval (potion_tvals[pi]);
+            if (min == -1 || lowest < min)
+              min = lowest;
+          }
+      if (min == -1)
+        min = 0;
       if  (potion_adjectives_argz_len < (max - min + 1) && max)
 	{
 	  fprintf (stderr, "Error: %d potion adjectives are required in "
@@ -3351,8 +3563,8 @@ AutonumberSubVals (int relative, int stackable_flags, int min, int *max_subval)
   char *argz = NULL;
   size_t argz_len = 0;
   char *entry = NULL;
-  int subvals[TV_MAX_VISIBLE];
-  int relsubvals[TV_MAX_VISIBLE];
+  int subvals[TV_MAX_VISIBLE + 1];
+  int relsubvals[TV_MAX_VISIBLE + 1];
   int type;
   generic_t gval;
   sorted_template_t *t;
@@ -3524,7 +3736,8 @@ WriteAdjectives ()
 {
   if (potion_adjectives_argz_len == 0 && mushroom_adjectives_argz_len  == 0 &&
       staff_adjectives_argz_len  == 0 && wand_adjectives_argz_len  == 0 &&
-      ring_adjectives_argz_len == 0 && amulet_adjectives_argz_len == 0)
+      ring_adjectives_argz_len == 0 && amulet_adjectives_argz_len == 0 &&
+      syllables_argz_len == 0)
     return;
   if (potion_adjectives_argz_len)
     {
@@ -3633,7 +3846,10 @@ void CheckForRequiredTreasures()
   for (i = 0; i < num_required_items; i++)
     {
       if (required_items[i].found == 0)
+        {
+        num_errors++;
         fprintf (stderr, "Error: Necessary %s object with subval=%d not found%s \n", required_items[i].tval_name, required_items[i].subval, required_items[i].store ? " in stores." : ".");
+      }
     }
 
   free (argz);
@@ -3670,14 +3886,17 @@ tc_main (char *inputFilename)
 	}
     }
 
-  if (yyparse ()) 
+  if (yyparse () || num_errors) 
     {
       fprintf (stderr, "Errors prevent continuation.\n");
       return -2;
     }
 
   if (arguments.tc.sort)
-    SortTreasures ();
+    {
+      SortTreasures ();
+      WarnAboutDroppedTreasures ();
+    }
   else
     {
       char *argz = NULL;
@@ -3707,6 +3926,11 @@ tc_main (char *inputFilename)
 
   if (arguments.tc.consistency_check)
     CheckForRequiredTreasures();
+  if (num_errors)
+    {
+      fprintf (stderr, "Errors prevent continuation.\n");
+      return -2;
+    }
   WriteGenerationNotice ();
   if (arguments.tc.only_generate_constants == 1)
     {
