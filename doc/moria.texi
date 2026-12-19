@@ -15,7 +15,7 @@ This file is a manual for the turn-based action-strategy game moria.
 
 @dircategory Games
 @direntry
-* UMoria: (moria).                 Turn-based action-strategy dungeon game.
+* GMoria: (moria).                 Turn-based action-strategy dungeon game.
 @end direntry
 
 @titlepage
@@ -69,6 +69,7 @@ carefully.  The game of @emph{moria} is a complicated game (but not as complicat
 * Winning The Game::
 * Upon Death and Dying::
 * Wizards::
+* Environment Variables::
 * Contributors::
 * A Word From The Authors::
 @end menu
@@ -81,17 +82,12 @@ moria [ -o ] [ -r ] [ -s ] [ -S ] [ -n ] [ -w[seed] ] [ savefile ]
 @end verbatim
 
 By default, @emph{moria} will save and restore games from a file called
-moria.save in the home directory.  If the environment variable
-MORIA_SAV is defined, then @emph{moria} will use that file name instead of the
-default.  If MORIA_SAV is not a complete path name, then the savefile
-will be created or restored from the current directory.  The savefile can also be explicitly specified on the command line.
+moria.save in the home directory.  The savefile can also be explicitly specified on the command line.
 
 When the -n option is used, @emph{moria} will create a new game, ignoring any
 savefile which may already exist.  This works best when a savefile name
 is specified on the command line, as this will prevent @emph{moria} from trying
 to overwrite the default savefile (if it exists) when saving a game.
-
-You can also override where the score file is with the MORIA_SCORES environment variable.
 
 Movement in various directions is accomplished by pressing the numeric keypad 
 keys, VMS-style.  When -r is specified, movement is accomplished in the same way as rogue.  When -o is specified, it forces the VMS-style command set.
@@ -2646,13 +2642,28 @@ restored, in which case the new character is generated exactly as
 if the file was not there, but the new character will find the monster 
 memory containing all the experience of past incarnations.
 
-@node Wizards,Contributors,Upon Death and Dying, Top
+@node Wizards,Environment Variables,Upon Death and Dying, Top
 @chapter Wizards
 There are rumors of @emph{moria} Wizards which, if asked nicely, can
 explain details of the @emph{moria} game that seem complicated to
 beginners.
 
-@node Contributors,A Word From The Authors,Wizards, Top
+@node Environment Variables, Contributors, Wizards, Top
+@chapter Environment Variables
+
+There are two environment variables that control the way @emph{moria} runs.
+
+@itemize
+
+@item MORIA_SAV
+This environment variable overrides the location of the savefile.  The default is in the user's home directory.
+
+@item MORIA_SCORES
+This environment variable overrides the location of the high scores file.  The default is relative to the @emph{localstatedir} directory that was specified at build-time.  Usually something like @samp{/usr/var/moria-scores}.
+
+@end itemize
+
+@node Contributors,A Word From The Authors,Environment Variables, Top
 @chapter Contributors
 The following people have contributed to @emph{moria}:
 
