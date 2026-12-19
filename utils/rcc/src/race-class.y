@@ -1,7 +1,7 @@
 /* creature.y: a Moria race & class definition compiler
 
    Copyright (c) 1989 Joseph Hall
-   Copyright (C) 2014, 2015 Ben Asselstine
+   Copyright (C) 2014, 2015, 2026 Ben Asselstine
    Written by Ben Asselstine
 
    rcc is free software; you can redistribute it and/or modify

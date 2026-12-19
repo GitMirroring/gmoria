@@ -1,6 +1,6 @@
 /* treasure.y: a Moria treasure definition compiler
 
-   Copyright (C) 2007, 2010 Ben Asselstine
+   Copyright (C) 2007, 2010, 2026 Ben Asselstine
    Written by Ben Asselstine
 
    tc is free software; you can redistribute it and/or modify

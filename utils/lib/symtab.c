@@ -13,7 +13,7 @@
  * Anyone having any other use in mind for this code should contact the
  * author at 4116 Brewster Dr., Raleigh NC 27606 (jnh@ecemwl.ncsu.edu).
  *
-   Copyright (C) 2005, 2010 Ben Asselstine
+   Copyright (C) 2005, 2010, 2026 Ben Asselstine
    Written by Ben Asselstine
   
    mc is free software; you can redistribute it and/or modify

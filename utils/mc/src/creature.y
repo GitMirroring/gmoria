@@ -1,7 +1,7 @@
 /* creature.y: a Moria creature definition compiler
 
    Copyright (c) 1989 Joseph Hall
-   Copyright (C) 2005, 2010 Ben Asselstine
+   Copyright (C) 2005, 2010, 2026 Ben Asselstine
    Written by Ben Asselstine
 
    mc is free software; you can redistribute it and/or modify
