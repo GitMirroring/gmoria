@@ -24,6 +24,7 @@
 #include "types.h"
 
 #include <string.h>
+#include <setjmp.h>
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <unistd.h>
@@ -48,7 +49,11 @@ static void rd_byte (int8u *ptr);
 static void rd_short (int16u *ptr);
 static void rd_long (int32u *ptr);
 static void rd_bytes (int8u *ch_ptr, register int count);
-static void rd_string (char *str);
+static void rd_string (char *str, size_t size);
+static int rd_getc (void);
+static void rd_bad (void);
+static jmp_buf rd_jmp;
+static int rd_jmp_active = 0;
 static void rd_shorts (int16u *ptr, register int count);
 static void rd_longs (int32u *ptr, register int count);
 static void rd_item (register inven_type *item);
@@ -482,7 +487,7 @@ int
 get_char (int *generate)
 {
   register int i, j;
-  int fd, c, ok, total_count;
+  int fd, c, ok, total_count, run_count;
   int32u l, age, time_saved;
   vtype temp;
   int16u int16u_tmp;
@@ -535,6 +540,10 @@ get_char (int *generate)
       fileptr = fopen (savefile, "r");
       if (fileptr == NULL)
 	goto error;
+
+      rd_jmp_active = 1;
+      if (setjmp (rd_jmp))
+	goto error;		/* truncated or corrupt savefile */
 
       prt ("Restoring Memory...", 0, 0);
       put_qio ();
@@ -657,7 +666,7 @@ get_char (int *generate)
       if ((l & 0x80000000L) == 0)
 	{
 	  m_ptr = &py.misc;
-	  rd_string (m_ptr->name);
+	  rd_string (m_ptr->name, sizeof (m_ptr->name));
 	  rd_byte (&m_ptr->male);
 	  rd_long ((int32u *) & m_ptr->au);
 	  rd_long ((int32u *) & m_ptr->max_exp);
@@ -688,6 +697,9 @@ get_char (int *generate)
 	  rd_short ((int16u *) & m_ptr->stl);
 	  rd_byte (&m_ptr->pclass);
 	  rd_byte (&m_ptr->prace);
+	  if (m_ptr->pclass >= MAX_CLASS || m_ptr->prace >= MAX_RACES
+	      || m_ptr->male > 1)
+	    goto error;
 	  rd_byte (&m_ptr->hitdie);
 	  rd_byte (&m_ptr->expfact);
 	  rd_short ((int16u *) & m_ptr->cmana);
@@ -695,7 +707,7 @@ get_char (int *generate)
 	  rd_short ((int16u *) & m_ptr->chp);
 	  rd_short (&m_ptr->chp_frac);
 	  for (i = 0; i < 4; i++)
-	    rd_string (m_ptr->history[i]);
+	    rd_string (m_ptr->history[i], sizeof (m_ptr->history[i]));
 
 	  s_ptr = &py.stats;
 	  rd_bytes (s_ptr->max_stat, 6);
@@ -785,8 +797,10 @@ get_char (int *generate)
 	  rd_long (&randes_seed);
 	  rd_long (&town_seed);
 	  rd_short ((int16u *) & last_msg);
+	  if (last_msg < 0 || last_msg >= MAX_SAVE_MSG)
+	    goto error;
 	  for (i = 0; i < MAX_SAVE_MSG; i++)
-	    rd_string (old_msg[i]);
+	    rd_string (old_msg[i], sizeof (old_msg[i]));
 
 	  rd_short ((int16u *) & panic_save);
 	  rd_short ((int16u *) & total_winner);
@@ -816,7 +830,7 @@ get_char (int *generate)
 	    rd_long (&time_saved);
 
 	  if (version_min >= 2)
-	    rd_string (died_from);
+	    rd_string (died_from, sizeof (died_from));
 
 	  if ((version_min >= 3) || (version_min == 2 && patch_level >= 2))
 	    rd_long ((int32u *) & max_score);
@@ -880,6 +894,16 @@ get_char (int *generate)
       rd_short ((int16u *) & cur_width);
       rd_short ((int16u *) & max_panel_rows);
       rd_short ((int16u *) & max_panel_cols);
+      if (dun_level < 0 || dun_level > 99
+	  || cur_height < 1 || cur_height > MAX_HEIGHT
+	  || cur_width < 1 || cur_width > MAX_WIDTH
+	  || char_row < 1 || char_row >= cur_height
+	  || char_col < 1 || char_col >= cur_width
+	  || max_panel_rows < 0
+	  || max_panel_rows > (MAX_HEIGHT / SCREEN_HEIGHT) * 2 - 2
+	  || max_panel_cols < 0
+	  || max_panel_cols > (MAX_WIDTH / SCREEN_WIDTH) * 2 - 2)
+	goto error;
 
       /* read in the creature ptr info */
       rd_byte (&char_tmp);
@@ -888,7 +912,7 @@ get_char (int *generate)
 	  ychar = char_tmp;
 	  rd_byte (&xchar);
 	  rd_byte (&char_tmp);
-	  if (xchar > MAX_WIDTH || ychar > MAX_HEIGHT)
+	  if (xchar >= MAX_WIDTH || ychar >= MAX_HEIGHT)
 	    goto error;
 	  cave[ychar][xchar].cptr = char_tmp;
 	  rd_byte (&char_tmp);
@@ -908,10 +932,15 @@ get_char (int *generate)
       /* read in the rest of the cave info */
       c_ptr = &cave[0][0];
       total_count = 0;
+      run_count = 0;
       while (total_count != MAX_HEIGHT * MAX_WIDTH)
 	{
 	  rd_byte (&count);
 	  rd_byte (&char_tmp);
+	  /* A zero-length run is legal (the writer emits one first), but a
+	     valid file never needs more runs than there are cells. */
+	  if (++run_count > MAX_HEIGHT * MAX_WIDTH + 1)
+	    goto error;
 	  for (i = count; i > 0; i--)
 	    {
 	      if (c_ptr >= &cave[MAX_HEIGHT][0])
@@ -979,6 +1008,7 @@ get_char (int *generate)
 	}
 
     closefiles:
+      rd_jmp_active = 0;
 
       if (fileptr != NULL)
 	{
@@ -1004,7 +1034,7 @@ get_char (int *generate)
 			"Score will not be added to scoreboard.");
 	      msg_print (temp);
 	    }
-	  else if ((!noscore & 0x04) && duplicate_character ())
+	  else if (!(noscore & 0x04) && duplicate_character ())
 	    {
 	      snprintf (temp, sizeof (temp),
 			"This character is already on the "
@@ -1196,12 +1226,32 @@ wr_monster (register monster_type *mon)
   wr_byte (mon->confused);
 }
 
+/* Read one byte from the savefile.  On EOF while restoring a character,
+   bail out to get_char()'s error path instead of decoding an endless
+   stream of 0xFF bytes (which made truncated savefiles hang the loader). */
+/* Abandon the restore because the file holds impossible data. */
+static void
+rd_bad (void)
+{
+  if (rd_jmp_active)
+    longjmp (rd_jmp, 1);
+}
+
+static int
+rd_getc (void)
+{
+  int c = getc (fileptr);
+  if (c == EOF && rd_jmp_active)
+    longjmp (rd_jmp, 1);
+  return c;
+}
+
 static void
 rd_byte (int8u *ptr)
 {
   int8u c;
 
-  c = getc (fileptr) & 0xFF;
+  c = rd_getc () & 0xFF;
   *ptr = c ^ xor_byte;
   xor_byte = c;
 }
@@ -1212,9 +1262,9 @@ rd_short (int16u *ptr)
   int8u c;
   int16u s;
 
-  c = (getc (fileptr) & 0xFF);
+  c = (rd_getc () & 0xFF);
   s = c ^ xor_byte;
-  xor_byte = (getc (fileptr) & 0xFF);
+  xor_byte = (rd_getc () & 0xFF);
   s |= (int16u) (c ^ xor_byte) << 8;
   *ptr = s;
 }
@@ -1225,13 +1275,13 @@ rd_long (int32u *ptr)
   register int32u l;
   register int8u c;
 
-  c = (getc (fileptr) & 0xFF);
+  c = (rd_getc () & 0xFF);
   l = c ^ xor_byte;
-  xor_byte = (getc (fileptr) & 0xFF);
+  xor_byte = (rd_getc () & 0xFF);
   l |= (int32u) (c ^ xor_byte) << 8;
-  c = (getc (fileptr) & 0xFF);
+  c = (rd_getc () & 0xFF);
   l |= (int32u) (c ^ xor_byte) << 16;
-  xor_byte = (getc (fileptr) & 0xFF);
+  xor_byte = (rd_getc () & 0xFF);
   l |= (int32u) (c ^ xor_byte) << 24;
   *ptr = l;
 }
@@ -1246,24 +1296,34 @@ rd_bytes (int8u *ch_ptr, register int count)
   ptr = ch_ptr;
   for (i = 0; i < count; i++)
     {
-      c = (getc (fileptr) & 0xFF);
+      c = (rd_getc () & 0xFF);
       *ptr++ = c ^ xor_byte;
       xor_byte = c;
     }
 }
 
 static void
-rd_string (char *str)
+rd_string (char *str, size_t size)
 {
-  register int8u c;
+  register int8u c, d;
+  size_t i = 0;
+  long guard = 0;
 
-  do
+  /* Always consume up to the terminator to stay in sync, but never write
+     past the caller's buffer. */
+  for (;;)
     {
-      c = (getc (fileptr) & 0xFF);
-      *str = c ^ xor_byte;
+      c = (rd_getc () & 0xFF);
+      d = c ^ xor_byte;
       xor_byte = c;
+      if (i + 1 < size)
+	str[i++] = d;
+      if (d == '\0')
+	break;
+      if (++guard > 4096 && rd_jmp_active)
+	longjmp (rd_jmp, 1);	/* absurdly long string: corrupt file */
     }
-  while (*str++ != '\0');
+  str[i < size ? i : size - 1] = '\0';
 }
 
 static void
@@ -1277,9 +1337,9 @@ rd_shorts (int16u *ptr, register int count)
   sptr = ptr;
   for (i = 0; i < count; i++)
     {
-      c = (getc (fileptr) & 0xFF);
+      c = (rd_getc () & 0xFF);
       s = c ^ xor_byte;
-      xor_byte = (getc (fileptr) & 0xFF);
+      xor_byte = (rd_getc () & 0xFF);
       s |= (int16u) (c ^ xor_byte) << 8;
       *sptr++ = s;
     }
@@ -1296,13 +1356,13 @@ rd_longs (int32u *ptr, register int count)
   sptr = ptr;
   for (i = 0; i < count; i++)
     {
-      c = (getc (fileptr) & 0xFF);
+      c = (rd_getc () & 0xFF);
       s = c ^ xor_byte;
-      xor_byte = (getc (fileptr) & 0xFF);
+      xor_byte = (rd_getc () & 0xFF);
       s |= (int32u) (c ^ xor_byte) << 8;
-      xor_byte = (getc (fileptr) & 0xFF);
+      xor_byte = (rd_getc () & 0xFF);
       s |= (int32u) (c ^ xor_byte) << 16;
-      xor_byte = (getc (fileptr) & 0xFF);
+      xor_byte = (rd_getc () & 0xFF);
       s |= (int32u) (c ^ xor_byte) << 24;
       *sptr++ = s;
     }
@@ -1314,7 +1374,7 @@ rd_item (register inven_type *item)
   int max_spells;
   rd_short (&item->index);
   rd_byte (&item->name2);
-  rd_string (item->inscrip);
+  rd_string (item->inscrip, sizeof (item->inscrip));
   rd_long (&item->flags);
   rd_byte (&item->tval);
   rd_byte (&item->tchar);
@@ -1330,6 +1390,9 @@ rd_item (register inven_type *item)
   rd_bytes (item->damage, 2);
   rd_byte (&item->level);
   rd_byte (&item->ident);
+  /* index selects object_list[]; reject anything out of range */
+  if (item->index >= MAX_OBJECTS)
+    rd_bad ();
 }
 
 static void
@@ -1345,6 +1408,10 @@ rd_monster (register monster_type *mon)
   rd_byte (&mon->ml);
   rd_byte (&mon->stunned);
   rd_byte (&mon->confused);
+  /* mptr selects c_list[]; position indexes cave[][] */
+  if (mon->mptr >= MAX_CREATURES || mon->fy >= cur_height
+      || mon->fx >= cur_width)
+    rd_bad ();
 }
 
 /* functions called from death.c to implement the score file */

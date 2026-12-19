@@ -263,10 +263,10 @@ get_history ()
       while (history_block[start_pos] == ' ')
 	start_pos++;
       cur_len = end_pos - start_pos + 1;
-      if (cur_len > 60)
+      if (cur_len > 59)
 	{
-	  cur_len = 60;
-	  while (history_block[start_pos + cur_len - 1] != ' ')
+	  cur_len = 59;
+	  while (cur_len > 1 && history_block[start_pos + cur_len - 1] != ' ')
 	    cur_len--;
 	  new_start = start_pos + cur_len;
 	  while (history_block[start_pos + cur_len - 1] == ' ')
@@ -274,6 +274,8 @@ get_history ()
 	}
       else
 	flag = TRUE;
+      if (line_ctr >= 4)
+	break;
       strncpy (py.misc.history[line_ctr], &history_block[start_pos], cur_len);
       py.misc.history[line_ctr][cur_len] = '\0';
       line_ctr++;

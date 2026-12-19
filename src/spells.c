@@ -284,6 +284,11 @@ unlight_area (int y, int x)
       start_col = (x / tmp2) * tmp2 + 1;
       end_row = start_row + tmp1 - 1;
       end_col = start_col + tmp2 - 1;
+      /* the bottom/right panels would run one past the end of cave[][] */
+      if (end_row > MAX_HEIGHT - 1)
+	end_row = MAX_HEIGHT - 1;
+      if (end_col > MAX_WIDTH - 1)
+	end_col = MAX_WIDTH - 1;
       for (i = start_row; i <= end_row; i++)
 	{
 	  for (j = start_col; j <= end_col; j++)

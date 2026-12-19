@@ -167,7 +167,8 @@ umoria.");
 	{
 	  /* Only show the entry if show_player false, or if the entry
 	     belongs to the current player.  */
-	  if (!show_player || score.uid == player_uid)
+	  if ((!show_player || score.uid == player_uid)
+	      && score.race < MAX_RACES && score.class < MAX_CLASS)
 	    {
 	      snprintf (string, sizeof (string),
 			"%-4d%8ld %-19.19s %c %-10.10s "

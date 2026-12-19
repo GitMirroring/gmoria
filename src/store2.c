@@ -228,7 +228,7 @@ display_item (int store_num, int pos)
 	j = -j * chr_adj () / 100;
 	if (j <= 0)
 	  j = 1;
-	snprintf (out_val2, sizeof (out_val2), "%9ld", j);
+	snprintf (out_val2, sizeof (out_val2), "%9ld", (long) j);
       }
     else
       {
@@ -252,7 +252,7 @@ display_item (int store_num, int pos)
 	snprintf (out_val2, sizeof (out_val2), "%9ld", final_ask);
       }
   else
-    snprintf (out_val2, sizeof (out_val2), "%9ld [Fixed]", j);
+    snprintf (out_val2, sizeof (out_val2), "%9ld [Fixed]", (long) j);
   prt (out_val2, i + 5, 59);
 }
 
@@ -291,7 +291,7 @@ store_prt_gold ()
 {
   vtype out_val;
 
-  snprintf (out_val, sizeof (out_val), "Gold Remaining : %ld", (int)py.misc.au);
+  snprintf (out_val, sizeof (out_val), "Gold Remaining : %ld", (long)py.misc.au);
   prt (out_val, 18, 17);
 }
 

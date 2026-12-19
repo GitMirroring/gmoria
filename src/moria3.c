@@ -245,7 +245,7 @@ cast_spell (char *prompt, int item_val, int *sn, int *sc)
 {
   int32u j;
   register int i, k;
-  int spell[MAX_SPELLS], result, first_spell;
+  int spell[MAX_SPELLS], result, first_spell = -1;
   register spell_type *s_ptr;
 
   result = -1;
@@ -259,6 +259,8 @@ cast_spell (char *prompt, int item_val, int *sn, int *sc)
           break;
         }
     }
+  if (first_spell < 0)
+    return (-1);		/* no spells in this book */
   s_ptr = magic_spell[py.misc.pclass];
   for (j = first_spell; j < MAX_SPELLS; j++)
     {

@@ -216,6 +216,16 @@ inkey ()
 	  disturb (1, 0);
 	  if (eof_flag > 100)
 	    {
+	      /* exit_game() clears character_saved, so re-entering this path
+	         would call save_char() again, fail on O_EXCL, and recurse until
+	         the stack overflows.  If we are already shutting down, just go. */
+	      static int eof_exiting = 0;
+	      if (eof_exiting)
+		{
+		  restore_term ();
+		  exit (0);
+		}
+	      eof_exiting = 1;
 	      /* just in case, to make sure that the process eventually dies */
 	      panic_save = 1;
 	      snprintf (died_from, sizeof (died_from), "%s", 

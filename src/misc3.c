@@ -204,8 +204,8 @@ random_object (int y, int x, int num)
 	{
 	  j = y - 3 + randint (5);
 	  k = x - 4 + randint (7);
-	  cave_ptr = &cave[j][k];
-	  if (in_bounds (j, k) && (cave_ptr->fval <= MAX_CAVE_FLOOR)
+	  if (in_bounds (j, k)
+	      && (cave_ptr = &cave[j][k])->fval <= MAX_CAVE_FLOOR
 	      && (cave_ptr->tptr == 0))
 	    {
 	      if (randint (100) < 75)
@@ -270,7 +270,7 @@ prt_lnum (char *header, int32 num, int row, int column)
 {
   vtype out_val;
 
-  snprintf (out_val, sizeof (out_val), "%s: %6ld", header, (int)num);
+  snprintf (out_val, sizeof (out_val), "%s: %6ld", header, (long)num);
   put_buffer (out_val, row, column);
 }
 
@@ -2074,6 +2074,12 @@ calc_mana (int stat)
 		/ p_ptr->mana * new_mana;
 	      p_ptr->cmana = value >> 16;
 	      p_ptr->cmana_frac = value & 0xFFFF;
+	      /* the divide-first rescale can round up past the new maximum */
+	      if (p_ptr->cmana > new_mana)
+		{
+		  p_ptr->cmana = new_mana;
+		  p_ptr->cmana_frac = 0;
+		}
 	    }
 	  else
 	    {
