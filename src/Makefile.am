@@ -42,8 +42,14 @@ CLEANFILES=monsters_tables.c monsters_constant.h \
 	   race_class_tables.c race_class_constant.h
 endif
 
-moria_LDADD = $(GAME_LIBS)
-AM_CFLAGS = -DSYSCONFDIR=\"${sysconfdir}\" -DPKGDATADIR=\"${pkgdatadir}\" -DLOCALSTATEDIR=\"${localstatedir}\" -DGAME_NAME=\"${GAME_NAME}\"
+moria_LDADD = $(GAME_LIBS) $(top_builddir)/lib/libgnu.la
+AM_CFLAGS = \
+  -I $(top_srcdir)/lib \
+  -DSYSCONFDIR=\"${sysconfdir}\" \
+  -DPKGDATADIR=\"${pkgdatadir}\" \
+  -DLOCALSTATEDIR=\"${localstatedir}\" \
+  -DGAME_NAME=\"${GAME_NAME}\"
+
 BUILT_SOURCES=monsters_tables.c monsters_constant.h \
 	      treasure_tables.c treasure_constant.h \
 	      race_class_tables.c race_class_constant.h

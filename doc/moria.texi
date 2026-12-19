@@ -91,6 +91,8 @@ savefile which may already exist.  This works best when a savefile name
 is specified on the command line, as this will prevent @emph{moria} from trying
 to overwrite the default savefile (if it exists) when saving a game.
 
+You can also override where the score file is with the MORIA_SCORES environment variable.
+
 Movement in various directions is accomplished by pressing the numeric keypad 
 keys, VMS-style.  When -r is specified, movement is accomplished in the same way as rogue.  When -o is specified, it forces the VMS-style command set.
 These options will override defaults stored in the savefile.  If these

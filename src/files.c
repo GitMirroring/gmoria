@@ -21,6 +21,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "xvasprintf.h"
 
 #include "constant.h"
 #include "types.h"
@@ -44,13 +45,16 @@
 void
 init_scorefile ()
 {
+  char *filename = getenv ("MORIA_SCORES");
+  if (!filename)
+    filename = xasprintf (LOCALSTATEDIR "/" GAME_NAME "-scores");
 
   highscore_fp = fopen (LOCALSTATEDIR "/" GAME_NAME "-scores", "r+");
 
   if (highscore_fp == NULL)
     {
       fprintf (stderr, "Can't open score file \"%s\" for writing\n",
-	       LOCALSTATEDIR "/" GAME_NAME "-scores");
+               filename);
       exit (1);
     }
 
